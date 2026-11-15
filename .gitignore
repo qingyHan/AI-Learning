@@ -1,0 +1,15 @@
+# 规划与过程文件
+planning/
+docs/
+
+# 数据与权重
+dataset/*.jsonl
+checkpoints/
+out/
+
+# Python / IDE
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
