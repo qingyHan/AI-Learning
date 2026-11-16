@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" width="1000" height="670" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#1b2733;text-anchor:middle}
+      .s{font-size:12.5px;fill:#4a5a6a;text-anchor:middle}
+      .cap{font-size:14px;font-weight:600;fill:#2b3a4a}
+      .ln{stroke:#44546a;stroke-width:1.6;fill:none;marker-end:url(#arr)}
+      .gray{fill:#fff;stroke:#7b8794;stroke-width:1.4}
+      .teal{fill:#eef6f3;stroke:#2a7f6f;stroke-width:1.5}
+      .att{fill:#eaf1f8;stroke:#2f5d8a;stroke-width:1.5}
+      .ffn{fill:#fbf1e1;stroke:#a86b1d;stroke-width:1.5}
+      .plus{fill:#fff;stroke:#44546a;stroke-width:1.5}
+      .pl{stroke:#44546a;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1000" height="670" fill="#fff"/>
+
+  <!-- left: overall stack -->
+  <text x="150" y="26" class="cap" style="text-anchor:middle">整体结构</text>
+  <rect class="gray" x="50" y="40" width="200" height="44" rx="6"/>
+  <text x="150" y="60" class="t">输入 token id</text><text x="150" y="77" class="s">[B, T]</text>
+  <path class="ln" d="M150,84 V110"/>
+  <rect class="teal" x="50" y="112" width="200" height="54" rx="6"/>
+  <text x="150" y="134" class="t">Embedding</text><text x="150" y="153" class="s">[B, T] → [B, T, 768]</text>
+  <path class="ln" d="M150,166 V192"/>
+  <rect x="50" y="194" width="200" height="100" rx="8" fill="#dcebe6" stroke="#2a7f6f" stroke-width="2"/>
+  <text x="150" y="226" class="t" style="font-size:16px">Transformer Block</text>
+  <text x="150" y="254" class="t" style="font-size:20px">× 8</text>
+  <text x="150" y="280" class="s">[B, T, 768] → [B, T, 768]</text>
+  <path class="ln" d="M150,294 V320"/>
+  <rect class="teal" x="50" y="322" width="200" height="40" rx="6"/>
+  <text x="150" y="347" class="t">最终 RMSNorm</text>
+  <path class="ln" d="M150,362 V388"/>
+  <rect class="teal" x="50" y="390" width="200" height="64" rx="6"/>
+  <text x="150" y="411" class="t">输出层（线性层）</text><text x="150" y="430" class="s">768 → 6400</text><text x="150" y="446" class="s" style="font-size:11.5px">与 Embedding 共享权重</text>
+  <path class="ln" d="M150,454 V480"/>
+  <rect class="gray" x="50" y="482" width="200" height="44" rx="6"/>
+  <text x="150" y="502" class="t">logits</text><text x="150" y="519" class="s">[B, T, 6400]</text>
+  <path class="ln" d="M150,526 V552"/>
+  <rect class="gray" x="50" y="554" width="200" height="44" rx="6"/>
+  <text x="150" y="574" class="t">softmax</text><text x="150" y="591" class="s">每个位置上各 token 的概率</text>
+
+  <!-- connectors from the collapsed block to the detail panel -->
+  <path d="M250,194 L370,146 M250,294 L370,646" fill="none" stroke="#8a97a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- right: block detail -->
+  <rect x="370" y="146" width="600" height="500" rx="8" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="388" y="170" class="cap">Block 内部（共 8 个，结构相同）</text>
+
+  <text x="620" y="200" class="s">输入 [B, T, 768]</text>
+  <path class="ln" d="M620,206 V220"/>
+  <rect class="teal" x="520" y="222" width="200" height="34" rx="6"/><text x="620" y="244" class="t">RMSNorm</text>
+  <path class="ln" d="M620,256 V274"/>
+  <rect class="att" x="510" y="276" width="220" height="76" rx="6"/>
+  <text x="620" y="299" class="t">因果自注意力</text>
+  <text x="620" y="320" class="s">8 个 Query 头 · 4 组 Key/Value</text>
+  <text x="620" y="338" class="s">每头 96 维 · 只看当前及之前的位置</text>
+  <path class="ln" d="M620,352 V370"/>
+  <circle class="plus" cx="620" cy="384" r="12"/><path class="pl" d="M613,384 H627 M620,377 V391"/>
+  <path d="M620,212 H770 V384 H634" fill="none" stroke="#8a97a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="778" y="300" class="s" style="text-anchor:start">残差连接</text>
+
+  <path class="ln" d="M620,396 V428"/>
+  <rect class="teal" x="520" y="430" width="200" height="34" rx="6"/><text x="620" y="452" class="t">RMSNorm</text>
+  <path class="ln" d="M620,464 V484"/>
+  <rect class="ffn" x="510" y="486" width="220" height="62" rx="6"/>
+  <text x="620" y="510" class="t">前馈网络（SwiGLU）</text>
+  <text x="620" y="532" class="s">768 → 2432 → 768</text>
+  <path class="ln" d="M620,548 V570"/>
+  <circle class="plus" cx="620" cy="584" r="12"/><path class="pl" d="M613,584 H627 M620,577 V591"/>
+  <path d="M620,414 H800 V584 H634" fill="none" stroke="#8a97a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="808" y="500" class="s" style="text-anchor:start">残差连接</text>
+  <path class="ln" d="M620,596 V616"/>
+  <text x="620" y="634" class="s">输出 [B, T, 768]</text>
+</svg>

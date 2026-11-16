@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 1000 474" width="1000" height="474" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a6"/>
+    </marker>
+    <style>
+      .panel{fill:#f5f7fa;stroke:#c8d1dc;stroke-width:1.2}
+      .box{fill:#fff;stroke-width:1.4}
+      .b1{stroke:#2f5d8a}.b2{stroke:#2a7f6f}.b3{stroke:#a86b1d}
+      .t{font-size:15px;font-weight:600;fill:#1b2733;text-anchor:middle}
+      .s{font-size:12px;fill:#4a5a6a;text-anchor:middle}
+      .m{font-size:13px}
+      .h{font-size:16px;font-weight:700;fill:#fff}
+      .tag{font-size:12px;font-weight:600;fill:#fff;text-anchor:middle}
+      .ln{stroke:#44546a;stroke-width:1.6;fill:none;marker-end:url(#arr)}
+      .lab{font-size:13px;fill:#44546a;text-anchor:middle}
+    </style>
+  </defs>
+  <rect x="0" y="36" width="1000" height="474" fill="#fff"/>
+
+  <!-- Panel 1: data -->
+  <rect class="panel" x="30" y="48" width="250" height="402" rx="8"/>
+  <path d="M30,56 a8,8 0 0 1 8,-8 h234 a8,8 0 0 1 8,8 v48 h-250 z" fill="#2f5d8a"/>
+  <text x="46" y="71" class="h">数据</text>
+  <rect x="190" y="56" width="76" height="20" rx="10" fill="#1e4166"/><text x="228" y="70" class="tag">第 4 讲</text>
+  <text x="46" y="93" class="m" style="fill:#dce6f2">dataset/lm_dataset.py</text>
+
+  <rect class="box b1" x="50" y="124" width="210" height="50" rx="6"/>
+  <text x="155" y="146" class="t">JSONL 文本</text><text x="155" y="164" class="s">每行 {"text": "…"}</text>
+  <rect class="box b1" x="50" y="196" width="210" height="50" rx="6"/>
+  <text x="155" y="218" class="t">Tokenizer</text><text x="155" y="236" class="s">词表 6400，文本 → token id</text>
+  <rect class="box b1" x="50" y="268" width="210" height="50" rx="6"/>
+  <text x="155" y="290" class="t">定长化</text><text x="155" y="308" class="s">加 BOS / EOS，截断或补 pad 到 T</text>
+  <rect class="box b1" x="50" y="340" width="210" height="90" rx="6"/>
+  <text x="155" y="366" class="t">input_ids 与 labels</text>
+  <text x="155" y="387" class="lab">[B, T]</text><text x="155" y="408" class="s">labels 中 pad 位置记为 -100</text>
+  <path class="ln" d="M155,174 V194"/><path class="ln" d="M155,246 V266"/><path class="ln" d="M155,318 V338"/>
+
+  <!-- Panel 2: model -->
+  <rect class="panel" x="340" y="48" width="320" height="402" rx="8"/>
+  <path d="M340,56 a8,8 0 0 1 8,-8 h304 a8,8 0 0 1 8,8 v48 h-320 z" fill="#2a7f6f"/>
+  <text x="356" y="71" class="h">模型</text>
+  <rect x="544" y="56" width="106" height="20" rx="10" fill="#1d5c50"/><text x="597" y="70" class="tag">第 1–3 讲</text>
+  <text x="356" y="93" class="m" style="fill:#d9efe9">model/model_minimind.py</text>
+
+  <rect class="box b2" x="360" y="124" width="280" height="50" rx="6"/>
+  <text x="500" y="146" class="t">Embedding</text><text x="500" y="164" class="s">[B, T] → [B, T, 768]</text>
+  <rect class="box b2" x="360" y="196" width="280" height="110" rx="6"/>
+  <text x="500" y="218" class="t">Transformer Block × 8</text>
+  <text x="500" y="240" class="s">RMSNorm → 注意力 → + 残差</text>
+  <text x="500" y="258" class="s">RMSNorm → SwiGLU 前馈 → + 残差</text>
+  <text x="500" y="280" class="s">RoPE · GQA 8Q / 4KV · 前馈宽度 2432</text>
+  <text x="500" y="297" class="lab">[B, T, 768]</text>
+  <rect class="box b2" x="360" y="328" width="280" height="40" rx="6"/>
+  <text x="500" y="353" class="t">最终 RMSNorm</text>
+  <rect class="box b2" x="360" y="390" width="280" height="40" rx="6"/>
+  <text x="500" y="408" class="t" style="font-size:14px">LM Head → logits [B, T, 6400]</text>
+  <text x="500" y="423" class="s" style="font-size:11px">与 Embedding 共享权重</text>
+  <path class="ln" d="M500,174 V194"/><path class="ln" d="M500,306 V326"/><path class="ln" d="M500,368 V388"/>
+
+  <!-- Panel 3: train -->
+  <rect class="panel" x="720" y="48" width="250" height="402" rx="8"/>
+  <path d="M720,56 a8,8 0 0 1 8,-8 h234 a8,8 0 0 1 8,8 v48 h-250 z" fill="#a86b1d"/>
+  <text x="736" y="71" class="h">训练与评测</text>
+  <rect x="854" y="56" width="106" height="20" rx="10" fill="#7d4f12"/><text x="907" y="70" class="tag">第 5–7 讲</text>
+  <text x="736" y="93" class="m" style="fill:#f6e6cf">trainer/train_pretrain.py</text>
+
+  <rect class="box b3" x="740" y="124" width="210" height="50" rx="6"/>
+  <text x="845" y="146" class="t">下一词预测损失</text><text x="845" y="164" class="s">logits[:, :-1] 对 labels[:, 1:]</text>
+  <rect class="box b3" x="740" y="196" width="210" height="50" rx="6"/>
+  <text x="845" y="218" class="t">反向传播与 AdamW</text><text x="845" y="236" class="s">梯度累积 · 裁剪 · bf16</text>
+  <rect class="box b3" x="740" y="268" width="210" height="50" rx="6"/>
+  <text x="845" y="290" class="t">检查点</text><text x="845" y="308" class="s">权重 .pth + 续训状态</text>
+  <rect class="box b3" x="740" y="340" width="210" height="90" rx="6"/>
+  <text x="845" y="366" class="t">效果评测</text><text x="845" y="388" class="s">验证集困惑度</text><text x="845" y="406" class="s">固定提示词的生成对比</text>
+  <path class="ln" d="M845,174 V194"/><path class="ln" d="M845,246 V266"/><path class="ln" d="M845,318 V338"/>
+
+  <!-- flows between panels -->
+  <path class="ln" d="M260,385 H300 V149 H358"/>
+  <text x="292" y="270" class="lab" style="font-size:11px" transform="rotate(-90 292 270)">input_ids</text>
+  <path class="ln" d="M640,410 H690 V149 H738"/>
+  <text x="682" y="270" class="lab" style="font-size:11px" transform="rotate(-90 682 270)">logits</text>
+  <path d="M155,430 V472 H986 V149 H952" fill="none" stroke="#8a97a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrg)"/>
+  <text x="570" y="492" class="s">labels 不经过模型，直接送入损失，与 logits 对齐后计算</text>
+</svg>
