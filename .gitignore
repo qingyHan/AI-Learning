@@ -1,6 +1,7 @@
 # 规划与过程文件
 planning/
 docs/
+figure-src/
 
 # 数据与权重
 dataset/*.jsonl
