@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 412" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="412" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="384.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">AdamW 优化器的单步更新流程：一阶动量、二阶动量、偏差修正与解耦权重衰减</text>
+<rect x="28.0" y="130.0" width="136.0" height="86.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="96.0" y="158.2" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">当前步梯度 gₜ</text>
+<text x="96.0" y="177.2" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">∇L(θₜ₋₁)</text>
+<text x="96.0" y="196.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">由反向传播算出</text>
+<path d="M 164 173 L 184 173 L 184 98 L 206 98" fill="none" stroke="#2f5d8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M 164 173 L 184 173 L 184 248 L 206 248" fill="none" stroke="#2a7f6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<rect x="208.0" y="60.0" width="224.0" height="76.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="320.0" y="83.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1a. 一阶动量（平滑方向）</text>
+<text x="320.0" y="102.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">mₜ = β₁ mₜ₋₁ + (1 − β₁) gₜ</text>
+<text x="320.0" y="120.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">梯度的指数移动平均</text>
+<line x1="432.0" y1="98.0" x2="464.0" y2="98.0" stroke="#2f5d8a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="466.0" y="60.0" width="178.0" height="76.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="555.0" y="83.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">2a. 一阶偏差修正</text>
+<text x="555.0" y="102.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">m̂ₜ = mₜ / (1 − β₁ᵗ)</text>
+<text x="555.0" y="120.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">补偿初期零值偏置</text>
+<rect x="208.0" y="210.0" width="224.0" height="76.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="320.0" y="233.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">1b. 二阶动量（估计尺度）</text>
+<text x="320.0" y="252.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">vₜ = β₂ vₜ₋₁ + (1 − β₂) gₜ²</text>
+<text x="320.0" y="270.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">梯度平方的指数移动平均</text>
+<line x1="432.0" y1="248.0" x2="464.0" y2="248.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="466.0" y="210.0" width="178.0" height="76.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="555.0" y="233.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">2b. 二阶偏差修正</text>
+<text x="555.0" y="252.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">v̂ₜ = vₜ / (1 − β₂ᵗ)</text>
+<text x="555.0" y="270.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">补偿初期零值偏置</text>
+<path d="M 644 98 L 660 98 L 660 158 L 678 158" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M 644 248 L 660 248 L 660 188 L 678 188" fill="none" stroke="#2a7f6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<rect x="680.0" y="130.0" width="232.0" height="86.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="796.0" y="158.2" fill="#363d5a" font-size="13.5" font-weight="600" text-anchor="middle">3. 自适应梯度步长 uₜ</text>
+<text x="796.0" y="177.2" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">uₜ = m̂ₜ / (√v̂ₜ + ε)</text>
+<text x="796.0" y="196.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">按各分量历史波动幅度归一化</text>
+<rect x="208.0" y="308.0" width="224.0" height="72.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="320.0" y="339.1" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">当前参数权重 θₜ₋₁</text>
+<text x="320.0" y="357.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">不经过动量分子分母</text>
+<line x1="432.0" y1="344.0" x2="464.0" y2="344.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arr-warm)"/>
+<rect x="466.0" y="308.0" width="178.0" height="72.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="555.0" y="339.1" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">解耦权重衰减项</text>
+<text x="555.0" y="357.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">dₜ = λ · θₜ₋₁</text>
+<line x1="644.0" y1="344.0" x2="678.0" y2="344.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arr-warm)"/>
+<line x1="796.0" y1="216.0" x2="796.0" y2="306.0" stroke="#5b6386" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="736.0" y="250.0" width="120.0" height="22.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="796.0" y="265.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle">乘以当前学习率 ηₜ</text>
+<rect x="680.0" y="308.0" width="232.0" height="72.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.6"/>
+<text x="796.0" y="339.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">4. 更新后参数 θₜ</text>
+<text x="796.0" y="357.9" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">θₜ = θₜ₋₁ − ηₜ · (uₜ + dₜ)</text>
+</g>
+</svg>

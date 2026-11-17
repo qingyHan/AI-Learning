@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 448" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="448" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="190.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">单步交叉熵损失的正向计算与反向梯度回传（以 4 词迷你词表、真实目标 y = 1 为例）</text>
+<rect x="28.0" y="58.0" width="246.0" height="104.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="151.0" y="95.2" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">1. 预测得分向量 z</text>
+<text x="151.0" y="114.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">z = [1.0,  2.0,  0.0,  −1.0]</text>
+<text x="151.0" y="133.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">真实目标类别：y = 1（“天气”）</text>
+<line x1="274.0" y1="92.0" x2="346.0" y2="92.0" stroke="#2f5d8a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<text x="310.0" y="80.0" fill="#1d4468" font-size="11" font-weight="600" text-anchor="middle">Softmax</text>
+<line x1="346.0" y1="128.0" x2="274.0" y2="128.0" stroke="#a86b1d" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-warm)"/>
+<text x="310.0" y="146.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">∂ℓ/∂zₖ = pₖ − 𝟙</text>
+<rect x="348.0" y="58.0" width="246.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="471.0" y="95.2" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">2. 预测概率分布 p</text>
+<text x="471.0" y="114.2" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">p = [0.237, 0.644, 0.087, 0.032]</text>
+<text x="471.0" y="133.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">目标类别概率：p₁ = 0.6439</text>
+<line x1="594.0" y1="92.0" x2="666.0" y2="92.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<text x="630.0" y="80.0" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">负自然对数</text>
+<line x1="666.0" y1="128.0" x2="594.0" y2="128.0" stroke="#a86b1d" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-warm)"/>
+<text x="630.0" y="146.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">∂ℓ/∂p₁ = −1/p₁</text>
+<rect x="668.0" y="58.0" width="244.0" height="104.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="790.0" y="95.2" fill="#7a4e10" font-size="13.5" font-weight="600" text-anchor="middle">3. 单步交叉熵损失 ℓ</text>
+<text x="790.0" y="114.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">ℓ = −ln(0.6439) ≈ 0.4402</text>
+<text x="790.0" y="133.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">p₁ 越接近 1，损失 ℓ 越接近 0</text>
+<text x="470.0" y="188.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">梯度闭式解：∂ℓ(z, y) / ∂zₖ = pₖ − 𝟙(k = y)，全部词表分量的梯度之和恒为 ∑ pₖ − 1 = 0</text>
+<rect x="14.0" y="216.0" width="912.0" height="218.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="240.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">各词表分量的预测概率、反向梯度 gₖ = pₖ − 𝟙(k = y) 与参数更新方向</text>
+<rect x="28.0" y="254.0" width="884.0" height="26.0" rx="4" fill="#eaf0f6" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="88.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">词表项 k</text>
+<text x="188.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">得分 zₖ</text>
+<text x="282.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">概率 pₖ</text>
+<text x="382.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">真值 𝟙(k=1)</text>
+<text x="496.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">梯度 gₖ = pₖ − 𝟙</text>
+<text x="680.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">梯度大小与符号（零轴居中）</text>
+<text x="846.0" y="271.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">得分更新方向</text>
+<line x1="680.0" y1="282.0" x2="680.0" y2="396.0" stroke="#44546a" stroke-width="1.3" fill="none" stroke-dasharray="3 2"/>
+<rect x="28.0" y="285.0" width="884.0" height="25.0" rx="4" fill="#f9fbfd" stroke="none"/>
+<text x="88.0" y="302.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">k = 0（今天）</text>
+<text x="188.0" y="302.0" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">1.0</text>
+<text x="282.0" y="302.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">0.2369</text>
+<text x="382.0" y="302.0" fill="#3e5166" font-size="12" font-weight="600" text-anchor="middle">0</text>
+<text x="496.0" y="302.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">+0.2369</text>
+<rect x="680.0" y="291.0" width="42.6" height="14.0" rx="3" fill="#a86b1d" stroke="none"/>
+<text x="846.0" y="302.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">压低非目标词 ↓</text>
+<rect x="28.0" y="313.0" width="884.0" height="25.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="88.0" y="330.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">k = 1（天气 ★）</text>
+<text x="188.0" y="330.0" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">2.0</text>
+<text x="282.0" y="330.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">0.6439</text>
+<text x="382.0" y="330.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">1</text>
+<text x="496.0" y="330.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">−0.3561</text>
+<rect x="615.9" y="319.0" width="64.1" height="14.0" rx="3" fill="#2a7f6f" stroke="none"/>
+<text x="846.0" y="330.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">推高真实目标 ↑</text>
+<rect x="28.0" y="341.0" width="884.0" height="25.0" rx="4" fill="#f9fbfd" stroke="none"/>
+<text x="88.0" y="358.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">k = 2（很）</text>
+<text x="188.0" y="358.0" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">0.0</text>
+<text x="282.0" y="358.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">0.0871</text>
+<text x="382.0" y="358.0" fill="#3e5166" font-size="12" font-weight="600" text-anchor="middle">0</text>
+<text x="496.0" y="358.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">+0.0871</text>
+<rect x="680.0" y="347.0" width="15.7" height="14.0" rx="3" fill="#a86b1d" stroke="none"/>
+<text x="846.0" y="358.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">压低非目标词 ↓</text>
+<text x="88.0" y="386.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">k = 3（好）</text>
+<text x="188.0" y="386.0" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">−1.0</text>
+<text x="282.0" y="386.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">0.0321</text>
+<text x="382.0" y="386.0" fill="#3e5166" font-size="12" font-weight="600" text-anchor="middle">0</text>
+<text x="496.0" y="386.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">+0.0321</text>
+<rect x="680.0" y="375.0" width="5.8" height="14.0" rx="3" fill="#a86b1d" stroke="none"/>
+<text x="846.0" y="386.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">压低非目标词 ↓</text>
+<text x="470.0" y="418.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">沿负梯度方向 z_k ← z_k − η · g_k 更新时：真实词（g₁ &lt; 0）得分增加，所有非目标词（g_k &gt; 0）得分按各自错误概率比例减小。</text>
+</g>
+</svg>
