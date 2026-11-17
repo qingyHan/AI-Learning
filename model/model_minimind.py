@@ -3,8 +3,9 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
-from transformers import PretrainedConfig
+from transformers import GenerationMixin, PretrainedConfig, PreTrainedModel
 from transformers.activations import ACT2FN
+from transformers.modeling_outputs import MoeCausalLMOutputWithPast
 
 
 class MiniMindConfig(PretrainedConfig):
@@ -133,17 +134,17 @@ class Attention(nn.Module):
     def forward(self, x, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
         bsz, seq_len, _ = x.shape
         q, k, v = self.q_proj(x), self.k_proj(x), self.v_proj(x)
-        q = q.view(bsz, seq_len, self.n_local_heads, self.head_dim)       # [B, T, 8, 96]
-        k = k.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)    # [B, T, 4, 96]
+        q = q.view(bsz, seq_len, self.n_local_heads, self.head_dim)  # [B, T, 8, 96]
+        k = k.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)  # [B, T, 4, 96]
         v = v.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)
-        q, k = self.q_norm(q), self.k_norm(k)                             # V 不归一化
-        cos, sin = position_embeddings                                    # 当前步的余弦与正弦表 [T, 96]
-        q, k = apply_rotary_pos_emb(q, k, cos, sin)                       # V 不旋转
+        q, k = self.q_norm(q), self.k_norm(k)  # V 不归一化
+        cos, sin = position_embeddings  # 当前步的余弦与正弦表 [T, 96]
+        q, k = apply_rotary_pos_emb(q, k, cos, sin)  # V 不旋转
         if past_key_value is not None:
             k = torch.cat((past_key_value[0], k), dim=1)
             v = torch.cat((past_key_value[1], v), dim=1)
-        past_kv = (k, v) if use_cache else None                          # 重复头之前，[B, T_total, 4, 96]
-        q = q.transpose(1, 2)                                             # [B, 8, T, 96]，矩阵乘在最后两维
+        past_kv = (k, v) if use_cache else None  # 重复头之前，[B, T_total, 4, 96]
+        q = q.transpose(1, 2)  # [B, 8, T, 96]，矩阵乘在最后两维
         k = repeat_kv(k, self.n_rep).transpose(1, 2)
         v = repeat_kv(v, self.n_rep).transpose(1, 2)
         # 序列长度 > 1、无缓存、mask 为空或全 1 时走 SDPA，否则手写得分
@@ -157,7 +158,7 @@ class Attention(nn.Module):
             if attention_mask is not None:  # [B, T_k]，1 有效，0 填充
                 scores += (1.0 - attention_mask.unsqueeze(1).unsqueeze(2)) * -1e9
             output = self.attn_dropout(F.softmax(scores, dim=-1).type_as(q)) @ v
-        output = output.transpose(1, 2).reshape(bsz, seq_len, -1)        # [B, T, 768]
+        output = output.transpose(1, 2).reshape(bsz, seq_len, -1)  # [B, T, 768]
         return self.resid_dropout(self.o_proj(output)), past_kv
 
 
@@ -174,3 +175,116 @@ class FeedForward(nn.Module):
 
     def forward(self, x):
         return self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+
+
+class MiniMindBlock(nn.Module):
+    """单个 Transformer Block：子层前 RMSNorm，子层后残差相加。"""
+
+    def __init__(self, layer_id, config):
+        super().__init__()
+        self.layer_id = layer_id
+        self.self_attn = Attention(config)
+        self.input_layernorm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)  # 注意力前归一化，权重长度 768
+        self.post_attention_layernorm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)  # 前馈前归一化，权重长度 768
+        self.mlp = FeedForward(config)
+
+    def forward(self, hidden_states, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
+        residual = hidden_states  # 保存子层 1 入口前的输入 x
+        hidden_states, present_key_value = self.self_attn(
+            self.input_layernorm(hidden_states),
+            position_embeddings,
+            past_key_value,
+            use_cache,
+            attention_mask,
+        )
+        hidden_states += residual  # 第一次残差相加：h = x + Attn(RMSNorm₁(x))
+        hidden_states = hidden_states + self.mlp(self.post_attention_layernorm(hidden_states))  # 第二次残差相加：y = h + FFN(RMSNorm₂(h))
+        return hidden_states, present_key_value
+
+
+class MiniMindModel(nn.Module):
+    """Transformer 主干：词嵌入、8 层 Block、最终 RMSNorm 与全局 RoPE 频率表。"""
+
+    def __init__(self, config):
+        super().__init__()
+        self.config = config
+        self.vocab_size, self.num_hidden_layers = config.vocab_size, config.num_hidden_layers
+        self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size)  # 词嵌入表 [6400, 768]
+        self.dropout = nn.Dropout(config.dropout)
+        self.layers = nn.ModuleList([MiniMindBlock(l, config) for l in range(self.num_hidden_layers)])
+        self.norm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)  # 8 层 Block 之后的最终归一化
+        freqs_cos, freqs_sin = precompute_freqs_cis(
+            dim=config.head_dim,
+            end=config.max_position_embeddings,
+            rope_base=config.rope_theta,
+            rope_scaling=config.rope_scaling,
+        )
+        self.register_buffer("freqs_cos", freqs_cos, persistent=False)  # [32768, 96]，随模型迁移设备但不写入 state_dict
+        self.register_buffer("freqs_sin", freqs_sin, persistent=False)
+
+    def forward(self, input_ids, attention_mask=None, past_key_values=None, use_cache=False, **kwargs):
+        batch_size, seq_length = input_ids.shape
+        if hasattr(past_key_values, "layers"):  # 兼容外部传入的非列表空缓存对象
+            past_key_values = None
+        past_key_values = past_key_values or [None] * len(self.layers)
+        start_pos = past_key_values[0][0].shape[1] if past_key_values[0] is not None else 0  # 已缓存的序列长度决定当前位置起点
+        hidden_states = self.dropout(self.embed_tokens(input_ids))  # [B, T] → [B, T, 768]
+        if self.freqs_cos[0, 0] == 0:  # 若空设备初始化导致缓冲区丢失，自动重算恢复
+            freqs_cos, freqs_sin = precompute_freqs_cis(
+                dim=self.config.head_dim,
+                end=self.config.max_position_embeddings,
+                rope_base=self.config.rope_theta,
+                rope_scaling=self.config.rope_scaling,
+            )
+            self.freqs_cos, self.freqs_sin = freqs_cos.to(hidden_states.device), freqs_sin.to(hidden_states.device)
+        position_embeddings = (  # 切出当前步对应的 T 行旋转角度 [T, 96]
+            self.freqs_cos[start_pos : start_pos + seq_length],
+            self.freqs_sin[start_pos : start_pos + seq_length],
+        )
+        presents = []
+        for layer, past_key_value in zip(self.layers, past_key_values):
+            hidden_states, present = layer(
+                hidden_states,
+                position_embeddings,
+                past_key_value=past_key_value,
+                use_cache=use_cache,
+                attention_mask=attention_mask,
+            )
+            presents.append(present)
+        hidden_states = self.norm(hidden_states)
+        aux_loss = hidden_states.new_zeros(1).squeeze()  # Dense 模型无专家路由辅助损失，恒为 0
+        return hidden_states, presents, aux_loss
+
+
+class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
+    """带输出线性层与权重共享的因果语言模型。"""
+
+    config_class = MiniMindConfig
+    _tied_weights_keys = {"lm_head.weight": "model.embed_tokens.weight"}
+
+    def __init__(self, config=None):
+        self.config = config or MiniMindConfig()
+        super().__init__(self.config)
+        self.model = MiniMindModel(self.config)
+        self.lm_head = nn.Linear(self.config.hidden_size, self.config.vocab_size, bias=False)  # 768 → 6400，权重形状 [6400, 768]
+        if self.config.tie_word_embeddings:
+            self.model.embed_tokens.weight = self.lm_head.weight  # 词嵌入层与输出层指向同一权重张量
+        self.post_init()
+
+    def forward(self, input_ids, attention_mask=None, past_key_values=None, use_cache=False, logits_to_keep=0, labels=None, **kwargs):
+        hidden_states, past_key_values, aux_loss = self.model(input_ids, attention_mask, past_key_values, use_cache, **kwargs)
+        slice_indices = slice(-logits_to_keep, None) if isinstance(logits_to_keep, int) else logits_to_keep  # 0 时保留全部位置，正整数 k 时只取最后 k 个位置
+        logits = self.lm_head(hidden_states[:, slice_indices, :])  # [B, T, 6400] 或 [B, k, 6400]
+        loss = None
+        if labels is not None:  # 错位预测：位置 0..T-2 预测位置 1..T-1
+            shift_logits = logits[..., :-1, :].contiguous()
+            shift_labels = labels[..., 1:].contiguous()
+            loss = F.cross_entropy(shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1), ignore_index=-100)
+        return MoeCausalLMOutputWithPast(
+            loss=loss,
+            aux_loss=aux_loss,
+            logits=logits,
+            past_key_values=past_key_values,
+            hidden_states=hidden_states,
+        )
+

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="580" fill="#fff"/>
+  <rect x="14.0" y="14.0" width="932.0" height="552.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="480.0" y="38.0" fill="#1b2733" font-size="15.5" font-weight="600" text-anchor="middle">Transformer 主干网络的数据流与全局频率表、逐层缓存的协同</text>
+  <rect x="342.0" y="52.0" width="276.0" height="44.0" rx="7" fill="#fff" stroke="#44546a" stroke-width="1.5"/>
+  <text x="480.0" y="69.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">输入 token id 序列</text>
+  <text x="480.0" y="87.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">整数张量 [B, T]，取值 0 … 6399</text>
+  <line x1="480.0" y1="96.0" x2="480.0" y2="114.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="342.0" y="114.0" width="276.0" height="52.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="480.0" y="135.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">词嵌入层（Embedding）+ Dropout</text>
+  <text x="480.0" y="153.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">查表矩阵 6400 × 768 → 输出 [B, T, 768]</text>
+  <line x1="480.0" y1="166.0" x2="480.0" y2="188.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="342.0" y="188.0" width="276.0" height="50.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="480.0" y="208.0" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">第 0 层 Transformer Block</text>
+  <text x="480.0" y="226.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">输入 [B, T, 768] → 输出 [B, T, 768]</text>
+  <rect x="342.0" y="258.0" width="276.0" height="50.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="480.0" y="278.0" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">第 1 层 Transformer Block</text>
+  <text x="480.0" y="296.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">输入 [B, T, 768] → 输出 [B, T, 768]</text>
+  <rect x="342.0" y="366.0" width="276.0" height="50.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="480.0" y="386.0" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">第 7 层 Transformer Block</text>
+  <text x="480.0" y="404.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">输入 [B, T, 768] → 输出 [B, T, 768]</text>
+  <line x1="480.0" y1="238.0" x2="480.0" y2="258.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <line x1="480.0" y1="308.0" x2="480.0" y2="324.0" stroke="#44546a" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+  <text x="480.0" y="340.0" fill="#5c6d7e" font-size="12" font-weight="600" text-anchor="middle">⋮（第 2 … 6 层结构相同，顺序串联）</text>
+  <line x1="480.0" y1="348.0" x2="480.0" y2="366.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <line x1="480.0" y1="416.0" x2="480.0" y2="436.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="342.0" y="436.0" width="276.0" height="46.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="480.0" y="454.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">最终 RMSNorm（权重长度 768）</text>
+  <text x="480.0" y="472.8" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">稳定 8 层残差累加后的特征尺度 [B, T, 768]</text>
+  <line x1="480.0" y1="482.0" x2="480.0" y2="504.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="210.0" y="504.0" width="540.0" height="44.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+  <text x="480.0" y="530.4" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">主干返回三元组：(最终隐藏状态 [B, T, 768],  8 层键值缓存列表,  辅助损失 0)</text>
+  <rect x="28.0" y="114.0" width="268.0" height="368.0" rx="8" fill="#fff" stroke="#a86b1d" stroke-width="1.4"/>
+  <text x="162.0" y="138.0" fill="#7a4e10" font-size="14" font-weight="600" text-anchor="middle">全局 RoPE 频率表（8 层共享）</text>
+  <rect x="42.0" y="152.0" width="240.0" height="64.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+  <text x="162.0" y="169.6" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">预计算余弦表、正弦表</text>
+  <text x="162.0" y="188.4" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">总形状 [32768, 96]</text>
+  <text x="162.0" y="206.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">非持久化缓冲区（不写入权重文件）</text>
+  <line x1="162.0" y1="216.0" x2="162.0" y2="236.0" stroke="#a86b1d" stroke-width="1.5" fill="none" marker-end="url(#arrA)"/>
+  <rect x="42.0" y="236.0" width="240.0" height="66.0" rx="7" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.5"/>
+  <text x="162.0" y="254.9" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">确定当前步位置起点 s</text>
+  <text x="162.0" y="273.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">无历史缓存时：起点 s = 0</text>
+  <text x="162.0" y="291.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">有历史缓存时：取已缓存长度 T_past</text>
+  <line x1="162.0" y1="302.0" x2="162.0" y2="322.0" stroke="#a86b1d" stroke-width="1.5" fill="none" marker-end="url(#arrA)"/>
+  <rect x="42.0" y="322.0" width="240.0" height="64.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+  <text x="162.0" y="339.6" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">按当前窗口切片位置编码</text>
+  <text x="162.0" y="358.2" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">取第 s 至 s + T − 1 行</text>
+  <text x="162.0" y="377.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">切片后形状 [T, 96]，广播至各层</text>
+  <text x="162.0" y="422.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">注：若因空设备初始化导致表首元为 0</text>
+  <text x="162.0" y="444.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">前向时自动在当前设备上重算一次</text>
+  <path d="M296,354 H316 V213 H342" fill="none" stroke="#a86b1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <path d="M316,283 H342" fill="none" stroke="#a86b1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <path d="M316,354 V391 H342" fill="none" stroke="#a86b1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <rect x="664.0" y="114.0" width="268.0" height="368.0" rx="8" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="798.0" y="138.0" fill="#14584c" font-size="14" font-weight="600" text-anchor="middle">逐层键值缓存列表（长度为 8）</text>
+  <rect x="678.0" y="146.0" width="240.0" height="34.0" rx="7" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.5"/>
+  <text x="798.0" y="167.0" fill="#3e5166" font-size="11.5" font-weight="600" text-anchor="middle">输入 8 层历史缓存（无缓存时全为空）</text>
+  <rect x="678.0" y="190.0" width="240.0" height="46.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="798.0" y="208.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">第 0 层更新后缓存</text>
+  <text x="798.0" y="226.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">[B, T_total, 4, 96]</text>
+  <line x1="618.0" y1="213.0" x2="678.0" y2="213.0" stroke="#2a7f6f" stroke-width="1.5" fill="none" marker-end="url(#arrK)"/>
+  <rect x="678.0" y="260.0" width="240.0" height="46.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="798.0" y="278.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">第 1 层更新后缓存</text>
+  <text x="798.0" y="296.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">[B, T_total, 4, 96]</text>
+  <line x1="618.0" y1="283.0" x2="678.0" y2="283.0" stroke="#2a7f6f" stroke-width="1.5" fill="none" marker-end="url(#arrK)"/>
+  <rect x="678.0" y="368.0" width="240.0" height="46.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="798.0" y="386.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">第 7 层更新后缓存</text>
+  <text x="798.0" y="404.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">[B, T_total, 4, 96]</text>
+  <line x1="618.0" y1="391.0" x2="678.0" y2="391.0" stroke="#2a7f6f" stroke-width="1.5" fill="none" marker-end="url(#arrK)"/>
+  <text x="798.0" y="342.0" fill="#5c6d7e" font-size="14" font-weight="600" text-anchor="middle">⋮</text>
+  <text x="798.0" y="438.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">按层顺序收集为长度为 8 的缓存列表</text>
+  <text x="798.0" y="458.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">（不启用缓存时各项均为空）</text>
+  <path d="M798,482 V526 H750" fill="none" stroke="#2a7f6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrK)"/>
+</svg>

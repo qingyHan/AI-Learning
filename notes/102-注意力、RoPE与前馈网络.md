@@ -495,17 +495,17 @@ class Attention(nn.Module):
     def forward(self, x, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
         bsz, seq_len, _ = x.shape
         q, k, v = self.q_proj(x), self.k_proj(x), self.v_proj(x)
-        q = q.view(bsz, seq_len, self.n_local_heads, self.head_dim)       # [B, T, 8, 96]
-        k = k.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)    # [B, T, 4, 96]
+        q = q.view(bsz, seq_len, self.n_local_heads, self.head_dim)  # [B, T, 8, 96]
+        k = k.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)  # [B, T, 4, 96]
         v = v.view(bsz, seq_len, self.n_local_kv_heads, self.head_dim)
-        q, k = self.q_norm(q), self.k_norm(k)                             # V 不归一化
-        cos, sin = position_embeddings                                    # 当前步的余弦与正弦表 [T, 96]
-        q, k = apply_rotary_pos_emb(q, k, cos, sin)                       # V 不旋转
+        q, k = self.q_norm(q), self.k_norm(k)  # V 不归一化
+        cos, sin = position_embeddings  # 当前步的余弦与正弦表 [T, 96]
+        q, k = apply_rotary_pos_emb(q, k, cos, sin)  # V 不旋转
         if past_key_value is not None:
             k = torch.cat((past_key_value[0], k), dim=1)
             v = torch.cat((past_key_value[1], v), dim=1)
-        past_kv = (k, v) if use_cache else None                          # 重复头之前，[B, T_total, 4, 96]
-        q = q.transpose(1, 2)                                             # [B, 8, T, 96]，矩阵乘在最后两维
+        past_kv = (k, v) if use_cache else None  # 重复头之前，[B, T_total, 4, 96]
+        q = q.transpose(1, 2)  # [B, 8, T, 96]，矩阵乘在最后两维
         k = repeat_kv(k, self.n_rep).transpose(1, 2)
         v = repeat_kv(v, self.n_rep).transpose(1, 2)
         # 序列长度 > 1、无缓存、mask 为空或全 1 时走 SDPA，否则手写得分
@@ -519,7 +519,7 @@ class Attention(nn.Module):
             if attention_mask is not None:  # [B, T_k]，1 有效，0 填充
                 scores += (1.0 - attention_mask.unsqueeze(1).unsqueeze(2)) * -1e9
             output = self.attn_dropout(F.softmax(scores, dim=-1).type_as(q)) @ v
-        output = output.transpose(1, 2).reshape(bsz, seq_len, -1)        # [B, T, 768]
+        output = output.transpose(1, 2).reshape(bsz, seq_len, -1)  # [B, T, 768]
         return self.resid_dropout(self.o_proj(output)), past_kv
 ```
 
