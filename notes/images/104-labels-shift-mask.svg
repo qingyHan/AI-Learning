@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 504" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="504" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="196.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">步骤一：由定长输入序列构造目标标签（仅将填充值 0 替换为屏蔽值 −100）</text>
+<rect x="28.0" y="64.0" width="136.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="96.0" y="82.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">输入序列 x</text>
+<text x="96.0" y="100.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">形状 [8]</text>
+<rect x="28.0" y="150.0" width="136.0" height="46.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="96.0" y="168.1" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">目标标签 y</text>
+<text x="96.0" y="186.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">形状 [8]</text>
+<text x="221.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 0</text>
+<rect x="180.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="221.0" y="82.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="221.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">BOS</text>
+<rect x="180.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="221.0" y="168.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="221.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">BOS</text>
+<line x1="221.0" y1="110.0" x2="221.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="195.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="221.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="310.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 1</text>
+<rect x="269.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="310.0" y="82.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">5640</text>
+<text x="310.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">今天</text>
+<rect x="269.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="310.0" y="168.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">5640</text>
+<text x="310.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">今天</text>
+<line x1="310.0" y1="110.0" x2="310.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="284.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="310.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="399.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 2</text>
+<rect x="358.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="399.0" y="82.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">3660</text>
+<text x="399.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">天气</text>
+<rect x="358.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="399.0" y="168.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">3660</text>
+<text x="399.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">天气</text>
+<line x1="399.0" y1="110.0" x2="399.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="373.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="399.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="488.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 3</text>
+<rect x="447.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="488.0" y="82.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">1574</text>
+<text x="488.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">很</text>
+<rect x="447.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="488.0" y="168.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">1574</text>
+<text x="488.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">很</text>
+<line x1="488.0" y1="110.0" x2="488.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="462.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="488.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="577.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 4</text>
+<rect x="536.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="577.0" y="82.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">658</text>
+<text x="577.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">好</text>
+<rect x="536.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="577.0" y="168.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">658</text>
+<text x="577.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">好</text>
+<line x1="577.0" y1="110.0" x2="577.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="551.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="577.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="666.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 5</text>
+<rect x="625.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="666.0" y="82.1" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">2</text>
+<text x="666.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">EOS</text>
+<rect x="625.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="666.0" y="168.1" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">2</text>
+<text x="666.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">EOS</text>
+<line x1="666.0" y1="110.0" x2="666.0" y2="150.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="640.0" y="120.0" width="52.0" height="17.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="666.0" y="132.0" fill="#3e5166" font-size="9.5" font-weight="500" text-anchor="middle">原值保留</text>
+<text x="755.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 6</text>
+<rect x="714.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3"/>
+<text x="755.0" y="82.1" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="755.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">PAD</text>
+<rect x="714.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#faeaea" stroke="#b84a4a" stroke-width="1.3"/>
+<text x="755.0" y="168.1" fill="#7d2626" font-size="12.5" font-weight="600" text-anchor="middle">-100</text>
+<text x="755.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">屏蔽</text>
+<line x1="755.0" y1="110.0" x2="755.0" y2="150.0" stroke="#a86b1d" stroke-width="1.5" fill="none" marker-end="url(#arr-warm)"/>
+<rect x="727.0" y="120.0" width="56.0" height="17.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.0"/>
+<text x="755.0" y="132.0" fill="#7a4e10" font-size="9.5" font-weight="600" text-anchor="middle">0 → −100</text>
+<text x="844.0" y="54.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 7</text>
+<rect x="803.0" y="64.0" width="82.0" height="46.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3"/>
+<text x="844.0" y="82.1" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="844.0" y="99.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">PAD</text>
+<rect x="803.0" y="150.0" width="82.0" height="46.0" rx="6" fill="#faeaea" stroke="#b84a4a" stroke-width="1.3"/>
+<text x="844.0" y="168.1" fill="#7d2626" font-size="12.5" font-weight="600" text-anchor="middle">-100</text>
+<text x="844.0" y="185.9" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">屏蔽</text>
+<line x1="844.0" y1="110.0" x2="844.0" y2="150.0" stroke="#a86b1d" stroke-width="1.5" fill="none" marker-end="url(#arr-warm)"/>
+<rect x="816.0" y="120.0" width="56.0" height="17.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.0"/>
+<text x="844.0" y="132.0" fill="#7a4e10" font-size="9.5" font-weight="600" text-anchor="middle">0 → −100</text>
+<rect x="14.0" y="222.0" width="912.0" height="268.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="246.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">步骤二：模型内部错位预测（前 7 位预测得分对准后 7 位目标标签）</text>
+<rect x="28.0" y="270.0" width="136.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="96.0" y="289.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">前 7 位得分</text>
+<text x="96.0" y="307.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 0 .. 6</text>
+<text x="96.0" y="344.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">逐位计算交叉熵 ↓</text>
+<rect x="28.0" y="366.0" width="136.0" height="48.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="96.0" y="385.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">后 7 位标签</text>
+<text x="96.0" y="403.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 1 .. 7</text>
+<rect x="180.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="221.0" y="289.3" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">位置 0：1</text>
+<text x="221.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(BOS)</text>
+<rect x="180.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="221.0" y="385.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 1：5640</text>
+<text x="221.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(今天)</text>
+<line x1="221.0" y1="318.0" x2="221.0" y2="366.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="193.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="221.0" y="343.0" fill="#14584c" font-size="10" font-weight="600" text-anchor="middle">计入损失</text>
+<rect x="269.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="310.0" y="289.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 1：5640</text>
+<text x="310.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(今天)</text>
+<rect x="269.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="310.0" y="385.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 2：3660</text>
+<text x="310.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(天气)</text>
+<line x1="310.0" y1="318.0" x2="310.0" y2="366.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="282.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="310.0" y="343.0" fill="#14584c" font-size="10" font-weight="600" text-anchor="middle">计入损失</text>
+<rect x="358.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="399.0" y="289.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 2：3660</text>
+<text x="399.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(天气)</text>
+<rect x="358.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="399.0" y="385.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 3：1574</text>
+<text x="399.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(很)</text>
+<line x1="399.0" y1="318.0" x2="399.0" y2="366.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="371.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="399.0" y="343.0" fill="#14584c" font-size="10" font-weight="600" text-anchor="middle">计入损失</text>
+<rect x="447.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="488.0" y="289.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 3：1574</text>
+<text x="488.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(很)</text>
+<rect x="447.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="488.0" y="385.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 4：658</text>
+<text x="488.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(好)</text>
+<line x1="488.0" y1="318.0" x2="488.0" y2="366.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="460.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="488.0" y="343.0" fill="#14584c" font-size="10" font-weight="600" text-anchor="middle">计入损失</text>
+<rect x="536.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="577.0" y="289.3" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 4：658</text>
+<text x="577.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(好)</text>
+<rect x="536.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="577.0" y="385.3" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">位置 5：2</text>
+<text x="577.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(EOS)</text>
+<line x1="577.0" y1="318.0" x2="577.0" y2="366.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="549.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+<text x="577.0" y="343.0" fill="#14584c" font-size="10" font-weight="600" text-anchor="middle">计入损失</text>
+<rect x="625.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="666.0" y="289.3" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">位置 5：2</text>
+<text x="666.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(EOS)</text>
+<rect x="625.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#faeaea" stroke="#b84a4a" stroke-width="1.3"/>
+<text x="666.0" y="385.3" fill="#7d2626" font-size="11.5" font-weight="600" text-anchor="middle">位置 6：-100</text>
+<text x="666.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(屏蔽)</text>
+<line x1="666.0" y1="318.0" x2="666.0" y2="366.0" stroke="#b0bcc9" stroke-width="1.4" fill="none" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+<rect x="638.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#faeaea" stroke="#b84a4a" stroke-width="1.0"/>
+<text x="666.0" y="343.0" fill="#7d2626" font-size="10" font-weight="600" text-anchor="middle">忽略跳过</text>
+<rect x="714.0" y="270.0" width="82.0" height="48.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3"/>
+<text x="755.0" y="289.3" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 6：0</text>
+<text x="755.0" y="306.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(PAD)</text>
+<rect x="714.0" y="366.0" width="82.0" height="48.0" rx="6" fill="#faeaea" stroke="#b84a4a" stroke-width="1.3"/>
+<text x="755.0" y="385.3" fill="#7d2626" font-size="11.5" font-weight="600" text-anchor="middle">位置 7：-100</text>
+<text x="755.0" y="402.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">(屏蔽)</text>
+<line x1="755.0" y1="318.0" x2="755.0" y2="366.0" stroke="#b0bcc9" stroke-width="1.4" fill="none" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+<rect x="727.0" y="331.0" width="56.0" height="18.0" rx="4" fill="#faeaea" stroke="#b84a4a" stroke-width="1.0"/>
+<text x="755.0" y="343.0" fill="#7d2626" font-size="10" font-weight="600" text-anchor="middle">忽略跳过</text>
+<line x1="808.0" y1="260.0" x2="808.0" y2="418.0" stroke="#c8d1dc" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+<text x="864.0" y="260.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">切片舍弃项</text>
+<rect x="820.0" y="270.0" width="88.0" height="48.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.2" stroke-dasharray="4 2"/>
+<text x="864.0" y="289.4" fill="#5c6d7e" font-size="11" font-weight="600" text-anchor="middle">舍弃输入末位</text>
+<text x="864.0" y="306.0" fill="#5c6d7e" font-size="10" font-weight="500" text-anchor="middle">位置 7：0</text>
+<rect x="820.0" y="366.0" width="88.0" height="48.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.2" stroke-dasharray="4 2"/>
+<text x="864.0" y="385.4" fill="#5c6d7e" font-size="11" font-weight="600" text-anchor="middle">舍弃标签首位</text>
+<text x="864.0" y="402.0" fill="#5c6d7e" font-size="10" font-weight="500" text-anchor="middle">位置 0：1</text>
+<rect x="28.0" y="428.0" width="880.0" height="48.0" rx="7" fill="#fff" stroke="#c8d1dc" stroke-width="1.1"/>
+<text x="468.0" y="448.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">有效预测共 5 步（位置 0 的 BOS 预测首词“今天”，直至位置 4 的“好”预测结束标记 EOS），损失取这 5 步的均值；</text>
+<text x="468.0" y="467.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">标签位置 0 的 BOS 在错位切片时被直接剔除（从不作为被预测目标），位置 6、7 的 −100 则屏蔽了末尾填充位的损失。</text>
+</g>
+</svg>
