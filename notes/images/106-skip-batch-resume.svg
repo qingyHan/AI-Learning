@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 444" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="444" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="200.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">中断前（第 e 轮）：以轮次种子生成确定性排列，完成前 2 个批次后保存断点</text>
+<rect x="28.0" y="64.0" width="152.0" height="92.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="104.0" y="95.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">轮次随机种子</text>
+<text x="104.0" y="114.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">基础种子 + 轮次 e</text>
+<text x="104.0" y="132.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">生成 12 个样本排列</text>
+<line x1="180.0" y1="110.0" x2="212.0" y2="110.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="214.0" y="64.0" width="152.0" height="92.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="290.0" y="95.9" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">批次 1（步号 1）</text>
+<text x="290.0" y="114.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [7, 2, 11]</text>
+<text x="290.0" y="132.3" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">已完成训练 ✓</text>
+<rect x="394.0" y="64.0" width="152.0" height="92.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="470.0" y="95.9" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">批次 2（步号 2）</text>
+<text x="470.0" y="114.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [0, 9, 4]</text>
+<text x="470.0" y="132.3" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">已训并存断点 ★</text>
+<rect x="574.0" y="64.0" width="152.0" height="92.0" rx="7" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="650.0" y="95.9" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">批次 3（步号 3）</text>
+<text x="650.0" y="114.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [5, 1, 8]</text>
+<text x="650.0" y="132.3" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">中断时尚未执行</text>
+<rect x="754.0" y="64.0" width="152.0" height="92.0" rx="7" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="830.0" y="95.9" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">批次 4（步号 4）</text>
+<text x="830.0" y="114.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [10, 3, 6]</text>
+<text x="830.0" y="132.3" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">中断时尚未执行</text>
+<line x1="366.0" y1="110.0" x2="394.0" y2="110.0" stroke="#2a7f6f" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)"/>
+<line x1="560.0" y1="56.0" x2="560.0" y2="164.0" stroke="#b84a4a" stroke-width="2.0" fill="none" stroke-dasharray="4 2"/>
+<line x1="726.0" y1="110.0" x2="754.0" y2="110.0" stroke="#b0bcc9" stroke-width="1.4" fill="none" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+<text x="470.0" y="188.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">检查点记录断点位置：当前处于第 e 轮，本轮已完成前 s = 2 个批次（红色虚线处中断）</text>
+<rect x="14.0" y="226.0" width="912.0" height="204.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="250.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">恢复后（第 e 轮）：相同种子复现同一排列，在索引层跳过前 2 批，从步号 3 无缝接续</text>
+<rect x="28.0" y="274.0" width="152.0" height="92.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="104.0" y="305.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">相同轮次种子</text>
+<text x="104.0" y="324.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">基础种子 + 轮次 e</text>
+<text x="104.0" y="342.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">复现完全相同排列</text>
+<line x1="180.0" y1="320.0" x2="212.0" y2="320.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="214.0" y="274.0" width="152.0" height="92.0" rx="7" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="290.0" y="305.9" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">批次 1（跳过 1/2）</text>
+<text x="290.0" y="324.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">样本 [7, 2, 11]</text>
+<text x="290.0" y="342.4" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">仅丢弃索引（不读盘）</text>
+<rect x="394.0" y="274.0" width="152.0" height="92.0" rx="7" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text x="470.0" y="305.9" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">批次 2（跳过 2/2）</text>
+<text x="470.0" y="324.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">样本 [0, 9, 4]</text>
+<text x="470.0" y="342.4" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">仅丢弃索引（不读盘）</text>
+<rect x="574.0" y="274.0" width="152.0" height="92.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="650.0" y="305.9" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">批次 3（步号 3）</text>
+<text x="650.0" y="324.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [5, 1, 8]</text>
+<text x="650.0" y="342.4" fill="#7a4e10" font-size="11" font-weight="600" text-anchor="middle">续训首步产出 ▶</text>
+<rect x="754.0" y="274.0" width="152.0" height="92.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="830.0" y="305.9" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">批次 4（步号 4）</text>
+<text x="830.0" y="324.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">样本 [10, 3, 6]</text>
+<text x="830.0" y="342.4" fill="#1d4468" font-size="11" font-weight="600" text-anchor="middle">正常接续训练 ▶</text>
+<line x1="366.0" y1="320.0" x2="394.0" y2="320.0" stroke="#b0bcc9" stroke-width="1.4" fill="none" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+<line x1="560.0" y1="266.0" x2="560.0" y2="372.0" stroke="#2a7f6f" stroke-width="2.0" fill="none" stroke-dasharray="4 2"/>
+<line x1="726.0" y1="320.0" x2="754.0" y2="320.0" stroke="#2f5d8a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="28.0" y="380.0" width="880.0" height="36.0" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="468.0" y="402.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">步数对齐：采样器剩余批次长度 = 4 − 2 = 2，传入单轮训练循环的总步数还原为 2 + 2 = 4，步号从 2 + 1 = 3 开始，学习率曲线完全连续。</text>
+</g>
+</svg>
