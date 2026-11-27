@@ -55,6 +55,12 @@ pip install -r requirements.txt
 | 第 6 讲 | [训练脚本与断点续训](./notes/106-训练脚本与断点续训.md) | `trainer/trainer_utils.py` (`lm_checkpoint` / `SkipBatchSampler`)、`trainer/train_pretrain.py` | `test/test_106_checkpoint.py` |
 | 第 7 讲 | [预训练实战与效果评测](./notes/107-预训练实战与效果评测.md) | `eval/eval_utils.py`、`eval/eval_pretrain.py`、`colab/pretrain_mini.ipynb` | `test/test_107_eval.py` |
 
+### 第二部分：混合专家模型 MoE（进行中）
+
+| 讲次 | 讲义 | 核心代码落点 | 配套测试 |
+| :---: | --- | --- | --- |
+| 第 8 讲 | [稀疏混合专家与门控路由](./notes/201-稀疏混合专家与门控路由.md) | `model/model_minimind.py` (`MOEFeedForward`) | `test/test_201_moe_layer.py` |
+
 ## 快速验证与运行
 
 在仓库根目录下运行全套单元测试（纯 CPU 轻量模型即可在约 1 分钟内跑通全部检查）：

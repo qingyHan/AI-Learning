@@ -183,6 +183,49 @@ class FeedForward(nn.Module):
         return self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
 
 
+class MOEFeedForward(nn.Module):
+    """稀疏混合专家前馈层：由线性门控路由器与多个独立 SwiGLU 专家组成。"""
+
+    def __init__(self, config):
+        super().__init__()
+        self.config = config
+        self.gate = nn.Linear(config.hidden_size, config.num_experts, bias=False)  # 路由器：768 → E
+        self.experts = nn.ModuleList(
+            [FeedForward(config, intermediate_size=config.moe_intermediate_size) for _ in range(config.num_experts)]
+        )  # E 个结构相同、参数独立的专家网络
+
+    def forward(self, x):
+        batch_size, seq_len, hidden_dim = x.shape
+        x_flat = x.view(-1, hidden_dim)  # 展平为二维 token 序列 [N, 768]，其中 N = B * T
+        scores = F.softmax(self.gate(x_flat).float(), dim=-1)  # 计算每个 token 对 E 个专家的路由概率 [N, E]
+        topk_weight, topk_idx = torch.topk(scores, k=self.config.num_experts_per_tok, dim=-1, sorted=False)  # 选出 Top-k 专家 [N, k]
+
+        if self.config.norm_topk_prob:
+            if self.config.num_experts_per_tok > 1:
+                topk_weight = topk_weight / (topk_weight.sum(dim=-1, keepdim=True) + 1e-20)  # k > 1 时重归一化选中专家权重
+            else:
+                top1_prob = F.softmax(self.gate(x_flat.detach()).float(), dim=-1).gather(1, topk_idx)
+                topk_weight = top1_prob - top1_prob.detach() + 1.0  # k = 1 时直通梯度估计：前向恒为 1.0，反向梯度传回 gate
+
+        y = torch.zeros_like(x_flat)
+        for i, expert in enumerate(self.experts):
+            mask = topk_idx == i  # 定位选中第 i 号专家的位置 [N, k]
+            if mask.any():
+                token_idx = mask.any(dim=-1).nonzero().flatten()  # 取出命中第 i 号专家的 token 下标
+                weight = topk_weight[mask].view(-1, 1)  # 取出对应的路由加权系数 [N_i, 1]
+                y.index_add_(0, token_idx, (expert(x_flat[token_idx]) * weight).to(y.dtype))  # 累加专家输出回对应 token 位置
+            elif self.training:
+                y[0, 0] += sum((p * 0.0).sum() for p in expert.parameters()).to(y.dtype)  # 空载专家零系数挂载计算图，防止多卡 DDP 同步死锁
+
+        if self.training and self.config.router_aux_loss_coef > 0:
+            load = F.one_hot(topk_idx.view(-1), num_classes=self.config.num_experts).float().mean(0)  # 各专家实际承接的样本占比 f_i
+            self.aux_loss = (load * scores.mean(0)).sum() * self.config.num_experts * self.config.router_aux_loss_coef  # α * E * Σ(f_i * P_i)
+        else:
+            self.aux_loss = x.new_zeros(1).squeeze()
+
+        return y.view(batch_size, seq_len, hidden_dim)
+
+
 class MiniMindBlock(nn.Module):
     """单个 Transformer Block：子层前 RMSNorm，子层后残差相加。"""
 
