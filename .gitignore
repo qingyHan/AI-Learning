@@ -2,6 +2,7 @@
 planning/
 docs/
 figure-src/
+records/
 
 # 数据与权重
 dataset/*.jsonl
