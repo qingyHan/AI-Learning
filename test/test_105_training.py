@@ -172,7 +172,7 @@ def test_gradient_clipping_norm_and_direction():
     assert torch.allclose(clipped_vec, orig_vec * scale, atol=1e-5)
 
 
-def test_train_epoch_overfits_small_dataset():
+def test_train_epoch_overfits_small_dataset(tmp_path):
     setup_seed(7)
     cfg = small_config()
     model = MiniMindForCausalLM(cfg).train()
@@ -200,6 +200,10 @@ def test_train_epoch_overfits_small_dataset():
     ds = TensorDataset(seq, lbl)
     loader = DataLoader(ds, batch_size=2, shuffle=False)
 
+    save_dir = tmp_path / "out"
+    ckp_dir = tmp_path / "checkpoints"
+    save_dir.mkdir(parents=True, exist_ok=True)
+
     epochs = 35
     train_pretrain_mod.args = SimpleNamespace(
         device="cpu",
@@ -208,7 +212,13 @@ def test_train_epoch_overfits_small_dataset():
         accumulation_steps=2,
         grad_clip=1.0,
         log_interval=100,
+        save_interval=1000,
+        use_moe=0,
+        save_dir=str(save_dir),
+        checkpoint_dir=str(ckp_dir),
+        save_weight="pretrain_test",
     )
+    train_pretrain_mod.lm_config = cfg
     train_pretrain_mod.model = model
     train_pretrain_mod.optimizer = optimizer
     train_pretrain_mod.autocast_ctx = nullcontext()

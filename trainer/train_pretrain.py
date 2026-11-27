@@ -84,10 +84,12 @@ def train_epoch(epoch, loader, iters, start_step=0, wandb=None):
             model.eval()
             moe_suffix = "_moe" if args.use_moe else ""
             ckp = f"{args.save_dir}/{args.save_weight}_{lm_config.hidden_size}{moe_suffix}.pth"
+            ckp_tmp = ckp + ".tmp"
             raw_model = model.module if isinstance(model, DistributedDataParallel) else model
             raw_model = getattr(raw_model, "_orig_mod", raw_model)
             state_dict = raw_model.state_dict()
-            torch.save({k: v.half().cpu() for k, v in state_dict.items()}, ckp)  # 保存 float16 推理权重至 save_dir
+            torch.save({k: v.half().cpu() for k, v in state_dict.items()}, ckp_tmp)  # 先写临时文件再原子替换至 save_dir
+            os.replace(ckp_tmp, ckp)
             lm_checkpoint(
                 lm_config,
                 weight=args.save_weight,
@@ -107,10 +109,10 @@ def train_epoch(epoch, loader, iters, start_step=0, wandb=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="MiniMind Pretraining")
-    parser.add_argument("--save_dir", type=str, default="../out", help="模型权重保存目录")
-    parser.add_argument("--checkpoint_dir", type=str, default="../checkpoints", help="续训检查点保存目录")
+    parser.add_argument("--save_dir", type=str, default="./out", help="模型权重保存目录")
+    parser.add_argument("--checkpoint_dir", type=str, default="./checkpoints", help="续训检查点保存目录")
     parser.add_argument("--save_weight", default="pretrain", type=str, help="保存权重的前缀名")
-    parser.add_argument("--tokenizer_path", type=str, default="../model", help="分词器目录路径")
+    parser.add_argument("--tokenizer_path", type=str, default="./model", help="分词器目录路径")
     parser.add_argument("--epochs", type=int, default=2, help="训练轮数")
     parser.add_argument("--batch_size", type=int, default=32, help="微批量大小")
     parser.add_argument("--learning_rate", type=float, default=5e-4, help="初始学习率")
@@ -126,7 +128,7 @@ if __name__ == "__main__":
     parser.add_argument("--max_seq_len", default=340, type=int, help="训练序列最大截断长度")
     parser.add_argument("--use_moe", default=0, type=int, choices=[0, 1], help="是否使用 MoE 架构（0=否，1=是）")
     parser.add_argument("--seed", default=42, type=int, help="随机种子")
-    parser.add_argument("--data_path", type=str, default="../dataset/pretrain_t2t_mini.jsonl", help="预训练数据路径")
+    parser.add_argument("--data_path", type=str, default="./dataset/pretrain_t2t_mini.jsonl", help="预训练数据路径")
     parser.add_argument("--from_weight", default="none", type=str, help="初始权重名称，none 表示从头训练")
     parser.add_argument("--from_resume", default=0, type=int, choices=[0, 1], help="是否自动检测并续训（0=否，1=是）")
     parser.add_argument("--use_wandb", action="store_true", help="是否启用实验追踪")

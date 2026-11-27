@@ -10,6 +10,8 @@ checkpoints/
 out/
 
 # Python / IDE
+.venv/
+uv.lock
 __pycache__/
 *.pyc
 .pytest_cache/

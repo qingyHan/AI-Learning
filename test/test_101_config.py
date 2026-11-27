@@ -28,6 +28,9 @@ MODEL_DIR = os.path.join(ROOT, "model")
         "dataset/lm_dataset.py",
         "trainer/trainer_utils.py",
         "trainer/train_pretrain.py",
+        "eval/__init__.py",
+        "eval/eval_utils.py",
+        "eval/eval_pretrain.py",
     ],
 )
 def test_project_files_exist(path):
@@ -35,7 +38,7 @@ def test_project_files_exist(path):
     assert os.path.isfile(os.path.join(ROOT, path)), f"缺少文件：{path}"
 
 
-@pytest.mark.parametrize("module", ["model.model_minimind", "dataset.lm_dataset", "trainer.trainer_utils"])
+@pytest.mark.parametrize("module", ["model.model_minimind", "dataset.lm_dataset", "trainer.trainer_utils", "eval.eval_utils"])
 def test_modules_importable(module):
     # 能导入说明包结构（__init__.py）和文件名都没有写错
     importlib.import_module(module)
@@ -85,11 +88,12 @@ def test_yarn_only_when_enabled():
 
 
 def test_config_round_trip(tmp_path):
-    # 保存再读取，字段不能丢，派生字段（intermediate_size）要一致
-    c = MiniMindConfig(hidden_size=128, num_hidden_layers=3)
+    # 保存再读取，字段不能丢，派生字段（intermediate_size）与 YaRN 配置要一致
+    c = MiniMindConfig(hidden_size=128, num_hidden_layers=3, inference_rope_scaling=True)
     c.save_pretrained(tmp_path)
     c2 = MiniMindConfig.from_pretrained(tmp_path)
     assert (c2.hidden_size, c2.num_hidden_layers, c2.intermediate_size) == (128, 3, c.intermediate_size)
+    assert c2.rope_scaling is not None and c2.rope_scaling["factor"] == 16
 
 
 # ---------- 分词器 ----------

@@ -40,18 +40,24 @@ class MiniMindConfig(PretrainedConfig):
         self.eos_token_id = kwargs.get("eos_token_id", 2)  # 序列结束 token 的 id
 
         self.inference_rope_scaling = kwargs.get("inference_rope_scaling", False)  # 推理时是否启用 YaRN 外推
-        self.rope_scaling = (
+        rope_scaling = (
             {
                 "beta_fast": 32,
                 "beta_slow": 1,
                 "factor": 16,
                 "original_max_position_embeddings": 2048,
                 "attention_factor": 1.0,
+                "rope_theta": self.rope_theta,
+                "rope_type": "yarn",
                 "type": "yarn",
             }
             if self.inference_rope_scaling
             else None
         )
+        if isinstance(getattr(PretrainedConfig, "rope_scaling", None), property):  # 兼容 transformers 5.x，避免触发 rope_scaling 弃用警告
+            self.rope_parameters = rope_scaling
+        else:
+            self.rope_scaling = rope_scaling
 
         ### MoE 相关配置（use_moe=False 时不使用）
         self.num_experts = kwargs.get("num_experts", 4)
@@ -279,7 +285,7 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
         if labels is not None:  # 错位预测：位置 0..T-2 预测位置 1..T-1
             shift_logits = logits[..., :-1, :].contiguous()
             shift_labels = labels[..., 1:].contiguous()
-            loss = F.cross_entropy(shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1), ignore_index=-100)
+            loss = F.cross_entropy(shift_logits.view(-1, shift_logits.size(-1)).float(), shift_labels.view(-1), ignore_index=-100)
         return MoeCausalLMOutputWithPast(
             loss=loss,
             aux_loss=aux_loss,

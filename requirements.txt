@@ -1,13 +1,6 @@
-# AI-Learning 预训练部分的直接依赖。
-# Python 3.12.13。本文件只记录已经核对过的版本，不创建虚拟环境。
-# torch 为 CUDA 13.0 轮子。仅在 CPU 上跑测试时，换同版本的 CPU 轮子即可。
-# train_pretrain.py 的 --use_wandb 会再导入 swanlab，前 7 讲默认不启用。
-
 --extra-index-url https://download.pytorch.org/whl/cu130
-
 torch==2.14.1+cu130
-transformers==5.22.2
-datasets==5.2.0
-pyarrow==26.0.1
-numpy==2.5.4
-pytest==9.2.0
+transformers>=4.57.6
+datasets>=3.6.0
+numpy>=1.26.4
+pytest>=8.0.0

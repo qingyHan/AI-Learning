@@ -102,7 +102,7 @@ JSONL 文本经分词器变为 token id，并补齐到长度 $T$，得到 `input
 
 ## 6. 项目目录
 
-图 1-3 的三步分别对应目录 `model`、`dataset` 与 `trainer`。本讲建立目录和文件，后续各讲在这些文件中写入实现。
+图 1-3 的三步对应目录 `model`、`dataset`、`trainer` 与 `eval`。本讲建立目录和文件，后续各讲在这些文件中写入实现。
 
 ```text
 .
@@ -117,6 +117,10 @@ JSONL 文本经分词器变为 token id，并补齐到长度 $T$，得到 `input
 ├── trainer/
 │   ├── trainer_utils.py      学习率、检查点等训练工具
 │   └── train_pretrain.py     预训练脚本
+├── eval/
+│   ├── __init__.py
+│   ├── eval_utils.py         困惑度与核采样解码工具
+│   └── eval_pretrain.py      预训练评测与生成脚本
 ├── notes/                    讲解笔记
 └── test/                     每一讲对应的测试
 ```
@@ -130,19 +134,18 @@ JSONL 文本经分词器变为 token id，并补齐到长度 $T$，得到 `input
     <tr><td align="center"><code>dataset/lm_dataset.py</code></td><td align="center">预训练数据集</td><td align="center">第 4 讲</td></tr>
     <tr><td align="center"><code>trainer/trainer_utils.py</code></td><td align="center">学习率、检查点</td><td align="center">第 5、6 讲</td></tr>
     <tr><td align="center"><code>trainer/train_pretrain.py</code></td><td align="center">训练循环与保存恢复</td><td align="center">第 5、6 讲</td></tr>
+    <tr><td align="center"><code>eval/eval_utils.py</code></td><td align="center">困惑度计算与核采样解码</td><td align="center">第 7 讲</td></tr>
+    <tr><td align="center"><code>eval/eval_pretrain.py</code></td><td align="center">预训练效果评测与续写对比</td><td align="center">第 7 讲</td></tr>
   </tbody>
 </table>
 
-建立目录与空文件的命令如下。
+建立目录与空文件的跨平台命令如下。
 
 ```bash
-mkdir model dataset trainer notes test
-touch model/__init__.py model/model_minimind.py
-touch dataset/__init__.py dataset/lm_dataset.py
-touch trainer/trainer_utils.py trainer/train_pretrain.py
+python -c "from pathlib import Path; [Path(d).mkdir(exist_ok=True) for d in ('model','dataset','trainer','eval','notes','test')]; [Path(f).touch() for f in ('model/__init__.py','model/model_minimind.py','dataset/__init__.py','dataset/lm_dataset.py','trainer/trainer_utils.py','trainer/train_pretrain.py','eval/__init__.py','eval/eval_utils.py','eval/eval_pretrain.py')]"
 ```
 
-`__init__.py` 将 `model` 与 `dataset` 声明为 Python 包，因此可以写 `from model.model_minimind import MiniMindConfig`。`trainer` 中的文件作为脚本运行，不作为包导入。`dataset/lm_dataset.py`、`trainer/trainer_utils.py` 与 `trainer/train_pretrain.py` 各以一行文档字符串标明用途，实现分别留到后面各讲。
+`__init__.py` 将 `model`、`dataset` 与 `eval` 声明为 Python 包，因此可以写 `from model.model_minimind import MiniMindConfig`。尚未实现的各模块文件先以一行文档字符串标明用途，实现分别留到后面各讲。
 
 分词器取自 MiniMind 仓库的 commit `233d00f`，放入 `model/`。分词器不在本仓库中训练。
 
@@ -247,18 +250,24 @@ class MiniMindConfig(PretrainedConfig):
         self.eos_token_id = kwargs.get("eos_token_id", 2)  # 序列结束 token 的 id
 
         self.inference_rope_scaling = kwargs.get("inference_rope_scaling", False)  # 推理时是否启用 YaRN 外推
-        self.rope_scaling = (
+        rope_scaling = (
             {
                 "beta_fast": 32,
                 "beta_slow": 1,
                 "factor": 16,
                 "original_max_position_embeddings": 2048,
                 "attention_factor": 1.0,
+                "rope_theta": self.rope_theta,
+                "rope_type": "yarn",
                 "type": "yarn",
             }
             if self.inference_rope_scaling
             else None
         )
+        if isinstance(getattr(PretrainedConfig, "rope_scaling", None), property):  # 兼容 transformers 5.x，避免触发 rope_scaling 弃用警告
+            self.rope_parameters = rope_scaling
+        else:
+            self.rope_scaling = rope_scaling
 
         ### MoE 相关配置（use_moe=False 时不使用）
         self.num_experts = kwargs.get("num_experts", 4)

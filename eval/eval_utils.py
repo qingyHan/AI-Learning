@@ -51,7 +51,7 @@ def sample_top_p(probs, top_p=0.85):
 
 
 @torch.no_grad()
-def generate_text(model, tokenizer, prompt, max_new_tokens=64, temperature=0.85, top_p=0.85, device="cpu"):
+def generate_text(model, tokenizer, prompt, max_new_tokens=64, temperature=0.85, top_p=0.85, device="cuda"):
     """使用增量键值缓存（KV Cache）执行自回归文本续写，遇到 EOS 标记提前终止。"""
     if temperature < 0.0:
         raise ValueError(f"temperature 必须大于或等于 0.0，当前值为 {temperature}")

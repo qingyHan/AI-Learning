@@ -100,7 +100,7 @@ def test_lm_checkpoint_atomic_save_load_and_world_size_scaling(tmp_path):
     assert list(save_dir.glob("*.tmp")) == []
 
     # 验证轻量权重文件为 float16 且键名已剥离 _orig_mod 前缀
-    half_weights = torch.load(ckp_file, map_location="cpu")
+    half_weights = torch.load(ckp_file, map_location="cpu", weights_only=True)
     assert all(not k.startswith("_orig_mod.") for k in half_weights.keys())
     assert all(v.dtype == torch.float16 for v in half_weights.values())
 
@@ -128,7 +128,7 @@ def test_lm_checkpoint_atomic_save_load_and_world_size_scaling(tmp_path):
         assert torch.equal(orig_opt_state[k]["exp_avg_sq"], load_opt_state[k]["exp_avg_sq"])
 
     # 验证保存时 world_size=4、恢复时单卡 world_size=1 的步数自动折算 (12 * 4 // 1 = 48)
-    raw_resume = torch.load(resume_file, map_location="cpu")
+    raw_resume = torch.load(resume_file, map_location="cpu", weights_only=False)
     raw_resume["world_size"] = 4
     torch.save(raw_resume, resume_file)
     scaled_data = lm_checkpoint(cfg, weight="pretrain", save_dir=str(save_dir))
@@ -279,7 +279,7 @@ def test_run_full_train_pretrain_script_via_cli(tmp_path):
 
     # 2. 修改保存的 resume 检查点模拟在第 0 轮 step=1 处中断，再用 --from_resume 1 跑完
     resume_file = ckp_dir / "pretrain_64_resume.pth"
-    ckp_data = torch.load(resume_file, map_location="cpu")
+    ckp_data = torch.load(resume_file, map_location="cpu", weights_only=False)
     ckp_data["epoch"] = 0
     ckp_data["step"] = 1
     torch.save(ckp_data, resume_file)
