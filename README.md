@@ -60,6 +60,7 @@ pip install -r requirements.txt
 | 讲次 | 讲义 | 核心代码落点 | 配套测试 |
 | :---: | --- | --- | --- |
 | 第 8 讲 | [稀疏混合专家与门控路由](./notes/201-稀疏混合专家与门控路由.md) | `model/model_minimind.py` (`MOEFeedForward`) | `test/test_201_moe_layer.py` |
+| 第 9 讲 | [MoE 模型组装、参数账本与训练链路](./notes/202-MoE模型组装、参数账本与训练链路.md) | `model/model_minimind.py` (`MiniMindBlock` / `MiniMindModel`)、`trainer/` | `test/test_202_moe_model.py` |
 
 ## 快速验证与运行
 

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 468" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="468" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="16.0" y="16.0" width="404.0" height="436.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="218.0" y="38.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">单层 Transformer Block 内部条件装配（第 l 层）</text>
+<rect x="118.0" y="52.0" width="200.0" height="36.0" rx="7" fill="#ffffff" stroke="#44546a" stroke-width="1.3"/>
+<text x="218.0" y="74.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">入口隐藏状态 x^(l)  [B, T, 768]</text>
+<line x1="218.0" y1="88.0" x2="218.0" y2="114.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="76.0" y="116.0" width="284.0" height="52.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="218.0" y="137.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">前置 RMSNorm₁ + 因果自注意力子层</text>
+<text x="218.0" y="154.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">读写本层键值缓存 [B, T_all, 4, 96]（与稠密模型一致）</text>
+<path d="M 118,70 L 42,70 L 42,192 L 198,192" fill="none" stroke="#44546a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<line x1="218.0" y1="168.0" x2="218.0" y2="182.0" stroke="#44546a" stroke-width="1.4" fill="none"/>
+<circle cx="218" cy="192" r="11" fill="#ffffff" stroke="#44546a" stroke-width="1.4"/>
+<text x="218.0" y="196.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">+</text>
+<text x="312.0" y="196.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">中间状态 h^(l)</text>
+<line x1="218.0" y1="203.0" x2="218.0" y2="226.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="126.0" y="228.0" width="184.0" height="30.0" rx="7" fill="#ffffff" stroke="#44546a" stroke-width="1.3"/>
+<text x="218.0" y="246.9" fill="#1b2733" font-size="11.2" font-weight="600" text-anchor="middle">前置 RMSNorm₂（权重 768）</text>
+<rect x="36.0" y="272.0" width="364.0" height="108.0" rx="8" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="218.0" y="289.0" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">按配置开关选择前馈子层结构</text>
+<rect x="48.0" y="300.0" width="144.0" height="68.0" rx="7" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="120.0" y="321.4" fill="#7b8a9a" font-size="11" font-weight="600" text-anchor="middle">稠密前馈（关闭 MoE）</text>
+<text x="120.0" y="337.7" fill="#7b8a9a" font-size="10.5" font-weight="500" text-anchor="middle">单一 SwiGLU 网络</text>
+<text x="120.0" y="354.1" fill="#7b8a9a" font-size="10.2" font-weight="500" text-anchor="middle">无路由辅助损失</text>
+<rect x="204.0" y="300.0" width="184.0" height="68.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.6"/>
+<text x="296.0" y="321.2" fill="#14584c" font-size="11.2" font-weight="600" text-anchor="middle">稀疏混合专家（开启 MoE）</text>
+<text x="296.0" y="337.7" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle">门控 W_g + E=4 专家（Top-k）</text>
+<text x="296.0" y="354.3" fill="#7a4e10" font-size="10.4" font-weight="600" text-anchor="middle">产出特征 + 标量 L_aux^(l)</text>
+<path d="M 218,258 L 296,300" fill="none" stroke="#2a7f6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<path d="M 207,192 L 30,192 L 30,404 L 198,404" fill="none" stroke="#44546a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<path d="M 296,368 L 296,404 L 232,404" fill="none" stroke="#2a7f6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<circle cx="218" cy="404" r="11" fill="#ffffff" stroke="#44546a" stroke-width="1.4"/>
+<text x="218.0" y="408.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">+</text>
+<rect x="126.0" y="422.0" width="184.0" height="24.0" rx="5" fill="#ffffff" stroke="#44546a" stroke-width="1.2"/>
+<text x="218.0" y="437.9" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">输出 y^(l)  [B, T, 768]</text>
+<rect x="436.0" y="16.0" width="488.0" height="436.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="680.0" y="38.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">8 层主干前向传播与跨层辅助损失旁路汇总</text>
+<rect x="472.0" y="52.0" width="200.0" height="34.0" rx="7" fill="#ffffff" stroke="#44546a" stroke-width="1.3"/>
+<text x="572.0" y="72.9" fill="#1b2733" font-size="11.2" font-weight="600" text-anchor="middle">输入序列 → 词嵌入 [B, T, 768]</text>
+<line x1="572.0" y1="86.0" x2="572.0" y2="104.0" stroke="#44546a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+<rect x="472.0" y="104.0" width="200.0" height="38.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="572.0" y="126.9" fill="#14584c" font-size="11.2" font-weight="600" text-anchor="middle">第 0 层 MoE Block  (24.19M)</text>
+<line x1="672.0" y1="123.0" x2="774.0" y2="123.0" stroke="#a86b1d" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-warm)"/>
+<text x="723.0" y="117.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">L_aux^(0)</text>
+<rect x="472.0" y="158.0" width="200.0" height="38.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="572.0" y="180.9" fill="#14584c" font-size="11.2" font-weight="600" text-anchor="middle">第 1 层 MoE Block  (24.19M)</text>
+<line x1="672.0" y1="177.0" x2="774.0" y2="177.0" stroke="#a86b1d" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-warm)"/>
+<text x="723.0" y="171.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">L_aux^(1)</text>
+<rect x="472.0" y="226.0" width="200.0" height="38.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="572.0" y="248.9" fill="#14584c" font-size="11.2" font-weight="600" text-anchor="middle">第 7 层 MoE Block  (24.19M)</text>
+<line x1="672.0" y1="245.0" x2="774.0" y2="245.0" stroke="#a86b1d" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-warm)"/>
+<text x="723.0" y="239.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">L_aux^(7)</text>
+<line x1="572.0" y1="142.0" x2="572.0" y2="158.0" stroke="#44546a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+<text x="572.0" y="211.0" fill="#3e5166" font-size="10.8" font-weight="600" text-anchor="middle">⋮  第 2 .. 6 层同构堆叠（共 8 层）  ⋮</text>
+<line x1="572.0" y1="264.0" x2="572.0" y2="286.0" stroke="#44546a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+<rect x="466.0" y="288.0" width="212.0" height="48.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="572.0" y="307.6" fill="#363d5a" font-size="11.2" font-weight="600" text-anchor="middle">最终 RMSNorm + 共享权重输出层</text>
+<text x="572.0" y="324.0" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">词表预测打分 [B, T, 6400]</text>
+<line x1="572.0" y1="336.0" x2="572.0" y2="360.0" stroke="#2f5d8a" stroke-width="1.5" fill="none" marker-end="url(#arr-blue)"/>
+<rect x="456.0" y="362.0" width="232.0" height="74.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="572.0" y="385.7" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">错位交叉熵主损失 L_logits</text>
+<text x="572.0" y="402.6" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">位置 0..T−2 预测位置 1..T−1</text>
+<text x="572.0" y="420.1" fill="#1d4468" font-size="10.4" font-weight="600" text-anchor="middle">衡量下一词预测准确度</text>
+<rect x="776.0" y="98.0" width="128.0" height="172.0" rx="8" fill="#ffffff" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="840.0" y="122.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">跨层标量累加</text>
+<text x="840.0" y="148.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">L_aux^(0)</text>
+<text x="840.0" y="168.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">+ L_aux^(1)</text>
+<text x="840.0" y="190.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">+  ⋯</text>
+<text x="840.0" y="212.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">+ L_aux^(7)</text>
+<text x="840.0" y="244.0" fill="#5c6d7e" font-size="10.2" font-weight="500" text-anchor="middle">评估态恒为 0</text>
+<line x1="840.0" y1="270.0" x2="840.0" y2="360.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arr-warm)"/>
+<rect x="736.0" y="362.0" width="172.0" height="74.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="822.0" y="385.7" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">总辅助损失 L_aux</text>
+<text x="822.0" y="402.9" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">Σ_{l=0..7} L_aux^(l)</text>
+<text x="822.0" y="420.1" fill="#7a4e10" font-size="10.4" font-weight="600" text-anchor="middle">8 层均衡基准 = 8 α</text>
+<path d="M 388,334 L 450,334 L 450,123 L 470,123" fill="none" stroke="#a86b1d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-warm)"/>
+</g>
+</svg>

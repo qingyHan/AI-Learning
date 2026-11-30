@@ -235,7 +235,7 @@ class MiniMindBlock(nn.Module):
         self.self_attn = Attention(config)
         self.input_layernorm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)  # 注意力前归一化，权重长度 768
         self.post_attention_layernorm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)  # 前馈前归一化，权重长度 768
-        self.mlp = FeedForward(config)
+        self.mlp = FeedForward(config) if not config.use_moe else MOEFeedForward(config)
 
     def forward(self, hidden_states, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
         residual = hidden_states  # 保存子层 1 入口前的输入 x
@@ -301,7 +301,10 @@ class MiniMindModel(nn.Module):
             )
             presents.append(present)
         hidden_states = self.norm(hidden_states)
-        aux_loss = hidden_states.new_zeros(1).squeeze()  # Dense 模型无专家路由辅助损失，恒为 0
+        aux_loss = sum(
+            [l.mlp.aux_loss for l in self.layers if isinstance(l.mlp, MOEFeedForward)],
+            hidden_states.new_zeros(1).squeeze(),
+        )  # 汇总全部 MoE 层的负载均衡辅助损失（Dense 模型恒为 0）
         return hidden_states, presents, aux_loss
 
 
