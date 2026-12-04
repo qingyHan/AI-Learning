@@ -20,9 +20,11 @@
 ├── eval/                       # 评测指标、采样解码原语与各阶段评测脚本
 │   ├── __init__.py
 │   ├── eval_utils.py
-│   └── eval_pretrain.py
+│   ├── eval_pretrain.py
+│   └── eval_moe.py
 ├── colab/                      # Google Colab 云端 GPU 预训练标准实验本
-│   └── pretrain_mini.ipynb
+│   ├── pretrain_mini.ipynb
+│   └── pretrain_moe.ipynb
 ├── notes/                      # 分讲课程讲义与 SVG 技术插图
 └── test/                       # 逐讲对应的 Pytest 自动化单元测试
 ```
@@ -55,12 +57,13 @@ pip install -r requirements.txt
 | 第 6 讲 | [训练脚本与断点续训](./notes/106-训练脚本与断点续训.md) | `trainer/trainer_utils.py` (`lm_checkpoint` / `SkipBatchSampler`)、`trainer/train_pretrain.py` | `test/test_106_checkpoint.py` |
 | 第 7 讲 | [预训练实战与效果评测](./notes/107-预训练实战与效果评测.md) | `eval/eval_utils.py`、`eval/eval_pretrain.py`、`colab/pretrain_mini.ipynb` | `test/test_107_eval.py` |
 
-### 第二部分：混合专家模型 MoE（进行中）
+### 第二部分：混合专家模型 MoE（共 3 讲）
 
 | 讲次 | 讲义 | 核心代码落点 | 配套测试 |
 | :---: | --- | --- | --- |
 | 第 8 讲 | [稀疏混合专家与门控路由](./notes/201-稀疏混合专家与门控路由.md) | `model/model_minimind.py` (`MOEFeedForward`) | `test/test_201_moe_layer.py` |
 | 第 9 讲 | [MoE 模型组装、参数账本与训练链路](./notes/202-MoE模型组装、参数账本与训练链路.md) | `model/model_minimind.py` (`MiniMindBlock` / `MiniMindModel`)、`trainer/` | `test/test_202_moe_model.py` |
+| 第 10 讲 | [MoE 预训练实战与同算力对比评测](./notes/203-MoE预训练实战与同算力对比评测.md) | `eval/eval_moe.py`、`colab/pretrain_moe.ipynb` | `test/test_203_moe_eval.py` |
 
 ## 快速验证与运行
 

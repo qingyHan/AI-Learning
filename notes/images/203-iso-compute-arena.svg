@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 444" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="444" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<text x="470.0" y="34.0" fill="#1b2733" font-size="13.8" font-weight="600" text-anchor="middle">同激活算力（Iso-Active-Compute）对比实验：严格锁定的控制变量与显存配比适配</text>
+<rect x="18.0" y="52.0" width="348.0" height="374.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="192.0" y="76.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">严格锁定的五项训练控制变量</text>
+<rect x="34.0" y="94.0" width="316.0" height="52.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="192.0" y="115.5" fill="#363d5a" font-size="11.6" font-weight="600" text-anchor="middle">1. 语料与分词词表</text>
+<text x="192.0" y="132.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">1,270,238 条样本 · 词表 V = 6400 · 截断长度 340</text>
+<rect x="34.0" y="158.0" width="316.0" height="52.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="192.0" y="179.5" fill="#363d5a" font-size="11.6" font-weight="600" text-anchor="middle">2. 单位置激活算力</text>
+<text x="192.0" y="196.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">每位置激活约 63.9M 参数（门控仅增 0.038%）</text>
+<rect x="34.0" y="222.0" width="316.0" height="52.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="192.0" y="243.5" fill="#363d5a" font-size="11.6" font-weight="600" text-anchor="middle">3. 等效全局批大小</text>
+<text x="192.0" y="260.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">B_eff = 微批量 × 累积步数 ≡ 256 条样本 / 更新步</text>
+<rect x="34.0" y="286.0" width="316.0" height="52.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="192.0" y="307.5" fill="#363d5a" font-size="11.6" font-weight="600" text-anchor="middle">4. 优化步数与调度</text>
+<text x="192.0" y="324.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">2 轮共 9,924 次参数更新 · 峰值学习率 5×10⁻⁴ 余弦退火</text>
+<rect x="34.0" y="350.0" width="316.0" height="52.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="192.0" y="371.5" fill="#363d5a" font-size="11.6" font-weight="600" text-anchor="middle">5. 评测集与解码策略</text>
+<text x="192.0" y="388.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">同一验证集有效位置集合 · 相同随机种子与核采样阈值</text>
+<rect x="384.0" y="52.0" width="538.0" height="374.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="653.0" y="76.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">单卡显存构成差异与等效梯度累积适配（以 15~16 GB 显存档为例）</text>
+<rect x="402.0" y="96.0" width="502.0" height="134.0" rx="8" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="420.0" y="120.0" fill="#1d4468" font-size="12.2" font-weight="600" text-anchor="start">对照组：64M 稠密基座（E = 1，总参数 63.91M）</text>
+<text x="420.0" y="142.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="start">配比：微批量 = 64，梯度累积 = 4  →  B_eff = 64 × 4 = 256</text>
+<rect x="420.0" y="158.0" width="460.0" height="26.0" rx="5" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<rect x="420.0" y="158.0" width="36.0" height="26.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.3"/>
+<rect x="456.0" y="158.0" width="326.0" height="26.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="619.0" y="175.0" fill="#1d4468" font-size="10.5" font-weight="600" text-anchor="middle">中间激活张量（微批量 64，约 11.6 GiB）</text>
+<text x="420.0" y="206.0" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="start">静态权重+动量 ≈ 1.0 GiB  |  总峰值 ≈ 12.6 GiB（余量充足）</text>
+<rect x="402.0" y="246.0" width="502.0" height="162.0" rx="8" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.6"/>
+<text x="420.0" y="270.0" fill="#14584c" font-size="12.2" font-weight="600" text-anchor="start">实验组：198M-A64M 混合专家（E = 4, k = 1，总参数 198.42M）</text>
+<text x="420.0" y="292.0" fill="#1b2733" font-size="10.8" font-weight="600" text-anchor="start">配比：微批量 = 32，梯度累积 = 8  →  B_eff = 32 × 8 = 256（更新步完全等价）</text>
+<rect x="420.0" y="308.0" width="460.0" height="26.0" rx="5" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<rect x="420.0" y="308.0" width="96.0" height="26.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="468.0" y="325.0" fill="#7a4e10" font-size="10.2" font-weight="600" text-anchor="middle">静态 3.0G</text>
+<rect x="516.0" y="308.0" width="196.0" height="26.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="614.0" y="325.0" fill="#14584c" font-size="10.4" font-weight="600" text-anchor="middle">中间激活（微批量 32，约 6.4 GiB）</text>
+<text x="420.0" y="356.0" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="start">静态权重+32专家动量升至 ≈ 3.0 GiB；微批量减半、累积翻倍后总峰值 ≈ 9.4 GiB</text>
+<text x="420.0" y="382.0" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="start">核心收益：单位置推理算力与 KV 缓存不变，可学习特征容量扩充至 3.10 倍</text>
+</g>
+</svg>

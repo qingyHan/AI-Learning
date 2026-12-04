@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 452" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="452" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<text x="470.0" y="34.0" fill="#1b2733" font-size="13.8" font-weight="600" text-anchor="middle">混合专家路由器健康度二维诊断：最大负载偏离度 μ_max 与归一化路由熵 H_norm</text>
+<rect x="92.0" y="68.0" width="484.0" height="316.0" rx="6" fill="#ffffff" stroke="#c8d1dc" stroke-width="1.3"/>
+<line x1="261.4" y1="68.0" x2="261.4" y2="384.0" stroke="#d5dee8" stroke-width="1.1" fill="none" stroke-dasharray="4 4"/>
+<line x1="92.0" y1="226.0" x2="576.0" y2="226.0" stroke="#d5dee8" stroke-width="1.1" fill="none" stroke-dasharray="4 4"/>
+<line x1="92.0" y1="384.0" x2="590.0" y2="384.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<line x1="92.0" y1="384.0" x2="92.0" y2="54.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<text x="334.0" y="424.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">最大负载偏离度  μ_max = E · max_i(f_i)   [1.0 = 绝对均衡  →  E = 单专家垄断]</text>
+<text x="110.0" y="404.0" fill="#14584c" font-size="10.4" font-weight="600" text-anchor="middle">1.00 (理想)</text>
+<text x="261.4" y="404.0" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">1.50 (轻度偏斜)</text>
+<text x="548.0" y="404.0" fill="#7d2626" font-size="10.4" font-weight="600" text-anchor="middle">4.00 (完全坍缩)</text>
+<text x="46.0" y="84.0" fill="#7a4e10" font-size="10.2" font-weight="600" text-anchor="middle">H_norm = 1.0</text>
+<text x="46.0" y="102.0" fill="#3e5166" font-size="9.8" font-weight="500" text-anchor="middle">(均匀盲猜)</text>
+<text x="46.0" y="226.0" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">0.50</text>
+<text x="46.0" y="366.0" fill="#14584c" font-size="10.2" font-weight="600" text-anchor="middle">H_norm → 0</text>
+<text x="46.0" y="382.0" fill="#14584c" font-size="9.8" font-weight="500" text-anchor="middle">(高置信专精)</text>
+<rect x="112.0" y="86.0" width="224.0" height="96.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="224.0" y="112.2" fill="#7a4e10" font-size="11.8" font-weight="600" text-anchor="middle">区域 A：近均匀低置信态</text>
+<text x="224.0" y="129.1" fill="#1b2733" font-size="10.8" font-weight="600" text-anchor="middle">μ_max 偏低,  H_norm &gt; 0.90</text>
+<text x="224.0" y="146.2" fill="#3e5166" font-size="10.0" font-weight="500" text-anchor="middle">单位置概率平坦 p_i ≈ 1/E（无专精边界）</text>
+<text x="224.0" y="163.4" fill="#7a4e10" font-size="10.0" font-weight="500" text-anchor="middle">成因：训练初期随机打分或系数 α 过大</text>
+<rect x="112.0" y="262.0" width="212.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.8"/>
+<text x="218.0" y="291.9" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">区域 B：健康专业化均衡态 ★</text>
+<text x="218.0" y="309.0" fill="#1b2733" font-size="10.6" font-weight="600" text-anchor="middle">μ_max ≤ 1.65,  H_norm 显著下降</text>
+<text x="218.0" y="326.3" fill="#14584c" font-size="10.2" font-weight="600" text-anchor="middle">微观单位置高置信选路（p* → 1）</text>
+<text x="218.0" y="343.8" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">宏观全批次各专家均匀承接样本</text>
+<rect x="352.0" y="250.0" width="208.0" height="116.0" rx="8" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="456.0" y="277.2" fill="#7d2626" font-size="12" font-weight="600" text-anchor="middle">区域 C：路由坍缩退化态</text>
+<text x="456.0" y="294.3" fill="#1b2733" font-size="10.8" font-weight="600" text-anchor="middle">μ_max → E (4.0),  H_norm → 0</text>
+<text x="456.0" y="311.6" fill="#7d2626" font-size="10.2" font-weight="600" text-anchor="middle">单一专家垄断近 100% 有效词元</text>
+<text x="456.0" y="329.1" fill="#3e5166" font-size="10.2" font-weight="500" text-anchor="middle">其余 E−1 个专家饥饿闲置</text>
+<text x="456.0" y="346.5" fill="#7d2626" font-size="10.0" font-weight="500" text-anchor="middle">成因：关闭辅助损失或学习率失稳</text>
+<path d="M 214,182 L 214,260" fill="none" stroke="#2a7f6f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<text x="262.0" y="224.0" fill="#14584c" font-size="10.6" font-weight="600" text-anchor="middle">正常收敛轨迹</text>
+<path d="M 336,142 C 402,158 436,196 452,248" fill="none" stroke="#b84a4a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+<text x="442.0" y="176.0" fill="#7d2626" font-size="10.6" font-weight="600" text-anchor="middle">α = 0 坍缩轨迹</text>
+<rect x="606.0" y="68.0" width="314.0" height="316.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="763.0" y="92.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">三项核心路由诊断指标</text>
+<rect x="622.0" y="108.0" width="282.0" height="78.0" rx="7" fill="#ffffff" stroke="#5b6386" stroke-width="1.3"/>
+<text x="763.0" y="134.1" fill="#363d5a" font-size="11.4" font-weight="600" text-anchor="middle">1. 有效词元掩码过滤（排除 PAD）</text>
+<text x="763.0" y="150.6" fill="#1b2733" font-size="10.4" font-weight="600" text-anchor="middle">仅统计 labels ≠ −100 的真实词元</text>
+<text x="763.0" y="167.4" fill="#3e5166" font-size="10.0" font-weight="500" text-anchor="middle">消除常数填充向量扎堆同一专家的假象</text>
+<rect x="622.0" y="198.0" width="282.0" height="82.0" rx="7" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="763.0" y="226.1" fill="#14584c" font-size="11.4" font-weight="600" text-anchor="middle">2. 最大负载偏离度 μ_max</text>
+<text x="763.0" y="242.8" fill="#1b2733" font-size="10.8" font-weight="600" text-anchor="middle">μ_max = E · max_i f_i ∈ [1, E]</text>
+<text x="763.0" y="259.4" fill="#3e5166" font-size="10.0" font-weight="500" text-anchor="middle">衡量最繁忙专家相对理想均值 1/E 的超载倍数</text>
+<rect x="622.0" y="292.0" width="282.0" height="80.0" rx="7" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="763.0" y="319.1" fill="#1d4468" font-size="11.4" font-weight="600" text-anchor="middle">3. 归一化单位置路由熵 H_norm</text>
+<text x="763.0" y="335.7" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle">H_norm = −Σ p_i ln(p_i) / ln(E) ∈ [0, 1]</text>
+<text x="763.0" y="352.4" fill="#3e5166" font-size="10.0" font-weight="500" text-anchor="middle">区分「高置信专业分工」与「盲目均匀平摊」</text>
+</g>
+</svg>

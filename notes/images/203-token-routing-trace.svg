@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 442" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+  <style>
+    .trace-line {
+      stroke-dasharray: 6 8;
+      animation: traceMove 2.0s linear infinite;
+    }
+    .active-cell {
+      animation: cellPulse 3.0s ease-in-out infinite;
+    }
+    @keyframes traceMove {
+      from { stroke-dashoffset: 28; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes cellPulse {
+      0%, 100% { stroke-opacity: 0.85; }
+      50%      { stroke-opacity: 1; filter: drop-shadow(0 0 2.5px rgba(42,127,111,0.26)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trace-line, .active-cell { animation: none; }
+      .trace-dot { display: none; }
+    }
+  </style>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="442" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<text x="470.0" y="34.0" fill="#1b2733" font-size="13.8" font-weight="600" text-anchor="middle">输入序列词元跨层路由轨迹：浅层按词法表征分流，深层按上下文预测语义分流</text>
+<rect x="20.0" y="54.0" width="176.0" height="366.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="108.0" y="76.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">输入序列词元</text>
+<rect x="34.0" y="92.0" width="148.0" height="40.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="108.0" y="115.9" fill="#1d4468" font-size="11.2" font-weight="600" text-anchor="middle">「今天」  ·  时间词</text>
+<rect x="34.0" y="144.0" width="148.0" height="40.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="108.0" y="167.9" fill="#14584c" font-size="11.2" font-weight="600" text-anchor="middle">「天气」  ·  实体词</text>
+<rect x="34.0" y="196.0" width="148.0" height="40.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="108.0" y="219.9" fill="#7a4e10" font-size="11.2" font-weight="600" text-anchor="middle">「2」  ·  数字符号</text>
+<rect x="34.0" y="248.0" width="148.0" height="40.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="108.0" y="271.9" fill="#7a4e10" font-size="11.2" font-weight="600" text-anchor="middle">「度」  ·  量词单位</text>
+<rect x="34.0" y="300.0" width="148.0" height="40.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="108.0" y="323.9" fill="#363d5a" font-size="11.2" font-weight="600" text-anchor="middle">「，」  ·  句中标点</text>
+<rect x="34.0" y="352.0" width="148.0" height="40.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="108.0" y="375.9" fill="#363d5a" font-size="11.2" font-weight="600" text-anchor="middle">「。」  ·  句末边界</text>
+<rect x="284.0" y="54.0" width="244.0" height="366.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="406.0" y="76.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">浅层（第 0 层）专家分工</text>
+<rect x="302.0" y="96.0" width="208.0" height="60.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5" class="active-cell"/>
+<text x="406.0" y="121.5" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">专家 E0</text>
+<text x="406.0" y="138.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">高频时间与修饰词</text>
+<rect x="302.0" y="174.0" width="208.0" height="60.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5" class="active-cell"/>
+<text x="406.0" y="199.4" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">专家 E1</text>
+<text x="406.0" y="216.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">数词、量词与算术符号</text>
+<rect x="302.0" y="252.0" width="208.0" height="60.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5" class="active-cell"/>
+<text x="406.0" y="277.4" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">专家 E2</text>
+<text x="406.0" y="294.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">核心名词与主干谓词</text>
+<rect x="302.0" y="330.0" width="208.0" height="60.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5" class="active-cell"/>
+<text x="406.0" y="355.4" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">专家 E3</text>
+<text x="406.0" y="372.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">标点停顿与边界标记</text>
+<rect x="638.0" y="54.0" width="282.0" height="366.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="779.0" y="76.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">深层（第 7 层）专家分工与续写预测</text>
+<rect x="658.0" y="96.0" width="242.0" height="60.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5" class="active-cell"/>
+<text x="779.0" y="121.5" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">专家 E0</text>
+<text x="779.0" y="138.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">子句收束与句末 EOS 触发</text>
+<rect x="658.0" y="174.0" width="242.0" height="60.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5" class="active-cell"/>
+<text x="779.0" y="199.4" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">专家 E1</text>
+<text x="779.0" y="216.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">物理属性与科普知识搭配</text>
+<rect x="658.0" y="252.0" width="242.0" height="60.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5" class="active-cell"/>
+<text x="779.0" y="277.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">专家 E2</text>
+<text x="779.0" y="294.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">时间状语后接事件过渡</text>
+<rect x="658.0" y="330.0" width="242.0" height="60.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5" class="active-cell"/>
+<text x="779.0" y="355.4" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">专家 E3</text>
+<text x="779.0" y="372.4" fill="#3e5166" font-size="10.4" font-weight="500" text-anchor="middle">数值区间与量纲衔接预测</text>
+<path id="p-s-0" d="M 182,112.0 C 236,112.0 248,122.0 302,122.0" fill="none" stroke="#2f5d8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" class="trace-line"/>
+<path id="p-d-0" d="M 510,126.0 C 574,126.0 592,278.0 658,278.0" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" class="trace-line"/>
+<path id="p-s-1" d="M 182,164.0 C 236,164.0 248,286.0 302,286.0" fill="none" stroke="#2a7f6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)" class="trace-line"/>
+<path id="p-d-1" d="M 510,282.0 C 574,282.0 592,208.0 658,208.0" fill="none" stroke="#2a7f6f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)" class="trace-line"/>
+<path id="p-s-2" d="M 182,216.0 C 236,216.0 248,200.0 302,200.0" fill="none" stroke="#a86b1d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)" class="trace-line"/>
+<path id="p-d-2" d="M 510,204.0 C 574,204.0 592,356.0 658,356.0" fill="none" stroke="#a86b1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)" class="trace-line"/>
+<path id="p-s-3" d="M 182,268.0 C 236,268.0 248,208.0 302,208.0" fill="none" stroke="#a86b1d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)" class="trace-line"/>
+<path id="p-d-3" d="M 510,204.0 C 574,204.0 592,208.0 658,208.0" fill="none" stroke="#a86b1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)" class="trace-line"/>
+<path id="p-s-4" d="M 182,320.0 C 236,320.0 248,356.0 302,356.0" fill="none" stroke="#5b6386" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" class="trace-line"/>
+<path id="p-d-4" d="M 510,360.0 C 574,360.0 592,122.0 658,122.0" fill="none" stroke="#5b6386" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" class="trace-line"/>
+<path id="p-s-5" d="M 182,372.0 C 236,372.0 248,364.0 302,364.0" fill="none" stroke="#5b6386" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" class="trace-line"/>
+<path id="p-d-5" d="M 510,360.0 C 574,360.0 592,130.0 658,130.0" fill="none" stroke="#5b6386" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)" class="trace-line"/>
+<circle class="trace-dot" r="3.2" fill="#2f5d8a"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#p-s-0"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#2f5d8a"><animateMotion dur="2.2s" begin="0.90s" repeatCount="indefinite"><mpath href="#p-d-0"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#2a7f6f"><animateMotion dur="2.2s" begin="0.45s" repeatCount="indefinite"><mpath href="#p-s-1"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#2a7f6f"><animateMotion dur="2.2s" begin="1.35s" repeatCount="indefinite"><mpath href="#p-d-1"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#a86b1d"><animateMotion dur="2.2s" begin="0.90s" repeatCount="indefinite"><mpath href="#p-s-2"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#a86b1d"><animateMotion dur="2.2s" begin="1.80s" repeatCount="indefinite"><mpath href="#p-d-2"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#a86b1d"><animateMotion dur="2.2s" begin="1.35s" repeatCount="indefinite"><mpath href="#p-s-3"/></animateMotion></circle>
+<circle class="trace-dot" r="3.2" fill="#a86b1d"><animateMotion dur="2.2s" begin="2.25s" repeatCount="indefinite"><mpath href="#p-d-3"/></animateMotion></circle>
+<text x="584.0" y="412.0" fill="#3e5166" font-size="10.4" font-weight="600" text-anchor="middle">中间经自注意力上下文融合</text>
+</g>
+</svg>
