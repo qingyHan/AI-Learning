@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 405" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="405" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">预训练基座热启动与全量监督微调链路</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="12.2" font-weight="400" text-anchor="middle">半精度基座升精度热启动 → 掩码交叉熵与路由辅助双损失 → 小学习率微调与原子保存</text>
+<rect x="22.0" y="76.0" width="206.0" height="260.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="125.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">1. 基座权重热启动</text>
+<rect x="34.0" y="114.0" width="182.0" height="62.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="125.0" y="131.8" fill="#1d4468" font-size="11.8" font-weight="700" text-anchor="middle">预训练基座权重 (fp16)</text>
+<text x="125.0" y="148.8" fill="#3e5166" font-size="10.8" font-weight="400" text-anchor="middle">Dense 64M / MoE 198.42M</text>
+<text x="125.0" y="166.0" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">按架构后缀自动匹配</text>
+<line x1="125.0" y1="176.0" x2="125.0" y2="198.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="34.0" y="200.0" width="182.0" height="56.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="125.0" y="223.5" fill="#14584c" font-size="11.8" font-weight="700" text-anchor="middle">升精度为 fp32 主权重</text>
+<text x="125.0" y="240.3" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">保障微调小步更新精度</text>
+<rect x="34.0" y="268.0" width="182.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="125.0" y="291.6" fill="#7a4e10" font-size="11.2" font-weight="700" text-anchor="middle">SFT 验证集初始起点</text>
+<text x="125.0" y="308.1" fill="#7a4e10" font-size="10.8" font-weight="600" text-anchor="middle">随机 8.91 → 热启动 2.55</text>
+<line x1="228.0" y1="206.0" x2="252.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="254.0" y="76.0" width="224.0" height="260.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="366.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">2. 混合精度前向与损失</text>
+<rect x="266.0" y="114.0" width="200.0" height="50.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="366.0" y="134.5" fill="#1d4468" font-size="11.8" font-weight="700" text-anchor="middle">SFT 掩码批次 [B, 768]</text>
+<text x="366.0" y="151.3" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">仅助手回复位参与交叉熵</text>
+<line x1="366.0" y1="164.0" x2="366.0" y2="184.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="266.0" y="186.0" width="200.0" height="62.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="366.0" y="204.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">主损失 L_SFT（bf16 前向）</text>
+<text x="366.0" y="220.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">屏蔽 72% 提问与模板词元</text>
+<text x="366.0" y="237.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">只优化条件回复与停机符</text>
+<rect x="266.0" y="260.0" width="200.0" height="64.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="366.0" y="279.0" fill="#363d5a" font-size="11.5" font-weight="700" text-anchor="middle">MoE 路由辅助损失 L_aux</text>
+<text x="366.0" y="295.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">Dense 为 0；MoE 跨 8 层累加</text>
+<text x="366.0" y="312.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">防止微调阶段专家塌缩</text>
+<line x1="478.0" y1="206.0" x2="502.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="504.0" y="76.0" width="214.0" height="260.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="611.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">3. 小步长参数更新</text>
+<rect x="516.0" y="114.0" width="190.0" height="56.0" rx="7" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.5"/>
+<text x="611.0" y="137.5" fill="#1b2733" font-size="11.5" font-weight="700" text-anchor="middle">总损失缩放与反向传播</text>
+<text x="611.0" y="154.2" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">(L_SFT + L_aux) / 累积步数</text>
+<line x1="611.0" y1="170.0" x2="611.0" y2="190.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="516.0" y="192.0" width="190.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="611.0" y="215.5" fill="#7a4e10" font-size="11.5" font-weight="700" text-anchor="middle">全局 L2 梯度裁剪 ≤ 1.0</text>
+<text x="611.0" y="232.2" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">抑制少量有效词元的尖峰</text>
+<line x1="611.0" y1="248.0" x2="611.0" y2="268.0" stroke="#2a7f6f" stroke-width="1.5" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="516.0" y="270.0" width="190.0" height="54.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="611.0" y="292.5" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">AdamW 微调更新</text>
+<text x="611.0" y="309.2" fill="#14584c" font-size="10.5" font-weight="600" text-anchor="middle">峰值 LR = 1e-5（预训练 1/50）</text>
+<line x1="718.0" y1="206.0" x2="742.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="744.0" y="76.0" width="214.0" height="260.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="851.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">4. 原子保存与续训</text>
+<rect x="756.0" y="114.0" width="190.0" height="62.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="851.0" y="132.0" fill="#1d4468" font-size="11.5" font-weight="700" text-anchor="middle">半精度推理权重 (.pth)</text>
+<text x="851.0" y="148.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">先写 .tmp 再原子替换</text>
+<text x="851.0" y="165.7" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">支持 Dense / MoE 双后缀</text>
+<rect x="756.0" y="190.0" width="190.0" height="62.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="851.0" y="208.0" fill="#363d5a" font-size="11.5" font-weight="700" text-anchor="middle">完整续训检查点</text>
+<text x="851.0" y="224.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">fp32 权重 + 优化器状态</text>
+<text x="851.0" y="241.7" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">记录轮次、步数与卡数</text>
+<rect x="756.0" y="266.0" width="190.0" height="58.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="851.0" y="290.5" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">批次跳过精确续训</text>
+<text x="851.0" y="307.2" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">复现序列顺序，跳过已训步</text>
+<rect x="22.0" y="352.0" width="936.0" height="36.0" rx="7" fill="#ffffff" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="490.0" y="374.0" fill="#3e5166" font-size="12" font-weight="400" text-anchor="middle">同一套训练闭环同时驱动 64M Dense 与 198.42M MoE 的全量微调，仅通过架构开关与数据路径区分任务阶段。</text>
+</g>
+</svg>

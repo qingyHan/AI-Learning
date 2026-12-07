@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="395" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">全量 SFT 静态显存账本与序列长度放大效应</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="11.8" font-weight="400" text-anchor="middle">左侧：bf16 + AdamW 静态显存（每参数 16 B = 4 B 主权重 + 4 B 梯度 + 8 B 动量状态）；右侧：L 从 340 扩至 768 的代价</text>
+<rect x="24.0" y="74.0" width="476.0" height="296.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="262.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">静态训练状态显存对比（GiB）</text>
+<text x="46.0" y="136.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="start">64M Dense（63.91M 参数）</text>
+<text x="478.0" y="136.0" fill="#14584c" font-size="12" font-weight="700" text-anchor="end">合计 0.95 GiB</text>
+<rect x="46.0" y="144.0" width="32.4" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<rect x="80.4" y="144.0" width="30.4" height="38.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<rect x="112.8" y="144.0" width="62.8" height="38.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="62.2" y="167.0" fill="#1d4468" font-size="9.8" font-weight="700" text-anchor="middle">0.24</text>
+<text x="94.6" y="167.0" fill="#7a4e10" font-size="9.8" font-weight="700" text-anchor="middle">0.24</text>
+<text x="143.2" y="167.0" fill="#14584c" font-size="10.5" font-weight="700" text-anchor="middle">0.48</text>
+<text x="46.0" y="218.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="start">198.42M MoE（激活 63.94M）</text>
+<text x="478.0" y="218.0" fill="#14584c" font-size="12" font-weight="700" text-anchor="end">合计 2.96 GiB（3.10×）</text>
+<rect x="46.0" y="226.0" width="99.9" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<rect x="147.9" y="226.0" width="97.9" height="38.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<rect x="247.8" y="226.0" width="197.8" height="38.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="95.9" y="249.0" fill="#1d4468" font-size="10.5" font-weight="700" text-anchor="middle">0.74</text>
+<text x="195.8" y="249.0" fill="#7a4e10" font-size="10.5" font-weight="700" text-anchor="middle">0.74</text>
+<text x="345.7" y="249.0" fill="#14584c" font-size="10.5" font-weight="700" text-anchor="middle">1.48</text>
+<rect x="46.0" y="286.0" width="432.0" height="62.0" rx="7" fill="#ffffff" stroke="#d5dee8" stroke-width="1.0"/>
+<rect x="68.0" y="299.0" width="12.0" height="12.0" rx="2" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="86.0" y="309.0" fill="#1d4468" font-size="10.4" font-weight="600" text-anchor="start">主权重 fp32 (4 B/参)</text>
+<rect x="212.0" y="299.0" width="12.0" height="12.0" rx="2" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+<text x="230.0" y="309.0" fill="#7a4e10" font-size="10.4" font-weight="600" text-anchor="start">梯度 fp32 (4 B/参)</text>
+<rect x="344.0" y="299.0" width="12.0" height="12.0" rx="2" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="362.0" y="309.0" fill="#14584c" font-size="10.4" font-weight="600" text-anchor="start">AdamW (8 B/参)</text>
+<text x="262.0" y="334.0" fill="#3e5166" font-size="10.6" font-weight="400" text-anchor="middle">注：MoE 虽仅激活 63.94M 算力，但 4 组路由专家全部常驻显存与优化器状态。</text>
+<rect x="520.0" y="74.0" width="436.0" height="296.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="738.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">长序列激活放大效应（340 → 768）</text>
+<rect x="542.0" y="120.0" width="188.0" height="76.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="636.0" y="145.0" fill="#1d4468" font-size="11.5" font-weight="700" text-anchor="middle">线性项：隐藏层与 FFN</text>
+<text x="636.0" y="162.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">比例 ∝ B × L</text>
+<text x="636.0" y="178.8" fill="#1d4468" font-size="11" font-weight="700" text-anchor="middle">长度 768 / 340 = 2.26×</text>
+<rect x="746.0" y="120.0" width="188.0" height="76.0" rx="7" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="840.0" y="145.0" fill="#7d2626" font-size="11.5" font-weight="700" text-anchor="middle">二次项：注意力分数矩阵</text>
+<text x="840.0" y="162.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">比例 ∝ B × H × L²</text>
+<text x="840.0" y="178.8" fill="#7d2626" font-size="11" font-weight="700" text-anchor="middle">面积 (768/340)² = 5.10×</text>
+<rect x="542.0" y="214.0" width="392.0" height="68.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="738.0" y="234.8" fill="#7a4e10" font-size="11.8" font-weight="700" text-anchor="middle">默认微批下调原因：B 从 32 → 16（同单卡稳妥基线）</text>
+<text x="738.0" y="251.8" fill="#3e5166" font-size="10.8" font-weight="400" text-anchor="middle">单步词元总数：32×340 = 10,880  vs  16×768 = 12,288（约 1.13×）</text>
+<text x="738.0" y="269.0" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">FlashAttention 分块规避显式 L² 落地，A100 40GB 可进一步放大微批</text>
+<rect x="542.0" y="296.0" width="392.0" height="54.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="738.0" y="318.5" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">全量 905,718 条样本 × 2 轮总步数参考</text>
+<text x="738.0" y="335.3" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="middle">有效批 B_eff = 16 → 113,216 步；B_eff = 64 → 28,304 步</text>
+</g>
+</svg>

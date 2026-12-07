@@ -25,8 +25,13 @@ def Logger(content):
         print(content)
 
 
-def get_lr(current_step, total_steps, lr):
-    return lr * (0.1 + 0.45 * (1 + math.cos(math.pi * current_step / total_steps)))  # 余弦退火：从 1.0·lr 平滑衰减至 0.1·lr
+def get_lr(current_step, total_steps, lr, warmup_ratio=0.0):
+    warmup_steps = int(total_steps * warmup_ratio)
+    if warmup_steps > 0 and current_step < warmup_steps:
+        return lr * (current_step / warmup_steps)  # 线性预热：从 0 平滑爬升至初始学习率 lr
+    decay_steps = max(total_steps - warmup_steps, 1)
+    progress = (current_step - warmup_steps) / decay_steps
+    return lr * (0.1 + 0.45 * (1 + math.cos(math.pi * progress)))  # 余弦退火：从 1.0·lr 平滑衰减至 0.1·lr
 
 
 def get_model_params(model, config):

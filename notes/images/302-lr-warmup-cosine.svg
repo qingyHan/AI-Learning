@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="395" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">学习率尺度落差与线性预热-余弦退火调度</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="12" font-weight="400" text-anchor="middle">左侧：预训练与 SFT 的峰值/终值学习率尺度对比（50 倍落差）；右侧：SFT 阶段开启 10% 预热前后的归一化曲线</text>
+<rect x="24.0" y="74.0" width="386.0" height="296.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="217.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">预训练 vs SFT 学习率量级</text>
+<rect x="46.0" y="118.0" width="342.0" height="74.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="217.0" y="141.2" fill="#1d4468" font-size="12" font-weight="700" text-anchor="middle">预训练基座（从随机初始化起步）</text>
+<text x="217.0" y="159.4" fill="#1b2733" font-size="12.5" font-weight="700" text-anchor="middle">峰值 5.0 × 10⁻⁴  →  终值 5.0 × 10⁻⁵</text>
+<text x="217.0" y="176.8" fill="#3e5166" font-size="10.8" font-weight="400" text-anchor="middle">初始损失 8.91，需要大步长快速塑形表示空间</text>
+<line x1="217.0" y1="192.0" x2="217.0" y2="224.0" stroke="#a86b1d" stroke-width="1.8" fill="none" marker-end="url(#arr-warm)"/>
+<rect x="144.0" y="197.0" width="146.0" height="22.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.0"/>
+<text x="217.0" y="212.0" fill="#7a4e10" font-size="10.8" font-weight="700" text-anchor="middle">下调 50 倍（× 0.02）</text>
+<rect x="46.0" y="228.0" width="342.0" height="74.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="217.0" y="251.2" fill="#14584c" font-size="12" font-weight="700" text-anchor="middle">全量监督微调（从预训练基座热启动）</text>
+<text x="217.0" y="269.4" fill="#1b2733" font-size="12.5" font-weight="700" text-anchor="middle">峰值 1.0 × 10⁻⁵  →  终值 1.0 × 10⁻⁶</text>
+<text x="217.0" y="286.8" fill="#3e5166" font-size="10.8" font-weight="400" text-anchor="middle">初始损失 2.55，小步长避免破坏已有语言知识</text>
+<text x="217.0" y="328.0" fill="#3e5166" font-size="11.5" font-weight="600" text-anchor="middle">单步相对更新幅度缩窄约 1–2 个数量级</text>
+<text x="217.0" y="348.0" fill="#5c6d7e" font-size="11" font-weight="400" text-anchor="middle">兼顾指令格式收敛与抑制灾难性遗忘</text>
+<rect x="430.0" y="74.0" width="526.0" height="296.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="693.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">归一化学习率曲线（lr / lr_max）</text>
+<line x1="492.0" y1="316.0" x2="922.0" y2="316.0" stroke="#44546a" stroke-width="1.3" fill="none"/>
+<line x1="492.0" y1="316.0" x2="492.0" y2="132.0" stroke="#44546a" stroke-width="1.3" fill="none"/>
+<line x1="492.0" y1="132.0" x2="922.0" y2="132.0" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="484.0" y="135.5" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="end">1.00</text>
+<line x1="492.0" y1="214.8" x2="922.0" y2="214.8" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="484.0" y="218.3" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="end">0.55</text>
+<line x1="492.0" y1="297.6" x2="922.0" y2="297.6" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="484.0" y="301.1" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="end">0.10</text>
+<text x="484.0" y="319.5" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="end">0.00</text>
+<text x="492.0" y="334.0" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="middle">0%</text>
+<line x1="535.0" y1="316.0" x2="535.0" y2="132.0" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="535.0" y="334.0" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="middle">10%</text>
+<line x1="707.0" y1="316.0" x2="707.0" y2="132.0" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="707.0" y="334.0" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="middle">50%</text>
+<line x1="922.0" y1="316.0" x2="922.0" y2="132.0" stroke="#d5dee8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="922.0" y="334.0" fill="#3e5166" font-size="10.5" font-weight="600" text-anchor="middle">100%</text>
+<text x="707.0" y="354.0" fill="#3e5166" font-size="11.2" font-weight="400" text-anchor="middle">全局训练进度（当前步 / 总步数）</text>
+<path d="M 492.0,132.0 L 496.3,132.0 L 500.6,132.2 L 504.9,132.4 L 509.2,132.7 L 513.5,133.0 L 517.8,133.5 L 522.1,134.0 L 526.4,134.6 L 530.7,135.3 L 535.0,136.1 L 539.3,136.9 L 543.6,137.8 L 547.9,138.8 L 552.2,139.9 L 556.5,141.0 L 560.8,142.2 L 565.1,143.5 L 569.4,144.9 L 573.7,146.3 L 578.0,147.8 L 582.3,149.4 L 586.6,151.0 L 590.9,152.7 L 595.2,154.4 L 599.5,156.3 L 603.8,158.1 L 608.1,160.0 L 612.4,162.0 L 616.7,164.1 L 621.0,166.1 L 625.3,168.3 L 629.6,170.4 L 633.9,172.7 L 638.2,174.9 L 642.5,177.2 L 646.8,179.5 L 651.1,181.9 L 655.4,184.3 L 659.7,186.8 L 664.0,189.2 L 668.3,191.7 L 672.6,194.2 L 676.9,196.7 L 681.2,199.3 L 685.5,201.8 L 689.8,204.4 L 694.1,207.0 L 698.4,209.6 L 702.7,212.2 L 707.0,214.8 L 711.3,217.4 L 715.6,220.0 L 719.9,222.6 L 724.2,225.2 L 728.5,227.8 L 732.8,230.3 L 737.1,232.9 L 741.4,235.4 L 745.7,237.9 L 750.0,240.4 L 754.3,242.8 L 758.6,245.3 L 762.9,247.7 L 767.2,250.1 L 771.5,252.4 L 775.8,254.7 L 780.1,256.9 L 784.4,259.2 L 788.7,261.3 L 793.0,263.5 L 797.3,265.5 L 801.6,267.6 L 805.9,269.6 L 810.2,271.5 L 814.5,273.3 L 818.8,275.2 L 823.1,276.9 L 827.4,278.6 L 831.7,280.2 L 836.0,281.8 L 840.3,283.3 L 844.6,284.7 L 848.9,286.1 L 853.2,287.4 L 857.5,288.6 L 861.8,289.7 L 866.1,290.8 L 870.4,291.8 L 874.7,292.7 L 879.0,293.5 L 883.3,294.3 L 887.6,295.0 L 891.9,295.6 L 896.2,296.1 L 900.5,296.6 L 904.8,296.9 L 909.1,297.2 L 913.4,297.4 L 917.7,297.6 L 922.0,297.6" fill="none" stroke="#2f5d8a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M 492.0,316.0 L 496.3,297.6 L 500.6,279.2 L 504.9,260.8 L 509.2,242.4 L 513.5,224.0 L 517.8,205.6 L 522.1,187.2 L 526.4,168.8 L 530.7,150.4 L 535.0,132.0 L 539.3,132.1 L 543.6,132.2 L 547.9,132.5 L 552.2,132.8 L 556.5,133.3 L 560.8,133.8 L 565.1,134.5 L 569.4,135.2 L 573.7,136.1 L 578.0,137.0 L 582.3,138.0 L 586.6,139.2 L 590.9,140.4 L 595.2,141.7 L 599.5,143.1 L 603.8,144.6 L 608.1,146.2 L 612.4,147.8 L 616.7,149.6 L 621.0,151.4 L 625.3,153.3 L 629.6,155.2 L 633.9,157.3 L 638.2,159.4 L 642.5,161.6 L 646.8,163.8 L 651.1,166.1 L 655.4,168.5 L 659.7,170.9 L 664.0,173.4 L 668.3,175.9 L 672.6,178.5 L 676.9,181.1 L 681.2,183.8 L 685.5,186.5 L 689.8,189.2 L 694.1,192.0 L 698.4,194.8 L 702.7,197.6 L 707.0,200.4 L 711.3,203.3 L 715.6,206.1 L 719.9,209.0 L 724.2,211.9 L 728.5,214.8 L 732.8,217.7 L 737.1,220.6 L 741.4,223.5 L 745.7,226.3 L 750.0,229.2 L 754.3,232.0 L 758.6,234.8 L 762.9,237.6 L 767.2,240.4 L 771.5,243.1 L 775.8,245.8 L 780.1,248.5 L 784.4,251.1 L 788.7,253.7 L 793.0,256.2 L 797.3,258.7 L 801.6,261.1 L 805.9,263.5 L 810.2,265.8 L 814.5,268.0 L 818.8,270.2 L 823.1,272.3 L 827.4,274.4 L 831.7,276.3 L 836.0,278.2 L 840.3,280.0 L 844.6,281.8 L 848.9,283.4 L 853.2,285.0 L 857.5,286.5 L 861.8,287.9 L 866.1,289.2 L 870.4,290.4 L 874.7,291.6 L 879.0,292.6 L 883.3,293.5 L 887.6,294.4 L 891.9,295.1 L 896.2,295.8 L 900.5,296.3 L 904.8,296.8 L 909.1,297.1 L 913.4,297.4 L 917.7,297.5 L 922.0,297.6" fill="none" stroke="#2a7f6f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="535.0" cy="132.0" r="4.2" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.8"/>
+<text x="543.0" y="124.0" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="start">预热终点 (10%, 1.00)</text>
+<circle cx="922.0" cy="297.6" r="4.2" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.8"/>
+<text x="916.0" y="281.6" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="end">余弦终值 0.10</text>
+<rect x="724.0" y="128.0" width="190.0" height="56.0" rx="6" fill="#ffffff" stroke="#d5dee8" stroke-width="1.0"/>
+<line x1="736.0" y1="146.0" x2="766.0" y2="146.0" stroke="#2f5d8a" stroke-width="2.1" fill="none" stroke-dasharray="6,4"/>
+<text x="774.0" y="150.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="start">无预热（默认 0.0）</text>
+<line x1="736.0" y1="168.0" x2="766.0" y2="168.0" stroke="#2a7f6f" stroke-width="2.4" fill="none"/>
+<text x="774.0" y="172.0" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="start">线性预热（比例 0.1）</text>
+</g>
+</svg>

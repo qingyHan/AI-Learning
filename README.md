@@ -70,6 +70,7 @@ pip install -r requirements.txt
 | 讲次 | 讲义 | 核心代码落点 | 配套测试 |
 | :---: | --- | --- | --- |
 | 第 11 讲 | [对话模板、损失掩码与 SFT 数据集](./notes/301-对话模板、损失掩码与SFT数据集.md) | `dataset/lm_dataset.py` (`SFTDataset`) | `test/test_301_sft_dataset.py` |
+| 第 12 讲 | [全量监督微调链路与超参设计](./notes/302-全量监督微调链路与超参设计.md) | `trainer/train_full_sft.py`、`trainer/trainer_utils.py` | `test/test_302_sft_trainer.py` |
 
 ## 快速验证与运行
 
