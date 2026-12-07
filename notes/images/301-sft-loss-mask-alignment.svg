@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="440" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">SFT 损失掩码定位与错位预测对齐算例（L = 20）</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="12.5" font-weight="400" text-anchor="middle">算例：user="你好" → assistant="你好！"（已移除空思考块，末尾补 4 个 PAD）</text>
+<rect x="96.0" y="72.0" width="297.0" height="26.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="244.5" y="89.0" fill="#1d4468" font-size="11" font-weight="700" text-anchor="middle">用户提问区间 (0..6)：屏蔽</text>
+<rect x="397.0" y="72.0" width="211.0" height="26.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+<text x="502.5" y="89.0" fill="#7a4e10" font-size="11" font-weight="700" text-anchor="middle">助手起始前缀 (7..11)：屏蔽</text>
+<rect x="612.0" y="72.0" width="168.0" height="26.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="696.0" y="89.0" fill="#14584c" font-size="11" font-weight="700" text-anchor="middle">助手回复 (12..15)：监督</text>
+<rect x="784.0" y="72.0" width="168.0" height="26.0" rx="5" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.2"/>
+<text x="868.0" y="89.0" fill="#7b8a9a" font-size="11" font-weight="700" text-anchor="middle">填充区 (16..19)</text>
+<text x="84.0" y="122.0" fill="#5c6d7e" font-size="12" font-weight="700" text-anchor="end">位置 t</text>
+<text x="84.0" y="152.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="end">文本片段</text>
+<text x="84.0" y="186.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="end" font-family="'Consolas','Courier New',monospace">input_ids</text>
+<text x="84.0" y="224.0" fill="#14584c" font-size="12" font-weight="700" text-anchor="end" font-family="'Consolas','Courier New',monospace">labels</text>
+<text x="117.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">0</text>
+<rect x="96.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="116.0" y="152.0" fill="#1d4468" font-size="9.8" font-weight="600" text-anchor="middle">&lt;|im_s|&gt;</text>
+<rect x="96.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="116.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1</text>
+<rect x="96.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="116.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="160.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">1</text>
+<rect x="139.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="159.0" y="152.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="middle">us</text>
+<rect x="139.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="159.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">832</text>
+<rect x="139.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="159.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="203.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">2</text>
+<rect x="182.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="202.0" y="152.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="middle">er</text>
+<rect x="182.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="202.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">311</text>
+<rect x="182.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="202.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="246.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">3</text>
+<rect x="225.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="245.0" y="152.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="middle">\n</text>
+<rect x="225.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="245.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">234</text>
+<rect x="225.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="245.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="289.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">4</text>
+<rect x="268.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="288.0" y="152.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="middle">你好</text>
+<rect x="268.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="288.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1968</text>
+<rect x="268.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="288.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="332.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">5</text>
+<rect x="311.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="331.0" y="152.0" fill="#1d4468" font-size="9.8" font-weight="600" text-anchor="middle">&lt;|im_e|&gt;</text>
+<rect x="311.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="331.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">2</text>
+<rect x="311.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="331.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="375.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">6</text>
+<rect x="354.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="374.0" y="152.0" fill="#1d4468" font-size="10.8" font-weight="600" text-anchor="middle">\n</text>
+<rect x="354.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="374.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">234</text>
+<rect x="354.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="374.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="418.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">7</text>
+<rect x="397.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="417.0" y="152.0" fill="#7a4e10" font-size="9.8" font-weight="600" text-anchor="middle">&lt;|im_s|&gt;</text>
+<rect x="397.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="417.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1</text>
+<rect x="397.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="417.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="461.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">8</text>
+<rect x="440.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="460.0" y="152.0" fill="#7a4e10" font-size="10.8" font-weight="600" text-anchor="middle">ass</text>
+<rect x="440.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="460.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1388</text>
+<rect x="440.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="460.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="504.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">9</text>
+<rect x="483.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="503.0" y="152.0" fill="#7a4e10" font-size="10.8" font-weight="600" text-anchor="middle">ist</text>
+<rect x="483.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="503.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">570</text>
+<rect x="483.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="503.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="547.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">10</text>
+<rect x="526.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="546.0" y="152.0" fill="#7a4e10" font-size="10.8" font-weight="600" text-anchor="middle">ant</text>
+<rect x="526.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="546.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">811</text>
+<rect x="526.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="546.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="590.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">11</text>
+<rect x="569.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="589.0" y="152.0" fill="#7a4e10" font-size="10.8" font-weight="600" text-anchor="middle">\n</text>
+<rect x="569.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="589.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">234</text>
+<rect x="569.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="589.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="633.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">12</text>
+<rect x="612.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="632.0" y="152.0" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="middle">你好</text>
+<rect x="612.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="632.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1968</text>
+<rect x="612.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="632.0" y="224.0" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1968</text>
+<text x="676.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">13</text>
+<rect x="655.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="675.0" y="152.0" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="middle">！</text>
+<rect x="655.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="675.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1364</text>
+<rect x="655.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="675.0" y="224.0" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">1364</text>
+<text x="719.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">14</text>
+<rect x="698.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="718.0" y="152.0" fill="#14584c" font-size="9.8" font-weight="600" text-anchor="middle">&lt;|im_e|&gt;</text>
+<rect x="698.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="718.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">2</text>
+<rect x="698.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="718.0" y="224.0" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">2</text>
+<text x="762.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">15</text>
+<rect x="741.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="761.0" y="152.0" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="middle">\n</text>
+<rect x="741.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="761.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">234</text>
+<rect x="741.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+<text x="761.0" y="224.0" fill="#14584c" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">234</text>
+<text x="805.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">16</text>
+<rect x="784.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="804.0" y="152.0" fill="#7b8a9a" font-size="10.8" font-weight="600" text-anchor="middle">PAD</text>
+<rect x="784.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="804.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">0</text>
+<rect x="784.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="804.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="848.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">17</text>
+<rect x="827.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="847.0" y="152.0" fill="#7b8a9a" font-size="10.8" font-weight="600" text-anchor="middle">PAD</text>
+<rect x="827.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="847.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">0</text>
+<rect x="827.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="847.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="891.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">18</text>
+<rect x="870.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="890.0" y="152.0" fill="#7b8a9a" font-size="10.8" font-weight="600" text-anchor="middle">PAD</text>
+<rect x="870.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="890.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">0</text>
+<rect x="870.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="890.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<text x="934.0" y="122.0" fill="#5c6d7e" font-size="10.5" font-weight="600" text-anchor="middle">19</text>
+<rect x="913.0" y="134.0" width="40.0" height="28.0" rx="4" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="933.0" y="152.0" fill="#7b8a9a" font-size="10.8" font-weight="600" text-anchor="middle">PAD</text>
+<rect x="913.0" y="168.0" width="40.0" height="28.0" rx="4" fill="#ffffff" stroke="#b0bcc9" stroke-width="1.1"/>
+<text x="933.0" y="186.0" fill="#1b2733" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">0</text>
+<rect x="913.0" y="206.0" width="40.0" height="28.0" rx="4" fill="#f6f7f9" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="933.0" y="224.0" fill="#5c6d7e" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">-100</text>
+<rect x="24.0" y="256.0" width="932.0" height="168.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="490.0" y="279.0" fill="#1b2733" font-size="13" font-weight="700" text-anchor="middle">模型内部错位一步（位置 t 的输出预测位置 t+1 的目标标签）后的 4 个有效预测步</text>
+<rect x="44.0" y="294.0" width="212.0" height="78.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="150.0" y="320.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">步 1 (t=11 → 12)</text>
+<text x="150.0" y="336.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">读完 &lt;|im_start|&gt;assistant\n</text>
+<text x="150.0" y="353.9" fill="#1b2733" font-size="11" font-weight="700" text-anchor="middle">预测：你好 (1968)</text>
+<rect x="270.0" y="294.0" width="212.0" height="78.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="376.0" y="320.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">步 2 (t=12 → 13)</text>
+<text x="376.0" y="336.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">输入：你好 (1968)</text>
+<text x="376.0" y="353.9" fill="#1b2733" font-size="11" font-weight="700" text-anchor="middle">预测：！ (1364)</text>
+<rect x="496.0" y="294.0" width="212.0" height="78.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="602.0" y="320.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">步 3 (t=13 → 14)</text>
+<text x="602.0" y="336.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">输入：！ (1364)</text>
+<text x="602.0" y="353.9" fill="#1b2733" font-size="11" font-weight="700" text-anchor="middle">预测：&lt;|im_end|&gt; (2)</text>
+<rect x="722.0" y="294.0" width="212.0" height="78.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="828.0" y="320.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">步 4 (t=14 → 15)</text>
+<text x="828.0" y="336.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">输入：&lt;|im_end|&gt; (2)</text>
+<text x="828.0" y="353.9" fill="#1b2733" font-size="11" font-weight="700" text-anchor="middle">预测：\n (234)</text>
+<text x="490.0" y="393.0" fill="#3e5166" font-size="11.8" font-weight="400" text-anchor="middle">其余 15 个预测步（t = 0..10 以及 t = 15..18）的目标标签均为 -100，在交叉熵中自动跳过，不回传任何梯度。</text>
+<text x="490.0" y="412.0" fill="#5c6d7e" font-size="11" font-weight="400" text-anchor="middle">注：格子中 &lt;|im_s|&gt; 与 &lt;|im_e|&gt; 分别为特殊标记 &lt;|im_start|&gt;（编号 1）与 &lt;|im_end|&gt;（编号 2）的简写。</text>
+</g>
+</svg>

@@ -65,6 +65,12 @@ pip install -r requirements.txt
 | 第 9 讲 | [MoE 模型组装、参数账本与训练链路](./notes/202-MoE模型组装、参数账本与训练链路.md) | `model/model_minimind.py` (`MiniMindBlock` / `MiniMindModel`)、`trainer/` | `test/test_202_moe_model.py` |
 | 第 10 讲 | [MoE 预训练实战与同算力对比评测](./notes/203-MoE预训练实战与同算力对比评测.md) | `eval/eval_moe.py`、`colab/pretrain_moe.ipynb` | `test/test_203_moe_eval.py` |
 
+### 第三部分：监督微调与对话对齐（进行中）
+
+| 讲次 | 讲义 | 核心代码落点 | 配套测试 |
+| :---: | --- | --- | --- |
+| 第 11 讲 | [对话模板、损失掩码与 SFT 数据集](./notes/301-对话模板、损失掩码与SFT数据集.md) | `dataset/lm_dataset.py` (`SFTDataset`) | `test/test_301_sft_dataset.py` |
+
 ## 快速验证与运行
 
 在仓库根目录下运行全套单元测试（纯 CPU 轻量模型即可在约 1 分钟内跑通全部检查）：

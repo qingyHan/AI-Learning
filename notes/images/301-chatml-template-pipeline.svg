@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="400" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="32.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">多轮对话序列化与思考块处理流程</text>
+<text x="490.0" y="54.0" fill="#3e5166" font-size="12.5" font-weight="400" text-anchor="middle">JSONL 对话样本 → 系统提示增强 → ChatML 模板渲染 → 空思考块采样 → 定长编码张量</text>
+<rect x="22.0" y="82.0" width="178.0" height="250.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="111.0" y="104.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">1. 原始多轮记录</text>
+<rect x="34.0" y="120.0" width="154.0" height="48.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="111.0" y="139.4" fill="#1d4468" font-size="12" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">user</text>
+<text x="111.0" y="156.8" fill="#3e5166" font-size="11.5" font-weight="400" text-anchor="middle">提问文本</text>
+<rect x="34.0" y="180.0" width="154.0" height="62.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="111.0" y="197.7" fill="#14584c" font-size="12" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">assistant</text>
+<text x="111.0" y="215.0" fill="#3e5166" font-size="11.5" font-weight="400" text-anchor="middle">正文 content</text>
+<text x="111.0" y="232.3" fill="#14584c" font-size="11" font-weight="400" text-anchor="middle">可选 reasoning</text>
+<rect x="34.0" y="254.0" width="154.0" height="62.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="111.0" y="271.7" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">多轮交替延续</text>
+<text x="111.0" y="288.9" fill="#5c6d7e" font-size="11" font-weight="400" text-anchor="middle">中位数 6 条消息</text>
+<text x="111.0" y="306.4" fill="#5c6d7e" font-size="11" font-weight="400" text-anchor="middle">91.6% 含思考链</text>
+<line x1="200.0" y1="206.0" x2="224.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="226.0" y="82.0" width="168.0" height="250.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="310.0" y="104.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">2. 系统提示增强</text>
+<rect x="238.0" y="122.0" width="144.0" height="66.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="310.0" y="141.7" fill="#1b2733" font-size="12" font-weight="700" text-anchor="middle">无 system 首轮</text>
+<text x="310.0" y="159.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">20% 概率注入</text>
+<text x="310.0" y="176.3" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">中英通用系统提示</text>
+<rect x="238.0" y="206.0" width="144.0" height="52.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="310.0" y="227.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">80% 概率保持原样</text>
+<text x="310.0" y="244.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">兼容无系统提示对话</text>
+<rect x="238.0" y="272.0" width="144.0" height="46.0" rx="7" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.5"/>
+<text x="310.0" y="290.5" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">含 tools 字段</text>
+<text x="310.0" y="307.2" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">跳过注入原样保留</text>
+<line x1="394.0" y1="206.0" x2="416.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="418.0" y="82.0" width="198.0" height="250.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="517.0" y="104.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">3. ChatML 模板渲染</text>
+<rect x="428.0" y="122.0" width="178.0" height="56.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="517.0" y="145.7" fill="#1d4468" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;|im_start|&gt;user\n...</text>
+<text x="517.0" y="161.7" fill="#1d4468" font-size="10.5" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">...&lt;|im_end|&gt;\n</text>
+<rect x="428.0" y="192.0" width="178.0" height="124.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="517.0" y="232.8" fill="#7a4e10" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;|im_start|&gt;assistant\n</text>
+<text x="517.0" y="249.3" fill="#14584c" font-size="10.2" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;think&gt;\n思考过程\n&lt;/think&gt;</text>
+<text x="517.0" y="265.8" fill="#14584c" font-size="10.2" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">\n\n回复正文&lt;|im_end|&gt;\n</text>
+<text x="517.0" y="282.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">无思考时生成空壳标签</text>
+<line x1="616.0" y1="206.0" x2="636.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="638.0" y="82.0" width="168.0" height="250.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="722.0" y="104.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">4. 空思考块处理</text>
+<rect x="648.0" y="122.0" width="148.0" height="62.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="722.0" y="139.7" fill="#14584c" font-size="12" font-weight="700" text-anchor="middle">非空思考链</text>
+<text x="722.0" y="157.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">100% 完整保留</text>
+<text x="722.0" y="174.2" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">保留推理监督信号</text>
+<rect x="648.0" y="198.0" width="148.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="722.0" y="221.1" fill="#7a4e10" font-size="10.2" font-weight="700" text-anchor="middle" font-family="'Consolas','Courier New',monospace">空壳 &lt;think&gt;&lt;/think&gt;</text>
+<text x="722.0" y="238.5" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">80% 概率移除</text>
+<rect x="648.0" y="266.0" width="148.0" height="50.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="722.0" y="286.5" fill="#363d5a" font-size="11.5" font-weight="600" text-anchor="middle">20% 概率保留空壳</text>
+<text x="722.0" y="303.2" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">适配关闭思考推理</text>
+<line x1="806.0" y1="206.0" x2="824.0" y2="206.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="826.0" y="82.0" width="132.0" height="250.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="892.0" y="104.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">5. 定长张量</text>
+<rect x="836.0" y="124.0" width="112.0" height="54.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="892.0" y="146.4" fill="#1d4468" font-size="12" font-weight="700" text-anchor="middle">BPE 编码</text>
+<text x="892.0" y="163.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">右侧截断至 L</text>
+<line x1="892.0" y1="178.0" x2="892.0" y2="198.0" stroke="#44546a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+<rect x="836.0" y="200.0" width="112.0" height="50.0" rx="7" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.5"/>
+<text x="892.0" y="220.5" fill="#7b8a9a" font-size="11.5" font-weight="700" text-anchor="middle">末尾补 PAD(0)</text>
+<text x="892.0" y="237.3" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">输入序列 [L]</text>
+<line x1="892.0" y1="250.0" x2="892.0" y2="268.0" stroke="#2a7f6f" stroke-width="1.4" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="836.0" y="270.0" width="112.0" height="48.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="892.0" y="289.5" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">区间扫描掩码</text>
+<text x="892.0" y="306.4" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">目标标签 [L]</text>
+<rect x="22.0" y="348.0" width="936.0" height="36.0" rx="7" fill="#ffffff" stroke="#d5dee8" stroke-width="1.0"/>
+<text x="490.0" y="370.0" fill="#3e5166" font-size="11.8" font-weight="400" text-anchor="middle">输出接口与预训练完全统一：单条样本返回输入序列与目标标签两个定长一维张量 [L]（int64），可直接送入同一因果语言模型计算损失。</text>
+</g>
+</svg>

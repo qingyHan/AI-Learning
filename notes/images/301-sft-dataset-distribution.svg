@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="400" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">SFT 语料长度分位与有效监督词元占比</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="12" font-weight="400" text-anchor="middle">左侧：sft_t2t_mini.jsonl 前 5,000 条模板编码长度分位；右侧：sft_val_128.jsonl（L = 768，共 98,304 槽位）掩码构成</text>
+<rect x="24.0" y="72.0" width="470.0" height="304.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="259.0" y="96.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">对话编码长度分位（token 数）</text>
+<line x1="66.0" y1="322.0" x2="352.0" y2="322.0" stroke="#44546a" stroke-width="1.3" fill="none"/>
+<line x1="66.0" y1="322.0" x2="66.0" y2="124.0" stroke="#44546a" stroke-width="1.3" fill="none"/>
+<line x1="66.0" y1="260.8" x2="360.0" y2="260.8" stroke="#b84a4a" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="60.0" y="264.3" fill="#7d2626" font-size="9.8" font-weight="600" text-anchor="end">340</text>
+<text x="366.0" y="264.3" fill="#7d2626" font-size="10.2" font-weight="600" text-anchor="start">340 (覆盖 2.6%)</text>
+<line x1="66.0" y1="229.8" x2="360.0" y2="229.8" stroke="#a86b1d" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="60.0" y="233.3" fill="#7a4e10" font-size="9.8" font-weight="600" text-anchor="end">512</text>
+<text x="366.0" y="233.3" fill="#7a4e10" font-size="10.2" font-weight="600" text-anchor="start">512 (覆盖 15.9%)</text>
+<line x1="66.0" y1="183.8" x2="360.0" y2="183.8" stroke="#2a7f6f" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="60.0" y="187.3" fill="#14584c" font-size="9.8" font-weight="600" text-anchor="end">768</text>
+<text x="366.0" y="187.3" fill="#14584c" font-size="10.2" font-weight="600" text-anchor="start">768 (默认, ~75%)</text>
+<line x1="66.0" y1="137.7" x2="360.0" y2="137.7" stroke="#2f5d8a" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<text x="60.0" y="141.2" fill="#1d4468" font-size="9.8" font-weight="600" text-anchor="end">1024</text>
+<text x="366.0" y="141.2" fill="#1d4468" font-size="10.2" font-weight="600" text-anchor="start">1024 (~100%)</text>
+<rect x="80.0" y="219.8" width="30.0" height="102.2" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="95.0" y="213.8" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">568</text>
+<text x="95.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P25</text>
+<rect x="125.0" y="199.2" width="30.0" height="122.8" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="140.0" y="193.2" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">682</text>
+<text x="140.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P50</text>
+<rect x="170.0" y="183.4" width="30.0" height="138.6" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="185.0" y="177.4" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">770</text>
+<text x="185.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P75</text>
+<rect x="215.0" y="172.2" width="30.0" height="149.8" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="230.0" y="166.2" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">832</text>
+<text x="230.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P90</text>
+<rect x="260.0" y="164.0" width="30.0" height="158.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="275.0" y="158.0" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">878</text>
+<text x="275.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P95</text>
+<rect x="305.0" y="151.4" width="30.0" height="170.6" rx="4" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="320.0" y="145.4" fill="#1b2733" font-size="10.5" font-weight="700" text-anchor="middle">948</text>
+<text x="320.0" y="340.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="middle">P99</text>
+<text x="259.0" y="360.0" fill="#3e5166" font-size="11.2" font-weight="400" text-anchor="middle">均值 663.0 token，中位数 6 条消息（3 轮问答），91.6% 含思考链</text>
+<rect x="514.0" y="72.0" width="442.0" height="304.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="735.0" y="96.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">固定验证集 98,304 槽位监督构成（L = 768）</text>
+<text x="540.0" y="134.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="start">总槽位构成（98,304 = 128 × 768）</text>
+<rect x="540.0" y="146.0" width="79.6" height="44.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<rect x="621.6" y="146.0" width="203.0" height="44.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<rect x="826.6" y="146.0" width="103.4" height="44.0" rx="5" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.4"/>
+<text x="579.8" y="172.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">20.4%</text>
+<text x="722.1" y="172.0" fill="#1d4468" font-size="11.5" font-weight="700" text-anchor="middle">52.6% 提问/模板</text>
+<text x="877.3" y="172.0" fill="#7b8a9a" font-size="11" font-weight="700" text-anchor="middle">27.0% PAD</text>
+<text x="540.0" y="224.0" fill="#1b2733" font-size="12" font-weight="700" text-anchor="start">非填充有效词元内部占比（71,732 token）</text>
+<rect x="540.0" y="236.0" width="109.1" height="44.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<rect x="651.1" y="236.0" width="278.9" height="44.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="594.6" y="262.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">28.0% 监督</text>
+<text x="789.6" y="262.0" fill="#1d4468" font-size="11.5" font-weight="700" text-anchor="middle">72.0% 上下文条件（-100 屏蔽）</text>
+<rect x="540.0" y="300.0" width="122.0" height="56.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="601.0" y="323.1" fill="#14584c" font-size="14" font-weight="700" text-anchor="middle">20,070</text>
+<text x="601.0" y="341.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">有效监督词元</text>
+<rect x="674.0" y="300.0" width="122.0" height="56.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="735.0" y="323.1" fill="#1d4468" font-size="14" font-weight="700" text-anchor="middle">51,662</text>
+<text x="735.0" y="341.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">提问与模板屏蔽</text>
+<rect x="808.0" y="300.0" width="122.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="869.0" y="323.1" fill="#7a4e10" font-size="14" font-weight="700" text-anchor="middle">0 / 128</text>
+<text x="869.0" y="341.6" fill="#3e5166" font-size="11" font-weight="400" text-anchor="middle">零监督废样本数</text>
+</g>
+</svg>
