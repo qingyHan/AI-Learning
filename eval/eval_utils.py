@@ -83,3 +83,79 @@ def generate_text(model, tokenizer, prompt, max_new_tokens=64, temperature=0.85,
         input_ids = torch.cat([input_ids, next_id], dim=-1)
 
     return tokenizer.decode(generated_ids, skip_special_tokens=True)
+
+
+def apply_repetition_penalty(logits, seen_ids, penalty=1.0):
+    """对已出现过的词元施加重复惩罚：正得分除以 penalty，负得分乘以 penalty。"""
+    if penalty < 1.0:
+        raise ValueError(f"repetition_penalty 必须大于或等于 1.0，当前值为 {penalty}")
+    if penalty == 1.0 or not seen_ids:
+        return logits
+    penalized = logits.clone()
+    unique_ids = list(set(seen_ids))
+    scores = penalized[:, unique_ids]
+    penalized[:, unique_ids] = torch.where(scores > 0, scores / penalty, scores * penalty)
+    return penalized
+
+
+@torch.no_grad()
+def chat_generate(
+    model,
+    tokenizer,
+    messages,
+    max_new_tokens=128,
+    temperature=0.85,
+    top_p=0.85,
+    repetition_penalty=1.1,
+    open_thinking=False,
+    device="cuda",
+):
+    """基于 ChatML 模板与增量 KV Cache 执行多轮对话生成，返回正文、停机标记状态与生成词元数。"""
+    if temperature < 0.0:
+        raise ValueError(f"temperature 必须大于或等于 0.0，当前值为 {temperature}")
+    if max_new_tokens < 0:
+        raise ValueError(f"max_new_tokens 必须大于或等于 0，当前值为 {max_new_tokens}")
+    if repetition_penalty < 1.0:
+        raise ValueError(f"repetition_penalty 必须大于或等于 1.0，当前值为 {repetition_penalty}")
+    if max_new_tokens == 0:
+        return {"text": "", "raw_text": "", "stopped_by_eos": False, "generated_tokens": 0}
+
+    model.eval()
+    prompt = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        open_thinking=open_thinking,
+    )
+    prompt_ids = tokenizer(prompt, add_special_tokens=False).input_ids
+    input_ids = torch.tensor([prompt_ids], dtype=torch.long, device=device)  # [1, T_prompt]
+    past_key_values = None
+    generated_ids = []
+    stopped_by_eos = False
+
+    for _ in range(max_new_tokens):
+        cur_input = input_ids if past_key_values is None else input_ids[:, -1:]  # 首步预填充完整多轮上下文，后续增量步进
+        out = model(cur_input, past_key_values=past_key_values, use_cache=True, logits_to_keep=1)
+        past_key_values = out.past_key_values
+        next_logits = out.logits[:, -1, :].float()  # [1, V]
+        next_logits = apply_repetition_penalty(next_logits, generated_ids, penalty=repetition_penalty)
+        if temperature == 0.0:
+            next_id = torch.argmax(next_logits, dim=-1, keepdim=True)
+        else:
+            probs = F.softmax(next_logits / temperature, dim=-1)
+            next_id = sample_top_p(probs, top_p=top_p)
+        token_id = next_id.item()
+        if token_id == tokenizer.eos_token_id:  # 命中 <|im_end|>(2) 精准停机
+            stopped_by_eos = True
+            break
+        generated_ids.append(token_id)
+        input_ids = torch.cat([input_ids, next_id], dim=-1)
+
+    raw_text = tokenizer.decode(generated_ids, skip_special_tokens=False)
+    clean_text = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
+    return {
+        "text": clean_text,
+        "raw_text": raw_text,
+        "stopped_by_eos": stopped_by_eos,
+        "generated_tokens": len(generated_ids),
+    }

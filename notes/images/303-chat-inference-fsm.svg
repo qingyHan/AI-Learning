@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 415" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect x="0" y="0" width="980" height="415" rx="12" fill="#f7f5f0" stroke="#d5dee8" stroke-width="1"/>
+<text x="490.0" y="30.0" fill="#1b2733" font-size="18" font-weight="700" text-anchor="middle">多轮对话自回归推理与精准停机状态机</text>
+<text x="490.0" y="52.0" fill="#3e5166" font-size="12" font-weight="400" text-anchor="middle">历史消息拼接 → 思考模式引导前缀 → 预填充键值缓存 → 重复惩罚与核采样循环 → 命中终止符写回历史</text>
+<rect x="22.0" y="76.0" width="208.0" height="258.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="126.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">1. 多轮提示构造</text>
+<rect x="34.0" y="114.0" width="184.0" height="54.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="126.0" y="136.5" fill="#1d4468" font-size="11.8" font-weight="700" text-anchor="middle">历史消息列表</text>
+<text x="126.0" y="153.2" fill="#3e5166" font-size="10.2" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">[(user, Q1), (asst, A1), Q2]</text>
+<line x1="126.0" y1="168.0" x2="126.0" y2="188.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="34.0" y="190.0" width="184.0" height="62.0" rx="7" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="126.0" y="208.2" fill="#363d5a" font-size="11.2" font-weight="700" text-anchor="middle">关闭思考引导前缀</text>
+<text x="126.0" y="224.4" fill="#363d5a" font-size="9.8" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;|im_start|&gt;assistant\n</text>
+<text x="126.0" y="241.1" fill="#3e5166" font-size="9.8" font-weight="400" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;think&gt;\n\n&lt;/think&gt;\n\n</text>
+<rect x="34.0" y="264.0" width="184.0" height="58.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="126.0" y="280.2" fill="#14584c" font-size="11.2" font-weight="700" text-anchor="middle">开启思考引导前缀</text>
+<text x="126.0" y="296.4" fill="#14584c" font-size="9.8" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;|im_start|&gt;assistant\n</text>
+<text x="126.0" y="313.1" fill="#14584c" font-size="9.8" font-weight="600" text-anchor="middle" font-family="'Consolas','Courier New',monospace">&lt;think&gt;\n</text>
+<line x1="230.0" y1="205.0" x2="254.0" y2="205.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="256.0" y="76.0" width="224.0" height="258.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="368.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">2. 增量键值缓存前向</text>
+<rect x="268.0" y="116.0" width="200.0" height="62.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="368.0" y="133.8" fill="#1d4468" font-size="11.8" font-weight="700" text-anchor="middle">首步预填充（Prefill）</text>
+<text x="368.0" y="150.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">输入完整提示 [1, T_prompt]</text>
+<text x="368.0" y="168.0" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">缓存全部历史 K / V 状态</text>
+<line x1="368.0" y1="178.0" x2="368.0" y2="202.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="268.0" y="204.0" width="200.0" height="62.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="368.0" y="221.8" fill="#14584c" font-size="11.8" font-weight="700" text-anchor="middle">后续增量解码（Decode）</text>
+<text x="368.0" y="238.7" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">每步仅送入最新 1 词元 [1, 1]</text>
+<text x="368.0" y="256.0" fill="#5c6d7e" font-size="10.5" font-weight="400" text-anchor="middle">仅计算末尾词表得分 [1, 6400]</text>
+<rect x="268.0" y="280.0" width="200.0" height="42.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="368.0" y="304.9" fill="#7a4e10" font-size="11" font-weight="700" text-anchor="middle">计算复杂度由 O(T²) 降至 O(T)</text>
+<line x1="480.0" y1="205.0" x2="504.0" y2="205.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="506.0" y="76.0" width="214.0" height="258.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="613.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">3. 惩罚与采样解码</text>
+<rect x="518.0" y="116.0" width="190.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="613.0" y="139.5" fill="#7a4e10" font-size="11.8" font-weight="700" text-anchor="middle">重复惩罚（α ≥ 1.0）</text>
+<text x="613.0" y="156.3" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">抑制已生成词元的复读循环</text>
+<line x1="613.0" y1="172.0" x2="613.0" y2="194.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<rect x="518.0" y="196.0" width="190.0" height="54.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="613.0" y="218.5" fill="#1d4468" font-size="11.8" font-weight="700" text-anchor="middle">温度缩放与核采样</text>
+<text x="613.0" y="235.3" fill="#3e5166" font-size="10.3" font-weight="400" text-anchor="middle">T = 0 贪心；T &gt; 0 核采样 Top-p</text>
+<line x1="613.0" y1="250.0" x2="613.0" y2="272.0" stroke="#2a7f6f" stroke-width="1.5" fill="none" marker-end="url(#arr-teal)"/>
+<rect x="518.0" y="274.0" width="190.0" height="48.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="613.0" y="302.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">产出下一词元编号 y_t</text>
+<line x1="720.0" y1="205.0" x2="744.0" y2="205.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="746.0" y="76.0" width="212.0" height="258.0" rx="9" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="852.0" y="98.0" fill="#1b2733" font-size="13.5" font-weight="700" text-anchor="middle">4. 停机判定与写回</text>
+<rect x="758.0" y="116.0" width="188.0" height="60.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="852.0" y="133.1" fill="#14584c" font-size="11.4" font-weight="700" text-anchor="middle">命中 &lt;|im_end|&gt;（编号 2）</text>
+<text x="852.0" y="149.8" fill="#14584c" font-size="10.8" font-weight="600" text-anchor="middle">正常结束本轮生成</text>
+<text x="852.0" y="166.5" fill="#3e5166" font-size="10.3" font-weight="400" text-anchor="middle">计入终止符遵守率</text>
+<rect x="758.0" y="190.0" width="188.0" height="56.0" rx="7" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="852.0" y="213.5" fill="#7d2626" font-size="11.4" font-weight="700" text-anchor="middle">达到生成步数硬上限</text>
+<text x="852.0" y="230.1" fill="#3e5166" font-size="10.5" font-weight="400" text-anchor="middle">强制截断（未主动停机）</text>
+<rect x="758.0" y="260.0" width="188.0" height="62.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="852.0" y="278.1" fill="#1d4468" font-size="11.4" font-weight="700" text-anchor="middle">解码文本并写回历史</text>
+<text x="852.0" y="294.6" fill="#3e5166" font-size="10.4" font-weight="400" text-anchor="middle">追加 assistant 回复至列表</text>
+<text x="852.0" y="311.5" fill="#5c6d7e" font-size="10.4" font-weight="400" text-anchor="middle">无缝进入下一轮用户追问</text>
+<path d="M 852,334 L 852,374 L 126,374 L 126,336" fill="none" stroke="#2a7f6f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+<rect x="354.0" y="358.0" width="272.0" height="28.0" rx="6" fill="#ffffff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="490.0" y="376.0" fill="#14584c" font-size="11.5" font-weight="700" text-anchor="middle">多轮追问闭环：将本轮回复追加回历史上下文</text>
+</g>
+</svg>

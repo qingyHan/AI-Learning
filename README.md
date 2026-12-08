@@ -71,6 +71,7 @@ pip install -r requirements.txt
 | :---: | --- | --- | --- |
 | 第 11 讲 | [对话模板、损失掩码与 SFT 数据集](./notes/301-对话模板、损失掩码与SFT数据集.md) | `dataset/lm_dataset.py` (`SFTDataset`) | `test/test_301_sft_dataset.py` |
 | 第 12 讲 | [全量监督微调链路与超参设计](./notes/302-全量监督微调链路与超参设计.md) | `trainer/train_full_sft.py`、`trainer/trainer_utils.py` | `test/test_302_sft_trainer.py` |
+| 第 13 讲 | [SFT 云端实战、多轮对话引擎与评测](./notes/303-SFT云端实战、多轮对话引擎与评测.md) | `eval/eval_utils.py`、`eval/eval_sft.py`、`colab/sft_mini.ipynb` | `test/test_303_sft_eval.py` |
 
 ## 快速验证与运行
 
