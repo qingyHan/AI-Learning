@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 444" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="444" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="200.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">阶段一：训练脚本启动装配（环境初始化、组件构建、状态恢复与外壳包装的先后顺序）</text>
+<rect x="31.0" y="58.0" width="194.0" height="104.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="128.0" y="86.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1. 环境与配置初始化</text>
+<text x="128.0" y="104.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">解析命令行超参数</text>
+<text x="128.0" y="123.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">初始化多卡与随机种子</text>
+<text x="128.0" y="142.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">检测读取续训检查点</text>
+<line x1="225.0" y1="110.0" x2="259.0" y2="110.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="259.0" y="58.0" width="194.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="356.0" y="86.0" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">2. 构建模型与训练组件</text>
+<text x="356.0" y="104.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">配置混合精度上下文</text>
+<text x="356.0" y="123.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">初始化模型与分词器</text>
+<text x="356.0" y="142.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">创建数据集、缩放器与优化器</text>
+<line x1="453.0" y1="110.0" x2="487.0" y2="110.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="487.0" y="58.0" width="194.0" height="104.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="584.0" y="86.0" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">3. 恢复断点训练状态</text>
+<text x="584.0" y="104.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">若存在续训检查点：</text>
+<text x="584.0" y="123.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">加载模型、优化器与缩放器</text>
+<text x="584.0" y="142.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">恢复起始轮次与起始步数</text>
+<line x1="681.0" y1="110.0" x2="715.0" y2="110.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="715.0" y="58.0" width="194.0" height="104.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="812.0" y="86.0" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">4. 编译与分布式包装</text>
+<text x="812.0" y="104.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">在恢复原始权重之后：</text>
+<text x="812.0" y="123.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">可选执行图编译加速</text>
+<text x="812.0" y="142.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">包裹多卡数据并行容器</text>
+<rect x="31.0" y="172.0" width="878.0" height="30.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="191.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">装配顺序约束：必须在第 3 步将检查点字典加载到原始模型之后，才能在第 4 步执行图编译与多卡包装，避免参数键名前缀冲突。</text>
+<rect x="14.0" y="226.0" width="912.0" height="204.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="250.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">阶段二：外层轮次循环、批次跳过采样与内层定期保存闭环</text>
+<rect x="31.0" y="270.0" width="194.0" height="104.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="128.0" y="298.1" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">5. 轮次循环与确定性洗牌</text>
+<text x="128.0" y="316.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">从起始轮次循环至总轮数</text>
+<text x="128.0" y="335.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">按基础种子加轮次号置种</text>
+<text x="128.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">生成本轮样本索引排列</text>
+<line x1="225.0" y1="322.0" x2="259.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="259.0" y="270.0" width="194.0" height="104.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="356.0" y="298.1" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">6. 组装批次跳过加载器</text>
+<text x="356.0" y="316.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">首轮恢复跳过已训批次数</text>
+<text x="356.0" y="335.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">后续正常轮次跳过数归零</text>
+<text x="356.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">封装为批次数据加载器</text>
+<line x1="453.0" y1="322.0" x2="487.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="487.0" y="270.0" width="194.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="584.0" y="298.1" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">7. 执行单轮训练循环</text>
+<text x="584.0" y="316.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">传入本轮总步数（含已跳过）</text>
+<text x="584.0" y="335.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">步号从已训步数 + 1 起算</text>
+<text x="584.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">前向、反向累积与参数更新</text>
+<line x1="681.0" y1="322.0" x2="715.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="715.0" y="270.0" width="194.0" height="104.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="812.0" y="298.1" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">8. 定期与轮末写回断点</text>
+<text x="812.0" y="316.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">每满保存间隔或到达轮末</text>
+<text x="812.0" y="335.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">切换评估模式并剥离外壳</text>
+<text x="812.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">原子更新推理与续训双文件</text>
+<rect x="31.0" y="386.0" width="878.0" height="30.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="405.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">续训闭环：第 8 步写回磁盘的最新续训文件，在任意时刻重启脚本时直接由上方第 1、3 步读取恢复，形成完整容错闭环。</text>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="530" fill="#fff"/>
+  <rect x="14.0" y="14.0" width="932.0" height="234.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="480.0" y="38.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">输入词嵌入层与输出线性层的权重共享（共用同一个 6400 × 768 张量）</text>
+  <rect x="28.0" y="54.0" width="138.0" height="64.0" rx="7" fill="#fff" stroke="#44546a" stroke-width="1.5"/>
+  <text x="97.0" y="71.5" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">输入 token id</text>
+  <text x="97.0" y="90.2" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">形状 [B, T]</text>
+  <text x="97.0" y="108.8" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">整数 k ∈ 0..6399</text>
+  <line x1="166.0" y1="86.0" x2="192.0" y2="86.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="192.0" y="54.0" width="200.0" height="64.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="292.0" y="71.5" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">输入端：词嵌入查表</text>
+  <text x="292.0" y="90.2" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">取出权重表第 k 行</text>
+  <text x="292.0" y="109.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">输出词向量 [B, T, 768]</text>
+  <line x1="392.0" y1="86.0" x2="418.0" y2="86.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="418.0" y="54.0" width="200.0" height="64.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="518.0" y="71.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">8 层 Block + 最终归一化</text>
+  <text x="518.0" y="90.2" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">上下文特征交互</text>
+  <text x="518.0" y="108.8" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="middle">可只保留末尾 k 个位置</text>
+  <line x1="618.0" y1="86.0" x2="644.0" y2="86.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="644.0" y="54.0" width="288.0" height="64.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="788.0" y="71.5" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">输出端：线性输出层（无偏置）</text>
+  <text x="788.0" y="90.2" fill="#1b2733" font-size="12" font-weight="500" text-anchor="middle">隐藏向量与 6400 行词向量作内积</text>
+  <text x="788.0" y="109.0" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">输出词表打分 logits [B, T, 6400]</text>
+  <rect x="290.0" y="152.0" width="380.0" height="80.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.8"/>
+  <text x="480.0" y="176.9" fill="#7a4e10" font-size="14" font-weight="600" text-anchor="middle">共享权重矩阵 W（形状 6400 × 768）</text>
+  <text x="480.0" y="196.2" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">参数量：6400 × 768 = 4,915,200（约 491.5 万）</text>
+  <text x="480.0" y="216.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">内存中仅存一份，输入查表与输出内积指向同一张量</text>
+  <path d="M290,192 H260 V118" fill="none" stroke="#a86b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <text x="172.0" y="166.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">共享同一权重（按行查表）</text>
+  <path d="M670,192 H788 V118" fill="none" stroke="#a86b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <text x="802.0" y="166.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="start">共享同一权重（行内积）</text>
+  <rect x="14.0" y="262.0" width="932.0" height="254.0" rx="10" fill="#fff" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="480.0" y="286.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">自回归错位预测对齐（以序列长度 T = 4 为例）与随机初始化损失基准</text>
+  <rect x="30.0" y="304.0" width="554.0" height="196.0" rx="8" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="102.0" y="342.0" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">位置下标</text>
+  <text x="102.0" y="382.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">输出分数 logits</text>
+  <text x="102.0" y="448.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">目标标签 labels</text>
+  <text x="220.0" y="342.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 0 (BOS)</text>
+  <rect x="178.0" y="358.0" width="84.0" height="36.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="220.0" y="381.0" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 0 分数</text>
+  <rect x="178.0" y="426.0" width="84.0" height="36.0" rx="5" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="220.0" y="449.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">标签 0</text>
+  <line x1="220.0" y1="394.0" x2="318.0" y2="426.0" stroke="#a86b1d" stroke-width="1.7" fill="none" marker-end="url(#arrA)"/>
+  <text x="318.0" y="342.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 1 (今)</text>
+  <rect x="276.0" y="358.0" width="84.0" height="36.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="318.0" y="381.0" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 1 分数</text>
+  <rect x="276.0" y="426.0" width="84.0" height="36.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+  <text x="318.0" y="449.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">标签 1 (今)</text>
+  <line x1="318.0" y1="394.0" x2="416.0" y2="426.0" stroke="#a86b1d" stroke-width="1.7" fill="none" marker-end="url(#arrA)"/>
+  <text x="416.0" y="342.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 2 (天)</text>
+  <rect x="374.0" y="358.0" width="84.0" height="36.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="416.0" y="381.0" fill="#1d4468" font-size="11.5" font-weight="600" text-anchor="middle">位置 2 分数</text>
+  <rect x="374.0" y="426.0" width="84.0" height="36.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+  <text x="416.0" y="449.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">标签 2 (天)</text>
+  <line x1="416.0" y1="394.0" x2="514.0" y2="426.0" stroke="#a86b1d" stroke-width="1.7" fill="none" marker-end="url(#arrA)"/>
+  <text x="514.0" y="342.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 3 (好)</text>
+  <rect x="472.0" y="358.0" width="84.0" height="36.0" rx="5" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="514.0" y="381.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">位置 3 分数</text>
+  <rect x="472.0" y="426.0" width="84.0" height="36.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+  <text x="514.0" y="449.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">标签 3 (好)</text>
+  <text x="307.0" y="484.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">前 T−1 个位置（0 … T−2）的输出分数依次预测后 T−1 个位置（1 … T−1）的目标词</text>
+  <rect x="600.0" y="304.0" width="330.0" height="196.0" rx="8" fill="#f5f7fa" stroke="#a86b1d" stroke-width="1.3"/>
+  <text x="765.0" y="330.0" fill="#7a4e10" font-size="14" font-weight="600" text-anchor="middle">随机初始化的损失基准核对</text>
+  <text x="765.0" y="356.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">未训练时，模型对词表 6400 个词无偏好，</text>
+  <text x="765.0" y="376.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">每个词的预测概率均接近均匀分布 1 / 6400：</text>
+  <rect x="612.0" y="392.0" width="306.0" height="40.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+  <text x="765.0" y="417.0" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">L₀ ≈ −ln(1/6400) = ln 6400 ≈ 8.764</text>
+  <text x="765.0" y="456.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">实测随机初始化首次前向损失在 8.76 附近，</text>
+  <text x="765.0" y="476.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">即可验证整网前向与损失对齐逻辑无误。</text>
+</svg>

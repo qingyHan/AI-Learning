@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <style>
+      .tok{fill:#fff;stroke:#2f5d8a;stroke-width:1.5}
+      .tokh{fill:#fbf1e1;stroke:#a86b1d;stroke-width:1.8}
+      .tt{font-size:17px;font-weight:600;fill:#1b2733;text-anchor:middle}
+      .s{font-size:13px;fill:#4a5a6a;text-anchor:middle}
+      .cap{font-size:14px;font-weight:600;fill:#2b3a4a;text-anchor:middle}
+      .ln{stroke:#44546a;stroke-width:1.7;fill:none;marker-end:url(#arr)}
+      .bar{fill:#bcd0e6}
+      .barh{fill:#e2b46a}
+      .bl{font-size:14px;fill:#1b2733;text-anchor:end}
+      .bv{font-size:13px;fill:#4a5a6a}
+    </style>
+  </defs>
+  <rect width="1000" height="330" fill="#fff"/>
+
+  <!-- input sequence -->
+  <text x="130" y="38" class="cap">输入序列（token）</text>
+  <rect class="tok" x="40" y="54" width="80" height="48" rx="6"/><text x="80" y="84" class="tt">今天</text>
+  <rect class="tok" x="140" y="54" width="80" height="48" rx="6"/><text x="180" y="84" class="tt">天气</text>
+
+  <path class="ln" d="M225,78 H300"/>
+
+  <!-- model -->
+  <rect x="305" y="46" width="170" height="64" rx="10" fill="#2a7f6f"/>
+  <text x="390" y="74" style="font-size:17px;font-weight:700;fill:#fff;text-anchor:middle">MiniMind 模型</text>
+  <text x="390" y="95" style="font-size:12.5px;fill:#d9efe9;text-anchor:middle">预测下一个 token</text>
+
+  <path class="ln" d="M480,78 H545"/>
+
+  <!-- distribution -->
+  <text x="720" y="30" class="cap">下一个 token 的概率（数值为示意）</text>
+  <g>
+    <text x="590" y="54" class="bl">很</text><rect class="barh" x="598" y="41" width="168" height="18" rx="2"/><text x="772" y="55" class="bv">0.42</text>
+    <text x="590" y="76" class="bl">不</text><rect class="bar" x="598" y="63" width="72" height="18" rx="2"/><text x="676" y="77" class="bv">0.18</text>
+    <text x="590" y="98" class="bl">真</text><rect class="bar" x="598" y="85" width="48" height="18" rx="2"/><text x="652" y="99" class="bv">0.12</text>
+    <text x="590" y="120" class="bl">太</text><rect class="bar" x="598" y="107" width="32" height="18" rx="2"/><text x="636" y="121" class="bv">0.08</text>
+    <text x="590" y="142" class="bl">……</text><rect class="bar" x="598" y="129" width="80" height="18" rx="2"/><text x="684" y="143" class="bv">其余 6396 个</text>
+  </g>
+
+  <!-- selection arrow down -->
+  <path class="ln" d="M650,160 V216"/>
+  <text x="662" y="194" class="s" style="text-anchor:start">选出「很」，接到序列末尾</text>
+
+  <!-- new sequence -->
+  <text x="180" y="224" class="cap">新的输入序列</text>
+  <rect class="tok" x="40" y="236" width="80" height="48" rx="6"/><text x="80" y="266" class="tt">今天</text>
+  <rect class="tok" x="140" y="236" width="80" height="48" rx="6"/><text x="180" y="266" class="tt">天气</text>
+  <rect class="tokh" x="240" y="236" width="80" height="48" rx="6"/><text x="280" y="266" class="tt">很</text>
+  <path d="M650,216 V260 H330" fill="none" stroke="#44546a" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- loop -->
+  <path d="M30,260 H18 V78 H36" fill="none" stroke="#8a97a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="520" y="304" class="s">将新序列再次交给模型，重复这一过程，直到生成结束</text>
+</svg>

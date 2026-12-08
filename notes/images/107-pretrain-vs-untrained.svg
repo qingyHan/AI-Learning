@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="440" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="204.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">预训练前后的定量指标与定性续写对比（相同 64M 模型架构与相同提示词）</text>
+<rect x="31.0" y="58.0" width="412.0" height="144.0" rx="8" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="237.0" y="95.7" fill="#7d2626" font-size="13.5" font-weight="600" text-anchor="middle">训练前：随机初始化模型</text>
+<text x="237.0" y="114.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">• 验证集平均损失：8.9048  |  困惑度：7367.47</text>
+<text x="237.0" y="134.0" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">• 预测分布：6400 个词近似均匀分布，频繁抽中残片字节</text>
+<text x="237.0" y="153.5" fill="#7d2626" font-size="11.5" font-weight="600" text-anchor="middle">• 提示词“今天天气很好，”续写输出：</text>
+<text x="237.0" y="172.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">中英碎片与非法 UTF-8 字节无序堆砌，不产生停止符</text>
+<line x1="443.0" y1="130.0" x2="495.0" y2="130.0" stroke="#2a7f6f" stroke-width="1.8" fill="none" marker-end="url(#arr-teal)"/>
+<text x="469.0" y="116.0" fill="#14584c" font-size="11" font-weight="600" text-anchor="middle">预训练更新</text>
+<rect x="497.0" y="58.0" width="412.0" height="144.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="703.0" y="95.7" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">预训练后：64M 预训练基座模型</text>
+<text x="703.0" y="114.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">• 验证集平均损失：1.8502  |  困惑度：6.36</text>
+<text x="703.0" y="134.0" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">• 预测分布：概率高度集中于合乎语法与语境的候选词</text>
+<text x="703.0" y="153.5" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">• 提示词“美丽的秋天，”续写输出：</text>
+<text x="703.0" y="172.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">乱码完全消失，生成通顺中文句子并主动输出结束符 EOS</text>
+<rect x="14.0" y="230.0" width="912.0" height="196.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="254.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">纯预训练基座模型的两个典型行为特征及其成因（为何需要后续监督微调）</text>
+<rect x="31.0" y="274.0" width="424.0" height="96.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="243.0" y="307.6" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">特征一：顺着提示词续写，而非遵循指令问答</text>
+<text x="243.0" y="326.0" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">成因：预训练语料是连续叙述段落，模型学到的是</text>
+<text x="243.0" y="344.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">“补充下文”（如先把半截话补全为问句），未建立问答角色边界</text>
+<rect x="485.0" y="274.0" width="424.0" height="96.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="697.0" y="307.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">特征二：语法通顺但易出现事实张冠李戴与局部重复</text>
+<text x="697.0" y="326.0" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">成因：小模型参数容量有限且自回归注意力强化上文高频词，</text>
+<text x="697.0" y="344.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">易将同类概念张冠李戴（幻觉）或在长句尾部重复高频短语</text>
+<rect x="31.0" y="382.0" width="878.0" height="30.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="401.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">阶段演进：预训练赋予模型语言规律与世界知识；下一阶段通过对话格式语料的监督微调（SFT），赋予模型指令遵循与问答交互能力。</text>
+</g>
+</svg>

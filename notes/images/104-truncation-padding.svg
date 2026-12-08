@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 444" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="444" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="202.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">情形一：短序列末尾补齐（定长窗口 <tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="10">max</tspan> = 8，预留首尾标记后正文上限 <tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="10">max</tspan> − 2 = 6）</text>
+<text x="158.0" y="68.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">1. 原始正文编码（长度 n = 4 ≤ 6）</text>
+<rect x="28.0" y="82.0" width="62.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="59.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">5640</text>
+<text x="59.0" y="121.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">今天</text>
+<rect x="94.0" y="82.0" width="62.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="125.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">3660</text>
+<text x="125.0" y="121.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">天气</text>
+<rect x="160.0" y="82.0" width="62.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="191.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">1574</text>
+<text x="191.0" y="121.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">很</text>
+<rect x="226.0" y="82.0" width="62.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="257.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">658</text>
+<text x="257.0" y="121.3" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">好</text>
+<rect x="28.0" y="146.0" width="260.0" height="30.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="158.0" y="165.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">未超过正文上限 6，全部保留</text>
+<line x1="294.0" y1="108.0" x2="342.0" y2="108.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<text x="318.0" y="95.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">首尾封装</text>
+<text x="318.0" y="126.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">+ 末尾补齐</text>
+<text x="381.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 0</text>
+<rect x="348.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="381.0" y="103.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="381.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">BOS</text>
+<text x="451.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 1</text>
+<rect x="418.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="451.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">5640</text>
+<text x="451.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">今天</text>
+<text x="521.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 2</text>
+<rect x="488.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="521.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">3660</text>
+<text x="521.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">天气</text>
+<text x="591.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 3</text>
+<rect x="558.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="591.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">1574</text>
+<text x="591.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">很</text>
+<text x="661.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 4</text>
+<rect x="628.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="661.0" y="103.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">658</text>
+<text x="661.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">好</text>
+<text x="731.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 5</text>
+<rect x="698.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="731.0" y="103.1" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">2</text>
+<text x="731.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">EOS</text>
+<text x="801.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 6</text>
+<rect x="768.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3" stroke-dasharray="4 2"/>
+<text x="801.0" y="103.1" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="801.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">PAD</text>
+<text x="871.0" y="68.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 7</text>
+<rect x="838.0" y="82.0" width="66.0" height="52.0" rx="6" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.3" stroke-dasharray="4 2"/>
+<text x="871.0" y="103.1" fill="#5c6d7e" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="871.0" y="121.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">PAD</text>
+<rect x="348.0" y="146.0" width="416.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="556.0" y="165.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">有效序列共 6 位（BOS + 4 个正文 + EOS）</text>
+<rect x="768.0" y="146.0" width="136.0" height="30.0" rx="5" fill="#f8f9fb" stroke="#b0bcc9" stroke-width="1.1" stroke-dasharray="4 2"/>
+<text x="836.0" y="165.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">补 2 个 0</text>
+<text x="626.0" y="198.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">总长度：(1 + 4 + 1) + 2 = 8 = <tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="10">max</tspan></text>
+<rect x="14.0" y="228.0" width="912.0" height="202.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="252.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">情形二：长序列尾部截断（原始正文长度 n = 8 &gt; 正文上限 <tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="10">max</tspan> − 2 = 6）</text>
+<text x="158.0" y="282.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">1. 原始正文编码（长度 n = 8 &gt; 6）</text>
+<rect x="28.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="42.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₁</text>
+<rect x="61.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="75.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₂</text>
+<rect x="94.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="108.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₃</text>
+<rect x="127.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="141.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₄</text>
+<rect x="160.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="174.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₅</text>
+<rect x="193.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="207.5" y="326.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₆</text>
+<rect x="226.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#f8f9fb" stroke="#b84a4a" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="240.5" y="326.4" fill="#5c6d7e" font-size="12.5" font-weight="500" text-anchor="middle">w₇</text>
+<rect x="259.0" y="296.0" width="29.0" height="52.0" rx="5" fill="#f8f9fb" stroke="#b84a4a" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="273.5" y="326.4" fill="#5c6d7e" font-size="12.5" font-weight="500" text-anchor="middle">w₈</text>
+<line x1="224.0" y1="288.0" x2="224.0" y2="354.0" stroke="#b84a4a" stroke-width="2.0" fill="none" stroke-dasharray="4 2"/>
+<rect x="28.0" y="360.0" width="260.0" height="30.0" rx="5" fill="#faeaea" stroke="#b84a4a" stroke-width="1.0"/>
+<text x="158.0" y="379.0" fill="#7d2626" font-size="11.5" font-weight="600" text-anchor="middle">保留前 6 个正文词，w₇、w₈ 截断舍弃</text>
+<line x1="294.0" y1="322.0" x2="342.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<text x="318.0" y="308.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">首尾封装</text>
+<text x="381.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 0</text>
+<rect x="348.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.3"/>
+<text x="381.0" y="317.1" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="381.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">BOS</text>
+<text x="451.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 1</text>
+<rect x="418.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="451.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₁</text>
+<text x="451.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 1</text>
+<text x="521.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 2</text>
+<rect x="488.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="521.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₂</text>
+<text x="521.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 2</text>
+<text x="591.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 3</text>
+<rect x="558.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="591.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₃</text>
+<text x="591.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 3</text>
+<text x="661.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 4</text>
+<rect x="628.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="661.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₄</text>
+<text x="661.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 4</text>
+<text x="731.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 5</text>
+<rect x="698.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="731.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₅</text>
+<text x="731.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 5</text>
+<text x="801.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 6</text>
+<rect x="768.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="801.0" y="317.1" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">w₆</text>
+<text x="801.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">正文 6</text>
+<text x="871.0" y="282.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">位置 7</text>
+<rect x="838.0" y="296.0" width="66.0" height="52.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.3"/>
+<text x="871.0" y="317.1" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">2</text>
+<text x="871.0" y="335.1" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">EOS</text>
+<rect x="348.0" y="360.0" width="556.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="626.0" y="379.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">1 个 BOS + 6 个保留正文 + 1 个 EOS = 恰好凑满 8 位（补 0 个 PAD）</text>
+<text x="626.0" y="412.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">无论截断前多长，最终末尾位置 7 恒为结束标记 EOS（编号 2）</text>
+</g>
+</svg>

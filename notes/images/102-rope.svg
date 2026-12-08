@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="490" fill="#fff"/>
+  <rect x="14.0" y="14.0" width="412.0" height="462.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="220.0" y="38.0" fill="#1b2733" font-size="15.5" font-weight="600" text-anchor="middle">第 i 对分量的二维旋转（保持长度不变）</text>
+  <path d="M126.0,276.0 L263.2,220.6 A148.0,148.0 0 0 0 183.8,139.8 Z" fill="#d7e7f6" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274.0,276.0 A148.0,148.0 0 0 0 126.0,128.0" fill="none" stroke="#8aa0b4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <line x1="110.0" y1="276.0" x2="328.0" y2="276.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <line x1="126.0" y1="292.0" x2="126.0" y2="86.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <circle cx="126.0" cy="276.0" r="3.2" fill="#1b2733" stroke="#1b2733" stroke-width="0"/>
+  <text x="340.0" y="281.0" fill="#1d4468" font-size="17" font-weight="600" text-anchor="start" font-style="italic">u</text>
+  <text x="138.0" y="80.0" fill="#14584c" font-size="17" font-weight="600" text-anchor="start" font-style="italic">v</text>
+  <text x="222.0" y="300.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">前半段分量 xᵢ</text>
+  <text x="114.0" y="194.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="end">后半段</text>
+  <text x="114.0" y="212.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="end">xᵢ₊₄₈</text>
+  <line x1="126.0" y1="276.0" x2="263.2" y2="220.6" stroke="#7b8a97" stroke-width="2.3" fill="none"/>
+  <line x1="126.0" y1="276.0" x2="183.8" y2="139.8" stroke="#2f5d8a" stroke-width="2.6" fill="none"/>
+  <circle cx="263.2" cy="220.6" r="4.5" fill="#7b8a97" stroke="#fff" stroke-width="1.2"/>
+  <circle cx="183.8" cy="139.8" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1.2"/>
+  <text x="273.2" y="238.6" fill="#3e5166" font-size="13.5" font-weight="600" text-anchor="start">(u, v)  旋转前</text>
+  <text x="195.8" y="131.8" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="start">(u′, v′)  位置 m 旋转后</text>
+  <path d="M187.2,251.3 A66,66 0 0 0 151.8,215.2" fill="none" stroke="#a86b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrA)"/>
+  <text x="199.9" y="207.3" fill="#a86b1d" font-size="13.5" font-weight="600" text-anchor="middle">转角 mθ<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <rect x="28.0" y="326.0" width="384.0" height="134.0" rx="8" fill="#fff" stroke="#c8d1dc" stroke-width="1.1"/>
+  <text x="220.0" y="348.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">正交旋转保持内积仅依赖相对位移 n − m</text>
+  <text x="220.0" y="374.0" fill="#3e5166" font-size="12.5" font-weight="500" text-anchor="middle">位置 m 的查询转 mθ<tspan baseline-shift="sub" font-size="10">i</tspan>，位置 n 的键转 nθ<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <text x="220.0" y="398.0" fill="#3e5166" font-size="12.5" font-weight="500" text-anchor="middle">两向量夹角仅改变 (n − m)θ<tspan baseline-shift="sub" font-size="10">i</tspan>，故内积满足：</text>
+  <rect x="56.0" y="412.0" width="328.0" height="36.0" rx="6" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+  <text x="220.0" y="435.0" fill="#7a4e10" font-size="14.5" font-weight="600" text-anchor="middle">⟨R<tspan baseline-shift="sub" font-size="10">m</tspan> q,  R<tspan baseline-shift="sub" font-size="10">n</tspan> k⟩  =  ⟨q,  R<tspan baseline-shift="sub" font-size="10">n−m</tspan> k⟩</text>
+  <rect x="440.0" y="14.0" width="506.0" height="462.0" rx="10" fill="#fff" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="693.0" y="38.0" fill="#1b2733" font-size="15.5" font-weight="600" text-anchor="middle">一个头 96 维的跨半区配对与整向量旋转合成</text>
+  <rect x="458.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="476.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+  <rect x="494.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="512.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+  <rect x="530.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="548.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">…</text>
+  <rect x="566.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#c5dbf0" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="584.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">i</text>
+  <rect x="602.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="620.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">…</text>
+  <rect x="638.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="656.0" y="114.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">47</text>
+  <rect x="712.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="730.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">48</text>
+  <rect x="748.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="766.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">49</text>
+  <rect x="784.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="802.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">…</text>
+  <rect x="820.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#bce2da" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="838.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">i+48</text>
+  <rect x="856.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="874.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">…</text>
+  <rect x="892.0" y="92.0" width="36.0" height="34.0" rx="0" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="910.0" y="114.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">95</text>
+  <text x="566.0" y="144.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">前半段 u（下标 0 … 47，共 48 维）</text>
+  <text x="820.0" y="144.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">后半段 v（下标 48 … 95，共 48 维）</text>
+  <path d="M476.0,92.0 C476.0,66.0 730.0,66.0 730.0,92.0" fill="none" stroke="#8aa0b4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <path d="M584.0,92.0 C584.0,54.0 838.0,54.0 838.0,92.0" fill="none" stroke="#a86b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="584.0" cy="92.0" r="4.0" fill="#2f5d8a" stroke="#fff" stroke-width="1.2"/>
+  <circle cx="838.0" cy="92.0" r="4.0" fill="#2a7f6f" stroke="#fff" stroke-width="1.2"/>
+  <text x="693.0" y="60.0" fill="#a86b1d" font-size="12.5" font-weight="600" text-anchor="middle">第 i 对 (x<tspan baseline-shift="sub" font-size="10">i</tspan>, x<tspan baseline-shift="sub" font-size="10">i+48</tspan>) 共用转角 mθ<tspan baseline-shift="sub" font-size="10">i</tspan></text>
+  <line x1="458.0" y1="162.0" x2="928.0" y2="162.0" stroke="#c8d1dc" stroke-width="1.0" fill="none"/>
+  <text x="693.0" y="186.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">无需 48 次 2×2 矩阵乘法：复制余弦/正弦表 + 半段交换一次合成</text>
+  <text x="462.0" y="226.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">原向量 [u, v]</text>
+  <rect x="544.0" y="204.0" width="108.0" height="32.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="598.0" y="225.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">u  (0..47)</text>
+  <rect x="652.0" y="204.0" width="108.0" height="32.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="706.0" y="225.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">v  (48..95)</text>
+  <text x="776.0" y="226.0" fill="#1b2733" font-size="16" font-weight="600" text-anchor="middle">⊙</text>
+  <rect x="792.0" y="204.0" width="68.0" height="32.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+  <text x="826.0" y="225.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">cos mθ</text>
+  <rect x="860.0" y="204.0" width="68.0" height="32.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+  <text x="894.0" y="225.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">cos mθ</text>
+  <text x="693.0" y="256.0" fill="#a86b1d" font-size="18" font-weight="600" text-anchor="middle">+</text>
+  <text x="462.0" y="290.0" fill="#a86b1d" font-size="12.5" font-weight="600" text-anchor="start">重排 [−v, u]</text>
+  <rect x="544.0" y="268.0" width="108.0" height="32.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="598.0" y="289.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">−v  (后半取反)</text>
+  <rect x="652.0" y="268.0" width="108.0" height="32.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="706.0" y="289.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">u  (前半右移)</text>
+  <text x="776.0" y="290.0" fill="#1b2733" font-size="16" font-weight="600" text-anchor="middle">⊙</text>
+  <rect x="792.0" y="268.0" width="68.0" height="32.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+  <text x="826.0" y="289.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">sin mθ</text>
+  <rect x="860.0" y="268.0" width="68.0" height="32.0" rx="4" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+  <text x="894.0" y="289.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">sin mθ</text>
+  <line x1="544.0" y1="314.0" x2="928.0" y2="314.0" stroke="#44546a" stroke-width="1.3" fill="none"/>
+  <text x="520.0" y="344.0" fill="#1b2733" font-size="18" font-weight="600" text-anchor="middle">=</text>
+  <rect x="524.0" y="324.0" width="202.0" height="38.0" rx="5" fill="#c5dbf0" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="625.0" y="348.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">u′ = u cos mθ − v sin mθ</text>
+  <rect x="726.0" y="324.0" width="202.0" height="38.0" rx="5" fill="#bce2da" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="827.0" y="348.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">v′ = v cos mθ + u sin mθ</text>
+  <rect x="458.0" y="380.0" width="470.0" height="80.0" rx="7" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="693.0" y="403.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">多头与批量维度的广播对齐：</text>
+  <text x="693.0" y="425.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">查询与键的形状为 [B, T, H, 96]；当前步余弦与正弦表的形状为 [T, 96]</text>
+  <text x="693.0" y="445.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">在序列维与特征维之间插入长度 1 的维度变为 [T, 1, 96]，跨批与跨头共用角度</text>
+</svg>

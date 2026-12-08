@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 468" width="960" height="468" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="468" fill="#fff"/>
+  <rect x="14.0" y="14.0" width="444.0" height="440.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="236.0" y="38.0" fill="#1b2733" font-size="15.5" font-weight="600" text-anchor="middle">单头矩阵计算流程（以 T = 4 为例）</text>
+  <rect x="30.0" y="58.0" width="114.0" height="62.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="87.0" y="74.2" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">查询矩阵 Q</text>
+  <text x="87.0" y="93.2" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">形状 [T, dₕ]</text>
+  <text x="87.0" y="112.5" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">每行一个 qₜ</text>
+  <text x="158.0" y="94.0" fill="#1b2733" font-size="16" font-weight="600" text-anchor="middle">@</text>
+  <rect x="172.0" y="58.0" width="114.0" height="62.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="229.0" y="74.2" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">转置键 Kᵀ</text>
+  <text x="229.0" y="93.2" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">形状 [dₕ, T]</text>
+  <text x="229.0" y="112.5" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">每列一个 kⱼ</text>
+  <line x1="286.0" y1="89.0" x2="314.0" y2="89.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="318.0" y="58.0" width="124.0" height="62.0" rx="7" fill="#fff" stroke="#44546a" stroke-width="1.5"/>
+  <text x="380.0" y="74.2" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">缩放得分 S</text>
+  <text x="380.0" y="93.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">QKᵀ / √dₕ</text>
+  <text x="380.0" y="112.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">形状 [T, T]</text>
+  <line x1="236.0" y1="126.0" x2="236.0" y2="148.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <text x="320.0" y="142.0" fill="#a86b1d" font-size="12" font-weight="600" text-anchor="middle">加因果掩码 M（j &gt; t 置为 −∞）</text>
+  <text x="120.0" y="168.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">掩码后得分 S + M</text>
+  <text x="34.0" y="200.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">q0</text>
+  <text x="63.0" y="345.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">k0</text>
+  <rect x="46.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="63.0" y="199.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">00</tspan></text>
+  <rect x="84.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="101.0" y="200.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <rect x="122.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="139.0" y="200.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <rect x="160.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="177.0" y="200.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <text x="34.0" y="238.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">q1</text>
+  <text x="101.0" y="345.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">k1</text>
+  <rect x="46.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="63.0" y="237.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">10</tspan></text>
+  <rect x="84.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="101.0" y="237.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">11</tspan></text>
+  <rect x="122.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="139.0" y="238.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <rect x="160.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="177.0" y="238.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <text x="34.0" y="276.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">q2</text>
+  <text x="139.0" y="345.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">k2</text>
+  <rect x="46.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#c5dbf0" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="63.0" y="275.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">20</tspan></text>
+  <rect x="84.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#c5dbf0" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="101.0" y="275.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">21</tspan></text>
+  <rect x="122.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#c5dbf0" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="139.0" y="275.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">22</tspan></text>
+  <rect x="160.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.0"/>
+  <text x="177.0" y="276.0" fill="#7d6246" font-size="12" font-weight="600" text-anchor="middle">−∞</text>
+  <text x="34.0" y="314.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">q3</text>
+  <text x="177.0" y="345.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">k3</text>
+  <rect x="46.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="63.0" y="313.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">30</tspan></text>
+  <rect x="84.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="101.0" y="313.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">31</tspan></text>
+  <rect x="122.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="139.0" y="313.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">32</tspan></text>
+  <rect x="160.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.0"/>
+  <text x="177.0" y="313.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle"><tspan font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10">33</tspan></text>
+  <line x1="202.0" y1="252.0" x2="258.0" y2="252.0" stroke="#a86b1d" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>
+  <text x="230.0" y="240.0" fill="#a86b1d" font-size="11.5" font-weight="600" text-anchor="middle">按行</text>
+  <text x="230.0" y="270.0" fill="#a86b1d" font-size="11.5" font-weight="600" text-anchor="middle">softmax</text>
+  <text x="340.0" y="168.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">注意力权重 A [T, T]</text>
+  <text x="283.0" y="345.0" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">v0</text>
+  <rect x="266.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="283.0" y="200.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+  <rect x="304.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="321.0" y="200.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <rect x="342.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="359.0" y="200.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <rect x="380.0" y="178.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="397.0" y="200.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <text x="321.0" y="345.0" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">v1</text>
+  <rect x="266.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="283.0" y="237.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">10</tspan></text>
+  <rect x="304.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="321.0" y="237.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">11</tspan></text>
+  <rect x="342.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="359.0" y="238.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <rect x="380.0" y="216.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="397.0" y="238.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <text x="359.0" y="345.0" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">v2</text>
+  <rect x="266.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#d4ece6" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="283.0" y="275.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">20</tspan></text>
+  <rect x="304.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#d4ece6" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="321.0" y="275.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">21</tspan></text>
+  <rect x="342.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#d4ece6" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="359.0" y="275.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">22</tspan></text>
+  <rect x="380.0" y="254.0" width="34.0" height="34.0" rx="4" fill="#f8f9fb" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="397.0" y="276.0" fill="#5c6d7e" font-size="12" font-weight="500" text-anchor="middle">0</text>
+  <text x="397.0" y="345.0" fill="#363d5a" font-size="12" font-weight="600" text-anchor="middle">v3</text>
+  <rect x="266.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="283.0" y="313.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">30</tspan></text>
+  <rect x="304.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="321.0" y="313.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">31</tspan></text>
+  <rect x="342.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="359.0" y="313.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">32</tspan></text>
+  <rect x="380.0" y="292.0" width="34.0" height="34.0" rx="4" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.0"/>
+  <text x="397.0" y="313.0" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">33</tspan></text>
+  <line x1="236.0" y1="352.0" x2="236.0" y2="374.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="26.0" y="378.0" width="420.0" height="62.0" rx="8" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="236.0" y="400.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">右乘值矩阵 V [T, dₕ] → 输出 Y = A V [T, dₕ]</text>
+  <text x="236.0" y="424.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">第 2 行输出：y<tspan baseline-shift="sub" font-size="10">2</tspan> = α<tspan baseline-shift="sub" font-size="10">20</tspan>v<tspan baseline-shift="sub" font-size="10">0</tspan> + α<tspan baseline-shift="sub" font-size="10">21</tspan>v<tspan baseline-shift="sub" font-size="10">1</tspan> + α<tspan baseline-shift="sub" font-size="10">22</tspan>v<tspan baseline-shift="sub" font-size="10">2</tspan>（不含未来项 v<tspan baseline-shift="sub" font-size="10">3</tspan>）</text>
+  <rect x="472.0" y="14.0" width="474.0" height="440.0" rx="10" fill="#fff" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="709.0" y="38.0" fill="#1b2733" font-size="15.5" font-weight="600" text-anchor="middle">数值算例（T = 3，dₕ = 1）</text>
+  <rect x="490.0" y="52.0" width="438.0" height="36.0" rx="6" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="709.0" y="75.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">给定：q = [1, 1, 0]，   k = [0, 1, 5]，   v = [10, 40, 90]</text>
+  <text x="575.0" y="110.0" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">① 原始内积 s = qₜ kⱼ</text>
+  <text x="797.0" y="110.0" fill="#1b2733" font-size="13" font-weight="600" text-anchor="middle">② 加因果掩码 s + M</text>
+  <text x="502.0" y="144.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=0</text>
+  <text x="724.0" y="144.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=0</text>
+  <rect x="516.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="535.0" y="144.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="738.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="757.0" y="144.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="558.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#fff7ed" stroke="#a86b1d" stroke-width="1.1"/>
+  <text x="577.0" y="144.0" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <rect x="780.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.1"/>
+  <text x="799.0" y="144.0" fill="#7d6246" font-size="13" font-weight="600" text-anchor="middle">−∞</text>
+  <rect x="600.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#fff7ed" stroke="#a86b1d" stroke-width="1.1"/>
+  <text x="619.0" y="144.0" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">5</text>
+  <rect x="822.0" y="120.0" width="38.0" height="38.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.1"/>
+  <text x="841.0" y="144.0" fill="#7d6246" font-size="13" font-weight="600" text-anchor="middle">−∞</text>
+  <text x="502.0" y="186.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=1</text>
+  <text x="724.0" y="186.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=1</text>
+  <rect x="516.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="535.0" y="186.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="738.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="757.0" y="186.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="558.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="577.0" y="186.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <rect x="780.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="799.0" y="186.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1</text>
+  <rect x="600.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#fff7ed" stroke="#a86b1d" stroke-width="1.1"/>
+  <text x="619.0" y="186.0" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">5</text>
+  <rect x="822.0" y="162.0" width="38.0" height="38.0" rx="4" fill="#f3ede4" stroke="#c7b299" stroke-width="1.1"/>
+  <text x="841.0" y="186.0" fill="#7d6246" font-size="13" font-weight="600" text-anchor="middle">−∞</text>
+  <text x="502.0" y="228.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=2</text>
+  <text x="724.0" y="228.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">t=2</text>
+  <rect x="516.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="535.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="738.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="757.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="558.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="577.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="780.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="799.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="600.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="619.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <rect x="822.0" y="204.0" width="38.0" height="38.0" rx="4" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.1"/>
+  <text x="841.0" y="228.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">0</text>
+  <line x1="648.0" y1="180.0" x2="704.0" y2="180.0" stroke="#a86b1d" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>
+  <text x="676.0" y="168.0" fill="#a86b1d" font-size="11.5" font-weight="600" text-anchor="middle">遮蔽</text>
+  <text x="676.0" y="198.0" fill="#a86b1d" font-size="11.5" font-weight="600" text-anchor="middle">j &gt; t</text>
+  <line x1="709.0" y1="248.0" x2="709.0" y2="268.0" stroke="#44546a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <text x="709.0" y="284.0" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">③ 按行 Softmax 权重 αₜⱼ 与加权平均输出 yₜ = Σ αₜⱼ vⱼ</text>
+  <rect x="490.0" y="300.0" width="438.0" height="38.0" rx="6" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="514.0" y="324.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">t = 0</text>
+  <rect x="538.0" y="306.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="539.5" y="307.5" width="47.0" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="563.0" y="324.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">1.00</text>
+  <rect x="593.0" y="306.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="618.0" y="324.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">0</text>
+  <rect x="648.0" y="306.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="673.0" y="324.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">0</text>
+  <text x="772.0" y="324.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">1 × 10 = 10</text>
+  <rect x="844.0" y="305.0" width="76.0" height="28.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+  <text x="882.0" y="324.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">y₀ = 10</text>
+  <rect x="490.0" y="346.0" width="438.0" height="38.0" rx="6" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="514.0" y="370.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">t = 1</text>
+  <rect x="538.0" y="352.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="539.5" y="353.5" width="12.6" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="563.0" y="370.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">0.269</text>
+  <rect x="593.0" y="352.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="594.5" y="353.5" width="34.4" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="618.0" y="370.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">0.731</text>
+  <rect x="648.0" y="352.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#d5dee8" stroke-width="1.0"/>
+  <text x="673.0" y="370.0" fill="#5c6d7e" font-size="11.5" font-weight="600" text-anchor="middle">0</text>
+  <text x="772.0" y="370.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">0.269×10 + 0.731×40</text>
+  <rect x="844.0" y="351.0" width="76.0" height="28.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+  <text x="882.0" y="370.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">y₁ ≈ 31.93</text>
+  <rect x="490.0" y="392.0" width="438.0" height="38.0" rx="6" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="514.0" y="416.0" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">t = 2</text>
+  <rect x="538.0" y="398.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="539.5" y="399.5" width="15.7" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="563.0" y="416.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">1/3</text>
+  <rect x="593.0" y="398.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="594.5" y="399.5" width="15.7" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="618.0" y="416.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">1/3</text>
+  <rect x="648.0" y="398.0" width="50.0" height="26.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.0"/>
+  <rect x="649.5" y="399.5" width="15.7" height="23.0" rx="3" fill="#bce2da" stroke="none"/>
+  <text x="673.0" y="416.0" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">1/3</text>
+  <text x="772.0" y="416.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">(10 + 40 + 90) / 3</text>
+  <rect x="844.0" y="397.0" width="76.0" height="28.0" rx="5" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.2"/>
+  <text x="882.0" y="416.0" fill="#7a4e10" font-size="11.5" font-weight="600" text-anchor="middle">y₂ ≈ 46.67</text>
+</svg>

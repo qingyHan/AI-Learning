@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 456" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="456" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="210.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">阶段一：梯度累积（以累积步数 K = 4 为例，每步损失先除以 4 再反向传播累加梯度）</text>
+<rect x="28.0" y="58.0" width="132.0" height="104.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="94.0" y="86.6" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">微步 1（小批量 B）</text>
+<text x="94.0" y="104.8" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">1. 混合精度前向</text>
+<text x="94.0" y="123.3" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">2. 损失平均：L₁ / 4</text>
+<text x="94.0" y="141.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">3. 放大 S 倍反向传播</text>
+<line x1="94.0" y1="162.0" x2="94.0" y2="184.0" stroke="#2f5d8a" stroke-width="1.5" fill="none"/>
+<rect x="172.0" y="58.0" width="132.0" height="104.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="238.0" y="86.6" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">微步 2（小批量 B）</text>
+<text x="238.0" y="104.8" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">1. 混合精度前向</text>
+<text x="238.0" y="123.3" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">2. 损失平均：L₂ / 4</text>
+<text x="238.0" y="141.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">3. 放大 S 倍反向传播</text>
+<line x1="238.0" y1="162.0" x2="238.0" y2="184.0" stroke="#2f5d8a" stroke-width="1.5" fill="none"/>
+<rect x="316.0" y="58.0" width="132.0" height="104.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="382.0" y="86.6" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">微步 3（小批量 B）</text>
+<text x="382.0" y="104.8" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">1. 混合精度前向</text>
+<text x="382.0" y="123.3" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">2. 损失平均：L₃ / 4</text>
+<text x="382.0" y="141.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">3. 放大 S 倍反向传播</text>
+<line x1="382.0" y1="162.0" x2="382.0" y2="184.0" stroke="#2f5d8a" stroke-width="1.5" fill="none"/>
+<rect x="460.0" y="58.0" width="132.0" height="104.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="526.0" y="86.6" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">微步 4（小批量 B）</text>
+<text x="526.0" y="104.8" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">1. 混合精度前向</text>
+<text x="526.0" y="123.3" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">2. 损失平均：L₄ / 4</text>
+<text x="526.0" y="141.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">3. 放大 S 倍反向传播</text>
+<line x1="526.0" y1="162.0" x2="526.0" y2="184.0" stroke="#2a7f6f" stroke-width="1.5" fill="none"/>
+<path d="M 94 184 L 614 184 L 614 110 L 638 110" fill="none" stroke="#2a7f6f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<text x="310.0" y="204.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">前 3 步不清空梯度、不调用优化器，梯度持续累加在各参数的梯度缓冲区中</text>
+<rect x="640.0" y="58.0" width="272.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.6"/>
+<text x="776.0" y="95.2" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">参数梯度缓冲区</text>
+<text x="776.0" y="114.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">G = S · (1/4) ∑ ∇Lᵢ</text>
+<text x="776.0" y="133.5" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">等效大批量 = 4 × B，显存仅占 1 × B</text>
+<rect x="14.0" y="236.0" width="912.0" height="206.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="260.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">阶段二：每满 K = 4 步（或到达本轮末步）触发的五步参数更新闭环</text>
+<rect x="29.0" y="282.0" width="154.0" height="96.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="106.0" y="315.6" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">1. 还原梯度尺度</text>
+<text x="106.0" y="334.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">梯度乘以 1 / S</text>
+<text x="106.0" y="352.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">恢复真实尺度 g</text>
+<line x1="183.0" y1="330.0" x2="211.0" y2="330.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="211.0" y="282.0" width="154.0" height="96.0" rx="8" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="288.0" y="315.6" fill="#7d2626" font-size="13" font-weight="600" text-anchor="middle">2. 全局范数裁剪</text>
+<text x="288.0" y="334.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">若 ‖g‖₂ &gt; 1.0</text>
+<text x="288.0" y="352.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">缩放至模长 1.0</text>
+<line x1="365.0" y1="330.0" x2="393.0" y2="330.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="393.0" y="282.0" width="154.0" height="96.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="470.0" y="315.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">3. 优化器步进</text>
+<text x="470.0" y="334.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">检查无溢出后</text>
+<text x="470.0" y="352.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">执行 AdamW 更新</text>
+<line x1="547.0" y1="330.0" x2="575.0" y2="330.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="575.0" y="282.0" width="154.0" height="96.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="652.0" y="315.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">4. 调整缩放因子</text>
+<text x="652.0" y="334.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">正常则逐步增大 S</text>
+<text x="652.0" y="352.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">溢出则减半 S</text>
+<line x1="729.0" y1="330.0" x2="757.0" y2="330.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="757.0" y="282.0" width="154.0" height="96.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="834.0" y="315.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">5. 清空梯度缓存</text>
+<text x="834.0" y="334.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">释放历史梯度</text>
+<text x="834.0" y="352.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">进入下一轮累积</text>
+<rect x="29.0" y="392.0" width="882.0" height="36.0" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="414.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">顺序约束：必须在还原梯度真实尺度（步骤 1）之后、优化器更新（步骤 3）之前执行全局范数裁剪（步骤 2），否则裁剪阈值 1.0 会失真 S 倍。</text>
+</g>
+</svg>

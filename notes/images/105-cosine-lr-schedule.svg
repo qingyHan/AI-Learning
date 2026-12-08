@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 384" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="384" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="356.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">余弦退火学习率调度曲线：η(t) = η₀ · [0.1 + 0.45 · (1 + cos(π · t / T))]</text>
+<rect x="140.0" y="60.0" width="476.0" height="250.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="1.2"/>
+<line x1="140.0" y1="86.0" x2="616.0" y2="86.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="132.0" y="90.0" fill="#1d4468" font-size="11" font-weight="600" text-anchor="end">1.00 η₀ (5.00e-4)</text>
+<line x1="140.0" y1="185.0" x2="616.0" y2="185.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="132.0" y="189.0" fill="#14584c" font-size="11" font-weight="600" text-anchor="end">0.55 η₀ (2.75e-4)</text>
+<line x1="140.0" y1="284.0" x2="616.0" y2="284.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="132.0" y="288.0" fill="#7a4e10" font-size="11" font-weight="600" text-anchor="end">0.10 η₀ (5.00e-5)</text>
+<line x1="140.0" y1="306.0" x2="616.0" y2="306.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="132.0" y="310.0" fill="#3e5166" font-size="11" font-weight="600" text-anchor="end">0.00</text>
+<text x="140.0" y="326.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">t = 0（起点）</text>
+<line x1="259.0" y1="60.0" x2="259.0" y2="310.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="259.0" y="326.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">0.25 T</text>
+<line x1="378.0" y1="60.0" x2="378.0" y2="310.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="378.0" y="326.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">0.50 T（中点）</text>
+<line x1="497.0" y1="60.0" x2="497.0" y2="310.0" stroke="#e4ebf2" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="497.0" y="326.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">0.75 T</text>
+<text x="616.0" y="326.0" fill="#1b2733" font-size="11" font-weight="600" text-anchor="middle">t = T（终点）</text>
+<text x="378.0" y="350.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">训练步数进度 t / T（从第 0 步到总步数 T）</text>
+<path d="M 140.0 306.0 L 140.0 86.0 L 144.8 86.0 L 149.5 86.2 L 154.3 86.4 L 159.0 86.8 L 163.8 87.2 L 168.6 87.8 L 173.3 88.4 L 178.1 89.1 L 182.8 89.9 L 187.6 90.8 L 192.4 91.9 L 197.1 93.0 L 201.9 94.1 L 206.6 95.4 L 211.4 96.8 L 216.2 98.2 L 220.9 99.8 L 225.7 101.4 L 230.4 103.1 L 235.2 104.9 L 240.0 106.8 L 244.7 108.7 L 249.5 110.7 L 254.2 112.8 L 259.0 115.0 L 263.8 117.2 L 268.5 119.5 L 273.3 121.9 L 278.0 124.3 L 282.8 126.8 L 287.6 129.4 L 292.3 132.0 L 297.1 134.6 L 301.8 137.3 L 306.6 140.1 L 311.4 142.8 L 316.1 145.7 L 320.9 148.6 L 325.6 151.5 L 330.4 154.4 L 335.2 157.4 L 339.9 160.4 L 344.7 163.4 L 349.4 166.4 L 354.2 169.5 L 359.0 172.6 L 363.7 175.7 L 368.5 178.8 L 373.2 181.9 L 378.0 185.0 L 382.8 188.1 L 387.5 191.2 L 392.3 194.3 L 397.0 197.4 L 401.8 200.5 L 406.6 203.6 L 411.3 206.6 L 416.1 209.6 L 420.8 212.6 L 425.6 215.6 L 430.4 218.5 L 435.1 221.4 L 439.9 224.3 L 444.6 227.2 L 449.4 229.9 L 454.2 232.7 L 458.9 235.4 L 463.7 238.0 L 468.4 240.6 L 473.2 243.2 L 478.0 245.7 L 482.7 248.1 L 487.5 250.5 L 492.2 252.8 L 497.0 255.0 L 501.8 257.2 L 506.5 259.3 L 511.3 261.3 L 516.0 263.2 L 520.8 265.1 L 525.6 266.9 L 530.3 268.6 L 535.1 270.2 L 539.8 271.8 L 544.6 273.2 L 549.4 274.6 L 554.1 275.9 L 558.9 277.0 L 563.6 278.1 L 568.4 279.2 L 573.2 280.1 L 577.9 280.9 L 582.7 281.6 L 587.4 282.2 L 592.2 282.8 L 597.0 283.2 L 601.7 283.6 L 606.5 283.8 L 611.2 284.0 L 616.0 284.0 L 616.0 306.0 Z" fill="#eaf2fa" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 140.0 86.0 L 144.8 86.0 L 149.5 86.2 L 154.3 86.4 L 159.0 86.8 L 163.8 87.2 L 168.6 87.8 L 173.3 88.4 L 178.1 89.1 L 182.8 89.9 L 187.6 90.8 L 192.4 91.9 L 197.1 93.0 L 201.9 94.1 L 206.6 95.4 L 211.4 96.8 L 216.2 98.2 L 220.9 99.8 L 225.7 101.4 L 230.4 103.1 L 235.2 104.9 L 240.0 106.8 L 244.7 108.7 L 249.5 110.7 L 254.2 112.8 L 259.0 115.0 L 263.8 117.2 L 268.5 119.5 L 273.3 121.9 L 278.0 124.3 L 282.8 126.8 L 287.6 129.4 L 292.3 132.0 L 297.1 134.6 L 301.8 137.3 L 306.6 140.1 L 311.4 142.8 L 316.1 145.7 L 320.9 148.6 L 325.6 151.5 L 330.4 154.4 L 335.2 157.4 L 339.9 160.4 L 344.7 163.4 L 349.4 166.4 L 354.2 169.5 L 359.0 172.6 L 363.7 175.7 L 368.5 178.8 L 373.2 181.9 L 378.0 185.0 L 382.8 188.1 L 387.5 191.2 L 392.3 194.3 L 397.0 197.4 L 401.8 200.5 L 406.6 203.6 L 411.3 206.6 L 416.1 209.6 L 420.8 212.6 L 425.6 215.6 L 430.4 218.5 L 435.1 221.4 L 439.9 224.3 L 444.6 227.2 L 449.4 229.9 L 454.2 232.7 L 458.9 235.4 L 463.7 238.0 L 468.4 240.6 L 473.2 243.2 L 478.0 245.7 L 482.7 248.1 L 487.5 250.5 L 492.2 252.8 L 497.0 255.0 L 501.8 257.2 L 506.5 259.3 L 511.3 261.3 L 516.0 263.2 L 520.8 265.1 L 525.6 266.9 L 530.3 268.6 L 535.1 270.2 L 539.8 271.8 L 544.6 273.2 L 549.4 274.6 L 554.1 275.9 L 558.9 277.0 L 563.6 278.1 L 568.4 279.2 L 573.2 280.1 L 577.9 280.9 L 582.7 281.6 L 587.4 282.2 L 592.2 282.8 L 597.0 283.2 L 601.7 283.6 L 606.5 283.8 L 611.2 284.0 L 616.0 284.0" fill="none" stroke="#2f5d8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="140.0" cy="86.0" r="5.0" fill="#fff" stroke="#2f5d8a" stroke-width="2.2"/>
+<rect x="236.0" y="64.0" width="192.0" height="22.0" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.1"/>
+<text x="332.0" y="78.7" fill="#1d4468" font-size="10.5" font-weight="600" text-anchor="middle">起点：cos(0) = 1 → 1.00 η₀</text>
+<circle cx="378.0" cy="185.0" r="5.0" fill="#fff" stroke="#2a7f6f" stroke-width="2.2"/>
+<rect x="394.0" y="148.0" width="204.0" height="22.0" rx="4" fill="#fff" stroke="#2a7f6f" stroke-width="1.1"/>
+<text x="496.0" y="162.7" fill="#14584c" font-size="10.5" font-weight="600" text-anchor="middle">中点：cos(π/2) = 0 → 0.55 η₀</text>
+<circle cx="616.0" cy="284.0" r="5.0" fill="#fff" stroke="#a86b1d" stroke-width="2.2"/>
+<rect x="280.0" y="274.0" width="204.0" height="22.0" rx="4" fill="#fff" stroke="#a86b1d" stroke-width="1.1"/>
+<text x="382.0" y="288.7" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">终点：cos(π) = −1 → 0.10 η₀</text>
+<rect x="638.0" y="68.0" width="274.0" height="74.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="775.0" y="90.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1. 系数映射关系</text>
+<text x="775.0" y="109.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">1 + cos(πt/T) 取值从 2 降到 0</text>
+<text x="775.0" y="127.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">乘以 0.45 后从 0.90 降到 0.00</text>
+<rect x="638.0" y="156.0" width="274.0" height="78.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="775.0" y="180.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">2. 三阶段下降速率</text>
+<text x="775.0" y="199.0" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">初期平缓保持大步长快速降低损失</text>
+<text x="775.0" y="218.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">中期斜率最大，后期平缓收敛</text>
+<rect x="638.0" y="248.0" width="274.0" height="74.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="775.0" y="270.6" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">3. 保留 10% 基础下界</text>
+<text x="775.0" y="289.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">常数项 0.1 保底，终态学习率 0.1 η₀</text>
+<text x="775.0" y="307.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">避免训练后期权重完全停止更新</text>
+</g>
+</svg>

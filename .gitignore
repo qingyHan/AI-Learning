@@ -1,6 +1,8 @@
 # 规划与过程文件
 planning/
 docs/
+figure-src/
+records/
 
 # 数据与权重
 dataset/*.jsonl
@@ -8,6 +10,8 @@ checkpoints/
 out/
 
 # Python / IDE
+.venv/
+uv.lock
 __pycache__/
 *.pyc
 .pytest_cache/

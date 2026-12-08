@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fff"/>
+  <text x="165.0" y="34.0" fill="#1d4468" font-size="15" font-weight="600" text-anchor="middle">① 分头后的 4 个分组（2 Q : 1 KV）</text>
+  <text x="490.0" y="34.0" fill="#a86b1d" font-size="15" font-weight="600" text-anchor="middle">② 键值头连续重复的维度展开过程</text>
+  <text x="800.0" y="34.0" fill="#14584c" font-size="15" font-weight="600" text-anchor="middle">③ 对齐后的 8 头并行注意力</text>
+  <rect x="16.0" y="50.0" width="300.0" height="94.0" rx="8" fill="#f4f9f7" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="646.0" y="50.0" width="298.0" height="94.0" rx="8" fill="#f4f9f7" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="28.0" y="62.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="81.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 0</text>
+  <text x="660.0" y="81.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 0:</text>
+  <rect x="700.0" y="62.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="81.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q0</text>
+  <text x="775.0" y="81.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="62.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="81.5" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K0</text>
+  <rect x="862.0" y="62.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="81.5" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V0</text>
+  <rect x="28.0" y="102.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="121.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 1</text>
+  <text x="660.0" y="121.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 1:</text>
+  <rect x="700.0" y="102.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="121.5" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q1</text>
+  <text x="775.0" y="121.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="102.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="121.5" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K0</text>
+  <rect x="862.0" y="102.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="121.5" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V0</text>
+  <path d="M128,68 H138 V126 H128" fill="none" stroke="#2a7f6f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138.0" y1="97.0" x2="152.0" y2="97.0" stroke="#2a7f6f" stroke-width="1.5" fill="none"/>
+  <rect x="152.0" y="64.0" width="152.0" height="66.0" rx="7" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="228.0" y="86.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">第 0 组：K0 , V0</text>
+  <text x="228.0" y="106.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">各为 [B, T, 96]</text>
+  <text x="228.0" y="122.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">供 Q0、Q1 共用</text>
+  <rect x="16.0" y="154.0" width="300.0" height="94.0" rx="8" fill="#f6f8fb" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="646.0" y="154.0" width="298.0" height="94.0" rx="8" fill="#f6f8fb" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="28.0" y="166.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="185.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 2</text>
+  <text x="660.0" y="185.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 2:</text>
+  <rect x="700.0" y="166.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="185.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q2</text>
+  <text x="775.0" y="185.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="166.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="185.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K1</text>
+  <rect x="862.0" y="166.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="185.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V1</text>
+  <rect x="28.0" y="206.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="225.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 3</text>
+  <text x="660.0" y="225.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 3:</text>
+  <rect x="700.0" y="206.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="225.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q3</text>
+  <text x="775.0" y="225.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="206.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="225.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K1</text>
+  <rect x="862.0" y="206.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="225.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V1</text>
+  <path d="M128,172 H138 V230 H128" fill="none" stroke="#2a7f6f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138.0" y1="201.0" x2="152.0" y2="201.0" stroke="#2a7f6f" stroke-width="1.5" fill="none"/>
+  <rect x="152.0" y="168.0" width="152.0" height="66.0" rx="7" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="228.0" y="190.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">第 1 组：K1 , V1</text>
+  <text x="228.0" y="210.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">各为 [B, T, 96]</text>
+  <text x="228.0" y="226.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">供 Q2、Q3 共用</text>
+  <rect x="16.0" y="258.0" width="300.0" height="94.0" rx="8" fill="#f4f9f7" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="646.0" y="258.0" width="298.0" height="94.0" rx="8" fill="#f4f9f7" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="28.0" y="270.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="289.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 4</text>
+  <text x="660.0" y="289.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 4:</text>
+  <rect x="700.0" y="270.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="289.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q4</text>
+  <text x="775.0" y="289.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="270.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="289.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K2</text>
+  <rect x="862.0" y="270.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="289.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V2</text>
+  <rect x="28.0" y="310.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="329.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 5</text>
+  <text x="660.0" y="329.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 5:</text>
+  <rect x="700.0" y="310.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="329.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q5</text>
+  <text x="775.0" y="329.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="310.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="329.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K2</text>
+  <rect x="862.0" y="310.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="329.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V2</text>
+  <path d="M128,276 H138 V334 H128" fill="none" stroke="#2a7f6f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138.0" y1="305.0" x2="152.0" y2="305.0" stroke="#2a7f6f" stroke-width="1.5" fill="none"/>
+  <rect x="152.0" y="272.0" width="152.0" height="66.0" rx="7" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="228.0" y="294.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">第 2 组：K2 , V2</text>
+  <text x="228.0" y="314.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">各为 [B, T, 96]</text>
+  <text x="228.0" y="330.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">供 Q4、Q5 共用</text>
+  <rect x="16.0" y="362.0" width="300.0" height="94.0" rx="8" fill="#f6f8fb" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="646.0" y="362.0" width="298.0" height="94.0" rx="8" fill="#f6f8fb" stroke="#c8d1dc" stroke-width="1.0"/>
+  <rect x="28.0" y="374.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="393.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 6</text>
+  <text x="660.0" y="393.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 6:</text>
+  <rect x="700.0" y="374.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="393.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q6</text>
+  <text x="775.0" y="393.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="374.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="393.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K3</text>
+  <rect x="862.0" y="374.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="393.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V3</text>
+  <rect x="28.0" y="414.0" width="92.0" height="30.0" rx="6" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="74.0" y="433.7" fill="#1d4468" font-size="13.5" font-weight="600" text-anchor="middle">Q 头 7</text>
+  <text x="660.0" y="433.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">头 7:</text>
+  <rect x="700.0" y="414.0" width="64.0" height="30.0" rx="5" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="732.0" y="433.6" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">Q7</text>
+  <text x="775.0" y="433.2" fill="#3e5166" font-size="13" font-weight="600" text-anchor="middle">↔</text>
+  <rect x="788.0" y="414.0" width="68.0" height="30.0" rx="5" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.2"/>
+  <text x="822.0" y="433.6" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">K3</text>
+  <rect x="862.0" y="414.0" width="68.0" height="30.0" rx="5" fill="#eef0f7" stroke="#5b6386" stroke-width="1.2"/>
+  <text x="896.0" y="433.6" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">V3</text>
+  <path d="M128,380 H138 V438 H128" fill="none" stroke="#2a7f6f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="138.0" y1="409.0" x2="152.0" y2="409.0" stroke="#2a7f6f" stroke-width="1.5" fill="none"/>
+  <rect x="152.0" y="376.0" width="152.0" height="66.0" rx="7" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+  <text x="228.0" y="398.0" fill="#14584c" font-size="13.5" font-weight="600" text-anchor="middle">第 3 组：K3 , V3</text>
+  <text x="228.0" y="418.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">各为 [B, T, 96]</text>
+  <text x="228.0" y="434.0" fill="#5c6d7e" font-size="11.5" font-weight="500" text-anchor="middle">供 Q6、Q7 共用</text>
+  <rect x="332.0" y="50.0" width="298.0" height="406.0" rx="10" fill="#f5f7fa" stroke="#a86b1d" stroke-width="1.4"/>
+  <rect x="348.0" y="66.0" width="266.0" height="74.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="481.0" y="87.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">1. 原始键或值张量</text>
+  <text x="481.0" y="107.9" fill="#14584c" font-size="14" font-weight="600" text-anchor="middle">[B, T, 4, 96]</text>
+  <text x="481.0" y="127.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">共 4 个键值头，每头 96 维</text>
+  <line x1="481.0" y1="140.0" x2="481.0" y2="162.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arrA)"/>
+  <rect x="348.0" y="162.0" width="266.0" height="74.0" rx="7" fill="#fff" stroke="#44546a" stroke-width="1.5"/>
+  <text x="481.0" y="183.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">2. 在头维内侧插入新轴</text>
+  <text x="481.0" y="203.9" fill="#1b2733" font-size="14" font-weight="600" text-anchor="middle">[B, T, 4, 1, 96]</text>
+  <text x="481.0" y="223.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">在第 2 维与第 3 维之间新增长度 1 的轴</text>
+  <line x1="481.0" y1="236.0" x2="481.0" y2="258.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arrA)"/>
+  <rect x="348.0" y="258.0" width="266.0" height="74.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+  <text x="481.0" y="279.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">3. 沿新轴广播重复 2 次</text>
+  <text x="481.0" y="299.9" fill="#7a4e10" font-size="14" font-weight="600" text-anchor="middle">[B, T, 4, 2, 96]</text>
+  <text x="481.0" y="319.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">每组头在内部成对展开（不复制底层存储）</text>
+  <line x1="481.0" y1="332.0" x2="481.0" y2="354.0" stroke="#a86b1d" stroke-width="1.6" fill="none" marker-end="url(#arrA)"/>
+  <rect x="348.0" y="354.0" width="266.0" height="74.0" rx="7" fill="#bce2da" stroke="#2a7f6f" stroke-width="1.5"/>
+  <text x="481.0" y="375.4" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">4. 合并组维与重复维</text>
+  <text x="481.0" y="395.9" fill="#14584c" font-size="14" font-weight="600" text-anchor="middle">[B, T, 8, 96]</text>
+  <text x="481.0" y="415.0" fill="#3e5166" font-size="11.5" font-weight="500" text-anchor="middle">内侧轴先变，头序成为 0,0, 1,1, 2,2, 3,3</text>
+  <line x1="316.0" y1="253.0" x2="332.0" y2="253.0" stroke="#a86b1d" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>
+  <line x1="630.0" y1="253.0" x2="646.0" y2="253.0" stroke="#a86b1d" stroke-width="1.8" fill="none" marker-end="url(#arrA)"/>
+  <rect x="16.0" y="468.0" width="928.0" height="38.0" rx="7" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.1"/>
+  <text x="480.0" y="491.7" fill="#1b2733" font-size="13.5" font-weight="600" text-anchor="middle">头数对齐后将头维移至序列维之前：Q、K、V 均变为 [B, 8, T, 96]，8 个头在最后两维 [T, 96] 上独立做矩阵乘</text>
+</svg>

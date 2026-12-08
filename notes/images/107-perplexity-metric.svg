@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 444" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="444" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="196.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">定量评测指标：从验证集有效预测步负对数似然汇总到困惑度（Perplexity）</text>
+<rect x="34.0" y="56.0" width="256.0" height="104.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="162.0" y="84.0" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">1. 汇总有效位置总损失</text>
+<text x="162.0" y="102.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">遍历验证集全部样本</text>
+<text x="162.0" y="121.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">累加非屏蔽位损失 −ln p</text>
+<text x="162.0" y="140.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">统计有效预测总步数 N</text>
+<line x1="290.0" y1="108.0" x2="342.0" y2="108.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="342.0" y="56.0" width="256.0" height="104.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="470.0" y="84.0" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">2. 单步平均交叉熵损失</text>
+<text x="470.0" y="102.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">L̄ = (1 / N) ∑ ℓ</text>
+<text x="470.0" y="121.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">按总有效步数加权平均</text>
+<text x="470.0" y="140.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">消除各批次填充长度差异</text>
+<line x1="598.0" y1="108.0" x2="650.0" y2="108.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="650.0" y="56.0" width="256.0" height="104.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="778.0" y="84.0" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">3. 指数映射为困惑度</text>
+<text x="778.0" y="102.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">PPL = exp(L̄)</text>
+<text x="778.0" y="121.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">几何平均概率的倒数</text>
+<text x="778.0" y="140.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">等效均匀候选分支个数</text>
+<rect x="34.0" y="170.0" width="872.0" height="28.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="188.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">物理意义：若模型在验证集上的困惑度 PPL = k，等价于模型在预测下一个词时平均面临 k 个等概率候选词的不确定性。</text>
+<rect x="14.0" y="222.0" width="912.0" height="208.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="246.0" fill="#1b2733" font-size="14.5" font-weight="600" text-anchor="middle">不同训练阶段的验证集平均损失 L̄ 与困惑度 PPL 尺度演进（词表大小 V = 6400）</text>
+<rect x="34.0" y="266.0" width="256.0" height="112.0" rx="8" fill="#faeaea" stroke="#b84a4a" stroke-width="1.5"/>
+<text x="162.0" y="298.1" fill="#7d2626" font-size="13" font-weight="600" text-anchor="middle">阶段一：随机初始化基座</text>
+<text x="162.0" y="316.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">平均损失 L̄ ≈ ln 6400 ≈ 8.76</text>
+<text x="162.0" y="335.7" fill="#7d2626" font-size="12" font-weight="600" text-anchor="middle">困惑度 PPL ≈ 6400</text>
+<text x="162.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">等同于在 6400 个词中均匀盲猜</text>
+<line x1="290.0" y1="322.0" x2="342.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="342.0" y="266.0" width="256.0" height="112.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="470.0" y="298.1" fill="#7a4e10" font-size="13" font-weight="600" text-anchor="middle">阶段二：初步收敛状态</text>
+<text x="470.0" y="316.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">平均损失 L̄ ≈ 4.50</text>
+<text x="470.0" y="335.7" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">困惑度 PPL = exp(4.5) ≈ 90.0</text>
+<text x="470.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">排除绝大部分生僻词，范围缩至约 90 词</text>
+<line x1="598.0" y1="322.0" x2="650.0" y2="322.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="650.0" y="266.0" width="256.0" height="112.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5"/>
+<text x="778.0" y="298.1" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">阶段三：预训练完成后</text>
+<text x="778.0" y="316.7" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">平均损失 L̄ ≈ 1.8 ~ 2.2</text>
+<text x="778.0" y="335.7" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">困惑度 PPL ≈ 6.0 ~ 9.0</text>
+<text x="778.0" y="354.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">收敛至数个符合语法与语境的合理候选词</text>
+<rect x="34.0" y="388.0" width="872.0" height="28.0" rx="5" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+<text x="470.0" y="406.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">指数放大效应：由于 PPL = exp(L̄)，对数损失每下降 1.0，模型的困惑度即缩小为原来的 1/e（约 36.8%）。</text>
+</g>
+</svg>

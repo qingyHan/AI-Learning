@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576" font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a86b1d"/>
+    </marker>
+    <marker id="arrQ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a7f6f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="576" fill="#fff"/>
+  <rect x="14.0" y="14.0" width="932.0" height="330.0" rx="10" fill="#fff" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="480.0" y="38.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">单层 Transformer Block 的参数构成明细（每层合计 7,374,528 个参数）</text>
+  <rect x="30.0" y="44.0" width="900.0" height="26.0" rx="4" fill="#f5f7fa" stroke="none"/>
+  <text x="140.0" y="62.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">子层与组件名称</text>
+  <text x="350.0" y="62.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">张量形状</text>
+  <text x="500.0" y="62.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">单层参数个数</text>
+  <text x="620.0" y="62.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">层内占比</text>
+  <text x="780.0" y="62.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">直观规模对比（按单层比例）</text>
+  <text x="140.0" y="88.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">注意力前 RMSNorm</text>
+  <text x="350.0" y="88.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">[768]</text>
+  <text x="500.0" y="88.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">768</text>
+  <text x="620.0" y="88.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">0.01%</text>
+  <rect x="676.0" y="77.0" width="3.0" height="13.0" rx="2.5" fill="#2a7f6f" stroke="none"/>
+  <rect x="30.0" y="96.0" width="900.0" height="22.0" rx="3" fill="#f9fbfd" stroke="none"/>
+  <text x="140.0" y="111.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">查询映射矩阵 W_Q</text>
+  <text x="350.0" y="111.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">768 × 768</text>
+  <text x="500.0" y="111.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">589,824</text>
+  <text x="620.0" y="111.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">8.00%</text>
+  <rect x="676.0" y="100.0" width="69.5" height="13.0" rx="2.5" fill="#2f5d8a" stroke="none"/>
+  <text x="140.0" y="134.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">键映射矩阵 W_K（4 头）</text>
+  <text x="350.0" y="134.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">384 × 768</text>
+  <text x="500.0" y="134.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">294,912</text>
+  <text x="620.0" y="134.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">4.00%</text>
+  <rect x="676.0" y="123.0" width="34.7" height="13.0" rx="2.5" fill="#2f5d8a" stroke="none"/>
+  <rect x="30.0" y="142.0" width="900.0" height="22.0" rx="3" fill="#f9fbfd" stroke="none"/>
+  <text x="140.0" y="157.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">值映射矩阵 W_V（4 头）</text>
+  <text x="350.0" y="157.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">384 × 768</text>
+  <text x="500.0" y="157.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">294,912</text>
+  <text x="620.0" y="157.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">4.00%</text>
+  <rect x="676.0" y="146.0" width="34.7" height="13.0" rx="2.5" fill="#2f5d8a" stroke="none"/>
+  <text x="140.0" y="180.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">头内 QK-Norm（Q、K 各一）</text>
+  <text x="350.0" y="180.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">2 × [96]</text>
+  <text x="500.0" y="180.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">192</text>
+  <text x="620.0" y="180.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">0.003%</text>
+  <rect x="676.0" y="169.0" width="3.0" height="13.0" rx="2.5" fill="#2a7f6f" stroke="none"/>
+  <rect x="30.0" y="188.0" width="900.0" height="22.0" rx="3" fill="#f9fbfd" stroke="none"/>
+  <text x="140.0" y="203.0" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">输出映射矩阵 W_O</text>
+  <text x="350.0" y="203.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">768 × 768</text>
+  <text x="500.0" y="203.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">589,824</text>
+  <text x="620.0" y="203.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">8.00%</text>
+  <rect x="676.0" y="192.0" width="69.5" height="13.0" rx="2.5" fill="#2f5d8a" stroke="none"/>
+  <text x="140.0" y="226.0" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">前馈前 RMSNorm</text>
+  <text x="350.0" y="226.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">[768]</text>
+  <text x="500.0" y="226.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">768</text>
+  <text x="620.0" y="226.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">0.01%</text>
+  <rect x="676.0" y="215.0" width="3.0" height="13.0" rx="2.5" fill="#2a7f6f" stroke="none"/>
+  <rect x="30.0" y="234.0" width="900.0" height="22.0" rx="3" fill="#f9fbfd" stroke="none"/>
+  <text x="140.0" y="249.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">门控映射矩阵 W_gate</text>
+  <text x="350.0" y="249.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">2432 × 768</text>
+  <text x="500.0" y="249.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">1,867,776</text>
+  <text x="620.0" y="249.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">25.33%</text>
+  <rect x="676.0" y="238.0" width="220.0" height="13.0" rx="2.5" fill="#a86b1d" stroke="none"/>
+  <text x="140.0" y="272.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">候选特征矩阵 W_up</text>
+  <text x="350.0" y="272.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">2432 × 768</text>
+  <text x="500.0" y="272.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">1,867,776</text>
+  <text x="620.0" y="272.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">25.33%</text>
+  <rect x="676.0" y="261.0" width="220.0" height="13.0" rx="2.5" fill="#a86b1d" stroke="none"/>
+  <rect x="30.0" y="280.0" width="900.0" height="22.0" rx="3" fill="#f9fbfd" stroke="none"/>
+  <text x="140.0" y="295.0" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">压缩映射矩阵 W_down</text>
+  <text x="350.0" y="295.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">768 × 2432</text>
+  <text x="500.0" y="295.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">1,867,776</text>
+  <text x="620.0" y="295.0" fill="#3e5166" font-size="12" font-weight="500" text-anchor="middle">25.33%</text>
+  <rect x="676.0" y="284.0" width="220.0" height="13.0" rx="2.5" fill="#a86b1d" stroke="none"/>
+  <line x1="30.0" y1="312.0" x2="930.0" y2="312.0" stroke="#c8d1dc" stroke-width="1.0" fill="none"/>
+  <text x="480.0" y="331.0" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">单层汇总：注意力子层 1,769,664（24.00%） + 前馈子层 5,603,328（75.98%） + 两个子层 RMSNorm 1,536（0.02%） = 7,374,528</text>
+  <rect x="14.0" y="358.0" width="932.0" height="204.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+  <text x="480.0" y="382.0" fill="#1b2733" font-size="15" font-weight="600" text-anchor="middle">全模型总参数量核算（8 层堆叠 + 词嵌入共享 + 最终归一化 = 63,912,192）</text>
+  <text x="32.0" y="422.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">默认配置（共享权重）</text>
+  <text x="32.0" y="439.0" fill="#14584c" font-size="11" font-weight="600" text-anchor="start">输入与输出共用同一权重表</text>
+  <rect x="196.0" y="404.0" width="39.2" height="40.0" rx="0" fill="#2a7f6f" stroke="#fff" stroke-width="1.0"/>
+  <text x="215.6" y="429.0" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">7.7%</text>
+  <rect x="235.2" y="404.0" width="113.0" height="40.0" rx="0" fill="#2f5d8a" stroke="#fff" stroke-width="1.0"/>
+  <text x="291.7" y="429.0" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">8 层注意力 22.2%</text>
+  <rect x="348.2" y="404.0" width="357.8" height="40.0" rx="0" fill="#a86b1d" stroke="#fff" stroke-width="1.0"/>
+  <text x="527.1" y="429.0" fill="#fff" font-size="12" font-weight="600" text-anchor="middle">8 层 SwiGLU 前馈网络 70.1%（44,826,624）</text>
+  <text x="718.0" y="429.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="start">63,912,192（≈ 63.91M）</text>
+  <text x="32.0" y="478.0" fill="#3e5166" font-size="12.5" font-weight="600" text-anchor="start">对比：若不共享权重</text>
+  <text x="32.0" y="495.0" fill="#5c6d7e" font-size="11" font-weight="500" text-anchor="start">输出层单独存一份权重表</text>
+  <rect x="196.0" y="460.0" width="39.2" height="36.0" rx="0" fill="#2a7f6f" stroke="#fff" stroke-width="1.0"/>
+  <rect x="235.2" y="460.0" width="113.0" height="36.0" rx="0" fill="#2f5d8a" stroke="#fff" stroke-width="1.0"/>
+  <rect x="348.2" y="460.0" width="357.8" height="36.0" rx="0" fill="#a86b1d" stroke="#fff" stroke-width="1.0"/>
+  <rect x="706.0" y="460.0" width="39.2" height="36.0" rx="0" fill="#f3ede4" stroke="#2a7f6f" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="725.6" y="483.0" fill="#14584c" font-size="10.5" font-weight="600" text-anchor="middle">+4.92M</text>
+  <text x="757.2" y="483.0" fill="#3e5166" font-size="12.5" font-weight="600" text-anchor="start">68,827,392（≈ 68.83M）</text>
+  <rect x="30.0" y="510.0" width="900.0" height="38.0" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.0"/>
+  <text x="480.0" y="534.0" fill="#1b2733" font-size="12.5" font-weight="600" text-anchor="middle">总参数算式：词嵌入 4,915,200  +  8 × 单层 Block 7,374,528（= 58,996,224） +  最终 RMSNorm 768  =  63,912,192</text>
+</svg>
