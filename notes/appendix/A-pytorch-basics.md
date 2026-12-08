@@ -222,7 +222,7 @@ print(layer.proj.weight.shape)  # torch.Size([4, 4]) -> [out_features, in_featur
 | :-: | :-: | :-: |
 | `optimizer.zero_grad(set_to_none=True)` | 清空上一步残留的 `.grad` | PyTorch 默认**累加**梯度，每次参数更新后必须清零 |
 | `x.detach()` | 返回数值相同、但**切断反向传播**的新张量 | 第 8 讲 MoE 的直通梯度估计器（STE） |
-| `with torch.no_grad():` | 块内所有计算不建计算图，大幅省显存并提速 | 第 7/10 讲困惑度评测与自回归文本生成 |
+| `with torch.no_grad():` | 块内所有计算不建计算图，大幅省显存并提速 | 第 7/13 讲困惑度评测与多轮对话生成 |
 | `model.eval()` | 切换为推理模式（关闭 Dropout 等训练行为） | 与 `torch.no_grad()` 成对使用，二者互不替代 |
 
 ```python
@@ -245,7 +245,7 @@ with torch.no_grad():
 print(y.requires_grad)  # False
 ```
 
-> **显存释放小贴士**：评测脚本（如第 10 讲 `eval/eval_moe.py`）在同一张显卡上串行评测 Dense 和 MoE 两个模型时，测完第一个模型后执行 `del model` 再调用 `torch.cuda.empty_cache()`，可以把空闲显存归还给 CUDA 分配器，避免单张消费级显卡爆显存。
+> **显存释放小贴士**：评测脚本（如第 13 讲 `eval/eval_sft.py`）串行评测 Base 和 SFT 两个模型时，测完第一个模型后执行 `del model` 再调用 `torch.cuda.empty_cache()`，可以把空闲显存归还给 CUDA 分配器，避免单张消费级显卡爆显存。
 
 ---
 
