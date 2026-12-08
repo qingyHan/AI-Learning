@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 456" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+  <style>
+    .flow-stream {
+      stroke-dasharray: 6 10;
+      animation: moeDash 1.8s linear infinite;
+    }
+    .pulse-expert {
+      animation: expertGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes moeDash {
+      from { stroke-dashoffset: 32; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes expertGlow {
+      0%, 100% { stroke-opacity: 0.85; }
+      50%      { stroke-opacity: 1; filter: drop-shadow(0 0 3px rgba(42,127,111,0.28)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-stream, .pulse-expert { animation: none; }
+      .flow-dot { display: none; }
+    }
+  </style>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="456" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="280.0" height="428.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="154.0" y="38.0" fill="#1b2733" font-size="14" font-weight="600" text-anchor="middle">稠密前馈子层（全量激活）</text>
+<rect x="34.0" y="62.0" width="240.0" height="56.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="154.0" y="85.4" fill="#1d4468" font-size="12.5" font-weight="600" text-anchor="middle">输入序列隐藏状态 X</text>
+<text x="154.0" y="102.8" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">N 个位置全部并入同一通路 [N, 768]</text>
+<line x1="154.0" y1="118.0" x2="154.0" y2="154.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="34.0" y="156.0" width="240.0" height="132.0" rx="8" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5"/>
+<text x="154.0" y="198.2" fill="#7a4e10" font-size="13.5" font-weight="600" text-anchor="middle">单一 SwiGLU 前馈网络</text>
+<text x="154.0" y="216.5" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">768 → 2432 → 768</text>
+<text x="154.0" y="235.5" fill="#1b2733" font-size="11.5" font-weight="500" text-anchor="middle">参数量：5,603,328（5.60M）</text>
+<text x="154.0" y="254.3" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">每个位置均需乘过全部 5.60M 权重</text>
+<line x1="154.0" y1="288.0" x2="154.0" y2="324.0" stroke="#44546a" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="34.0" y="326.0" width="240.0" height="52.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="154.0" y="347.4" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">输出序列隐藏状态 Y</text>
+<text x="154.0" y="364.9" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">形状 [N, 768]</text>
+<rect x="26.0" y="392.0" width="256.0" height="36.0" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.1"/>
+<text x="154.0" y="414.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">总容量 5.60M · 单位置激活 5.60M</text>
+<rect x="308.0" y="14.0" width="618.0" height="428.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="617.0" y="38.0" fill="#1b2733" font-size="14" font-weight="600" text-anchor="middle">稀疏混合专家子层（E = 4 专家，Top-1 门控分流与原位聚合）</text>
+<rect x="324.0" y="68.0" width="108.0" height="56.0" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="378.0" y="91.5" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">位置 0「今天」</text>
+<text x="378.0" y="108.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">x₀ ∈ R⁷⁶⁸</text>
+<rect x="324.0" y="148.0" width="108.0" height="56.0" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="378.0" y="171.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">位置 1「42」</text>
+<text x="378.0" y="188.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">x₁ ∈ R⁷⁶⁸</text>
+<rect x="324.0" y="228.0" width="108.0" height="56.0" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="378.0" y="251.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">位置 2「气温」</text>
+<text x="378.0" y="268.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">x₂ ∈ R⁷⁶⁸</text>
+<rect x="324.0" y="308.0" width="108.0" height="56.0" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="378.0" y="331.4" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">位置 3「。」</text>
+<text x="378.0" y="348.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">x₃ ∈ R⁷⁶⁸</text>
+<rect x="462.0" y="82.0" width="104.0" height="268.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.5"/>
+<text x="514.0" y="174.3" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">门控路由器</text>
+<text x="514.0" y="192.3" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">线性层 W_g</text>
+<text x="514.0" y="210.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">768 → 4</text>
+<text x="514.0" y="228.9" fill="#5c6d7e" font-size="10.5" font-weight="500" text-anchor="middle">(仅 3,072 参数)</text>
+<text x="514.0" y="247.6" fill="#363d5a" font-size="11" font-weight="600" text-anchor="middle">softmax 打分</text>
+<text x="514.0" y="266.1" fill="#1b2733" font-size="11" font-weight="500" text-anchor="middle">选最大项 Top-1</text>
+<line x1="432.0" y1="96.0" x2="460.0" y2="96.0" stroke="#2f5d8a" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)"/>
+<line x1="432.0" y1="176.0" x2="460.0" y2="176.0" stroke="#2f5d8a" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)"/>
+<line x1="432.0" y1="256.0" x2="460.0" y2="256.0" stroke="#2f5d8a" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)"/>
+<line x1="432.0" y1="336.0" x2="460.0" y2="336.0" stroke="#2f5d8a" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)"/>
+<rect x="622.0" y="68.0" width="146.0" height="56.0" rx="7" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.5" class="pulse-expert"/>
+<text x="695.0" y="91.5" fill="#1d4468" font-size="12" font-weight="600" text-anchor="middle">专家 0（激活）</text>
+<text x="695.0" y="108.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">5.60M · 承接 x₃</text>
+<rect x="622.0" y="148.0" width="146.0" height="56.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.5" class="pulse-expert"/>
+<text x="695.0" y="171.4" fill="#14584c" font-size="12" font-weight="600" text-anchor="middle">专家 1（激活）</text>
+<text x="695.0" y="188.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">5.60M · 承接 x₀, x₂</text>
+<rect x="622.0" y="228.0" width="146.0" height="56.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.5" class="pulse-expert"/>
+<text x="695.0" y="251.4" fill="#7a4e10" font-size="12" font-weight="600" text-anchor="middle">专家 2（激活）</text>
+<text x="695.0" y="268.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">5.60M · 承接 x₁</text>
+<rect x="622.0" y="308.0" width="146.0" height="56.0" rx="7" fill="#f2f4f7" stroke="#b0bcc9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="695.0" y="331.4" fill="#7b8a9a" font-size="12" font-weight="600" text-anchor="middle">专家 3（本批静默）</text>
+<text x="695.0" y="348.4" fill="#7b8a9a" font-size="10.5" font-weight="500" text-anchor="middle">5.60M · 0 个位置命中</text>
+<rect x="814.0" y="68.0" width="98.0" height="56.0" rx="6" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="863.0" y="91.5" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">输出 y₀</text>
+<text x="863.0" y="108.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">= E₁(x₀)</text>
+<rect x="814.0" y="148.0" width="98.0" height="56.0" rx="6" fill="#fff" stroke="#a86b1d" stroke-width="1.4"/>
+<text x="863.0" y="171.4" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">输出 y₁</text>
+<text x="863.0" y="188.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">= E₂(x₁)</text>
+<rect x="814.0" y="228.0" width="98.0" height="56.0" rx="6" fill="#fff" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="863.0" y="251.4" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">输出 y₂</text>
+<text x="863.0" y="268.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">= E₁(x₂)</text>
+<rect x="814.0" y="308.0" width="98.0" height="56.0" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="863.0" y="331.4" fill="#1b2733" font-size="12" font-weight="600" text-anchor="middle">输出 y₃</text>
+<text x="863.0" y="348.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">= E₀(x₃)</text>
+<path id="r0-in" d="M 566 96 C 594 96, 594 168, 620 168" fill="none" stroke="#2a7f6f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<path d="M 566 96 C 594 96, 594 168, 620 168" fill="none" stroke="#2a7f6f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<path id="r0-out" d="M 768 168 C 791 168, 791 96, 812 96" fill="none" stroke="#2a7f6f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<path d="M 768 168 C 791 168, 791 96, 812 96" fill="none" stroke="#2a7f6f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<circle r="3.4" fill="#2a7f6f" class="flow-dot"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 566 96 C 594 96, 594 168, 620 168"/></circle>
+<circle r="3.4" fill="#2a7f6f" class="flow-dot"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 768 168 C 791 168, 791 96, 812 96"/></circle>
+<path id="r1-in" d="M 566 176 C 594 176, 594 256, 620 256" fill="none" stroke="#a86b1d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)"/>
+<path d="M 566 176 C 594 176, 594 256, 620 256" fill="none" stroke="#a86b1d" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<path id="r1-out" d="M 768 256 C 791 256, 791 176, 812 176" fill="none" stroke="#a86b1d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-warm)"/>
+<path d="M 768 256 C 791 256, 791 176, 812 176" fill="none" stroke="#a86b1d" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<circle r="3.4" fill="#a86b1d" class="flow-dot"><animateMotion dur="2.8s" begin="0.7s" repeatCount="indefinite" path="M 566 176 C 594 176, 594 256, 620 256"/></circle>
+<circle r="3.4" fill="#a86b1d" class="flow-dot"><animateMotion dur="2.8s" begin="0.7s" repeatCount="indefinite" path="M 768 256 C 791 256, 791 176, 812 176"/></circle>
+<path id="r2-in" d="M 566 256 C 594 256, 594 184, 620 184" fill="none" stroke="#2a7f6f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<path d="M 566 256 C 594 256, 594 184, 620 184" fill="none" stroke="#2a7f6f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<path id="r2-out" d="M 768 184 C 791 184, 791 256, 812 256" fill="none" stroke="#2a7f6f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<path d="M 768 184 C 791 184, 791 256, 812 256" fill="none" stroke="#2a7f6f" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<circle r="3.4" fill="#2a7f6f" class="flow-dot"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 566 256 C 594 256, 594 184, 620 184"/></circle>
+<circle r="3.4" fill="#2a7f6f" class="flow-dot"><animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 768 184 C 791 184, 791 256, 812 256"/></circle>
+<path id="r3-in" d="M 566 336 C 594 336, 594 96, 620 96" fill="none" stroke="#2f5d8a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 566 336 C 594 336, 594 96, 620 96" fill="none" stroke="#2f5d8a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<path id="r3-out" d="M 768 96 C 791 96, 791 336, 812 336" fill="none" stroke="#2f5d8a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 768 96 C 791 96, 791 336, 812 336" fill="none" stroke="#2f5d8a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" class="flow-stream"/>
+<circle r="3.4" fill="#2f5d8a" class="flow-dot"><animateMotion dur="2.8s" begin="2.1s" repeatCount="indefinite" path="M 566 336 C 594 336, 594 96, 620 96"/></circle>
+<circle r="3.4" fill="#2f5d8a" class="flow-dot"><animateMotion dur="2.8s" begin="2.1s" repeatCount="indefinite" path="M 768 96 C 791 96, 791 336, 812 336"/></circle>
+<rect x="324.0" y="392.0" width="588.0" height="36.0" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.1"/>
+<text x="618.0" y="414.0" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">总容量 22.42M（4 × 5.60M + 路由器）· 单位置仅激活 1 个专家（5.61M），算力与稠密层持平</text>
+</g>
+</svg>

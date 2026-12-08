@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 418" width="100%">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#44546a"/>
+  </marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#a86b1d"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2a7f6f"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#2f5d8a"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+    <path d="M0.5,1 L9,5 L0.5,9 Z" fill="#b84a4a"/>
+  </marker>
+</defs>
+<g font-family="'Times New Roman',Times,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',serif">
+<rect width="940" height="418" rx="12" fill="#f7f5f0" stroke="#d5dee8"/>
+<rect x="14.0" y="14.0" width="912.0" height="178.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="38.0" fill="#1b2733" font-size="14" font-weight="600" text-anchor="middle">为什么 Top-1 路由直接做概率重归一化会导致门控路由器梯度归零？</text>
+<rect x="30.0" y="56.0" width="424.0" height="120.0" rx="8" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="242.0" y="92.8" fill="#14584c" font-size="13" font-weight="600" text-anchor="middle">情形一：多专家激活（k = 2）重归一化</text>
+<text x="242.0" y="110.8" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">选中概率 p₁, p₂ → 权重 w₁ = p₁ / (p₁ + p₂)</text>
+<text x="242.0" y="129.3" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">由于 p₁ 与 p₂ 存在相对比例竞争：∂w₁ / ∂p₁ ≠ 0</text>
+<text x="242.0" y="147.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">主任务损失梯度可正常传回门控矩阵 W_g ✓</text>
+<rect x="486.0" y="56.0" width="424.0" height="120.0" rx="8" fill="#faeaea" stroke="#b84a4a" stroke-width="1.4"/>
+<text x="698.0" y="92.8" fill="#7d2626" font-size="13" font-weight="600" text-anchor="middle">情形二：单专家激活（k = 1）直接重归一化的陷阱</text>
+<text x="698.0" y="110.8" fill="#1b2733" font-size="11.5" font-weight="600" text-anchor="middle">仅选中 p₁ 一项 → 权重 w₁ = p₁ / p₁ ≡ 1（恒为常数）</text>
+<text x="698.0" y="129.3" fill="#7d2626" font-size="11.5" font-weight="600" text-anchor="middle">常数对任意变量偏导为零：∂w₁ / ∂p₁ ≡ 0</text>
+<text x="698.0" y="147.6" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">门控梯度彻底断裂；若不归一化直接乘 p₁ &lt; 1 又会缩小输出幅值</text>
+<rect x="14.0" y="206.0" width="912.0" height="198.0" rx="10" fill="#f5f7fa" stroke="#c8d1dc" stroke-width="1.2"/>
+<text x="470.0" y="230.0" fill="#1b2733" font-size="14" font-weight="600" text-anchor="middle">直通梯度估计器（STE）：构造 w = p* − sg(p*) + 1，解耦前向尺度与反向导数</text>
+<rect x="30.0" y="254.0" width="214.0" height="96.0" rx="8" fill="#eef0f7" stroke="#5b6386" stroke-width="1.4"/>
+<text x="137.0" y="288.1" fill="#363d5a" font-size="13" font-weight="600" text-anchor="middle">门控最大概率 p*</text>
+<text x="137.0" y="305.9" fill="#1b2733" font-size="11" font-weight="500" text-anchor="middle">由 sg(x) 经 W_g 与 softmax</text>
+<text x="137.0" y="324.4" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">取出选中专家概率 p*</text>
+<line x1="244.0" y1="280.0" x2="326.0" y2="280.0" stroke="#2a7f6f" stroke-width="1.7" fill="none" marker-end="url(#arr-teal)"/>
+<text x="285.0" y="270.0" fill="#14584c" font-size="10.5" font-weight="600" text-anchor="middle">前向求值</text>
+<rect x="328.0" y="252.0" width="276.0" height="52.0" rx="7" fill="#e6f4f1" stroke="#2a7f6f" stroke-width="1.4"/>
+<text x="466.0" y="273.4" fill="#14584c" font-size="12.5" font-weight="600" text-anchor="middle">前向数值：p* − p* + 1 ≡ 1.0</text>
+<text x="466.0" y="290.9" fill="#1b2733" font-size="11" font-weight="500" text-anchor="middle">专家输出 y = 1.0 · E*(x)，幅值零衰减</text>
+<rect x="328.0" y="314.0" width="276.0" height="52.0" rx="7" fill="#fbf2e3" stroke="#a86b1d" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="466.0" y="335.4" fill="#7a4e10" font-size="12.5" font-weight="600" text-anchor="middle">反向偏导：∂w / ∂p* = 1 − 0 + 0 = 1</text>
+<text x="466.0" y="352.9" fill="#1b2733" font-size="11" font-weight="500" text-anchor="middle">梯度 ∂L / ∂p* = ⟨∂L / ∂y, E*(x)⟩ 直通回传</text>
+<line x1="328.0" y1="340.0" x2="246.0" y2="340.0" stroke="#a86b1d" stroke-width="1.7" fill="none" stroke-dasharray="5 3" marker-end="url(#arr-warm)"/>
+<text x="286.0" y="356.0" fill="#7a4e10" font-size="10.5" font-weight="600" text-anchor="middle">反向求导</text>
+<line x1="604.0" y1="278.0" x2="654.0" y2="278.0" stroke="#2a7f6f" stroke-width="1.7" fill="none" marker-end="url(#arr-teal)"/>
+<line x1="656.0" y1="340.0" x2="606.0" y2="340.0" stroke="#a86b1d" stroke-width="1.7" fill="none" stroke-dasharray="5 3" marker-end="url(#arr-warm)"/>
+<rect x="656.0" y="254.0" width="254.0" height="112.0" rx="8" fill="#eaf2fa" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="783.0" y="286.8" fill="#1d4468" font-size="13" font-weight="600" text-anchor="middle">门控更新方向物理意义</text>
+<text x="783.0" y="304.6" fill="#1b2733" font-size="11" font-weight="500" text-anchor="middle">若选中专家 E*(x) 契合下降方向：</text>
+<text x="783.0" y="323.3" fill="#14584c" font-size="11.5" font-weight="600" text-anchor="middle">门控自动推高该专家得分 p*</text>
+<text x="783.0" y="341.4" fill="#3e5166" font-size="10.5" font-weight="500" text-anchor="middle">sg(x) 阻断近似梯度污染主干输入</text>
+<rect x="30.0" y="374.0" width="880.0" height="22.0" rx="4" fill="#fff" stroke="#c8d1dc" stroke-width="0.9"/>
+<text x="470.0" y="389.0" fill="#3e5166" font-size="11" font-weight="500" text-anchor="middle">注：sg(·) 表示停止梯度算子（前向保持原值，反向导数记为 0），使离散选路在 k = 1 下兼具恒等幅值与连续可导性。</text>
+</g>
+</svg>
